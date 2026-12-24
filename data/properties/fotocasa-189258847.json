@@ -1,0 +1,133 @@
+{
+  "id": "fotocasa-189258847",
+  "reference": "PC-015",
+  "title": "Chalet adosado en complejo residencial de Añón de Moncayo",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Añón de Moncayo",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.777905,
+    "lon": -1.7204342,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 195000,
+    "land_m2": 400,
+    "built_m2": 180,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 221,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 195.000 € y anuncia una bajada de 35.000 €. Cerca del techo; no hay histórico fechado de la cifra anterior."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 400 m² de terreno ajardinado. Por debajo de 500 m² y del rango orientativo."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha estructurada indica 180 m². El texto habla de 160 m²; se usa la cifra estructurada y se deja la contradicción visible."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien, con cocina equipada, chimenea, baños y cochera. No se indica sistema de calefacción ni legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto sitúa la casa en un complejo residencial con piscina, bar y frontón comunitarios. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "189258847",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/anon-de-moncayo/jardin-terraza-piscina/189258847/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69142",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/A%C3%B1%C3%B3n-de-Moncayo",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 3 h 41 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 195000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Chalet adosado anunciado en muy buen estado en un complejo residencial de Añón de Moncayo. Precio cercano al techo, parcela pequeña y viaje por encima de 3 h.",
+  "strengths": [
+    "Casa anunciada en muy buen estado, con cocina, baños y chimenea",
+    "Uso residencial plausible ahora para fines de semana, según el anuncio",
+    "Viaje estimado al municipio por debajo de 4 h"
+  ],
+  "concerns": [
+    "Precio 195.000 € cercano al techo de 200.000 €; margen escaso",
+    "Parcela anunciada de 400 m², por debajo del rango orientativo y del umbral de terreno limitado",
+    "Complejo residencial con zonas comunes; no es finca independiente",
+    "La ficha dice 180 m² y el texto 160 m²",
+    "Agua, energía, calefacción y legalidad no acreditados",
+    "Idealista mostró un anuncio coincidente en índice; no se obtuvo ID ni se abrió ficha individual allí",
+    "Cobertura de entorno del mapa aún no incluye Añón de Moncayo"
+  ],
+  "next_checks": [
+    "Confirmar superficie construida y si hay calefacción",
+    "Aclarar régimen del complejo y legalidad residencial",
+    "Valorar margen tras impuestos y gastos"
+  ]
+}

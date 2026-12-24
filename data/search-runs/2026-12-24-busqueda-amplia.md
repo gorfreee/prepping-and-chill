@@ -61,7 +61,7 @@ No se publica dirección exacta, teléfono, correo ni nombre de anunciante.
 - Jadraque, casa de madera ~180.000 € / 1.100 m²: aspecto de recreo; solo índice.
 - Sigüenza, Camino Toros ~180.000 €: obra sin terminar.
 - Borja, centro de recreo 265.000 € y otra 224.000 € / 8.100 m²: por encima del techo o uso no residencial.
-- Añón, chalet 195.000 € / 400 m²: solo índice.
+- Añón, chalet 195.000 € / 400 m²: en la primera pasada solo índice. En la continuación se abrió la ficha Fotocasa 189258847 y se dio de alta como PC-015.
 - Guara / Bierge: anuncios por encima del techo o parcelas pequeñas.
 - Casetas de recreo nuevas: no se publican como `listed`.
 - Prioridades 3 y 4 y exploración: sobre todo casas de pueblo, parcelas pequeñas, ruinas, uso mixto o precios fuera de techo, salvo PC-013 y PC-014.
@@ -129,11 +129,33 @@ Agencias locales: la portada de Fincas Artal se abrió; no apareció una casa ru
 - Una ficha indexada no acredita disponibilidad. Los datos del anunciante no son verificación independiente.
 - No se contactó con vendedores.
 
+## Continuación de la misma tanda
+
+Segunda pasada del 2026-12-24, sin cambiar criterios. Se reintentaron Milanuncios y las fichas que seguían solo en índice, y se revisaron más índices de agencias y de prioridades 3 y 4.
+
+### Reintentos
+
+- Milanuncios: WebFetch volvió a caducar. curl a la portada y a un listado de Borja devolvió HTTP 403. Un navegador visible recibió un desafío de verificación y no se eludió. Sigue no comprobable.
+- Alhama 105.000 € / 4.936 m² y 90.000 € / 1.000 m²: el índice Idealista sigue mostrándolos. Fotocasa, Habitaclia y Pisos.com no abrieron esas dos fichas. El navegador no pudo abrir Idealista. No se dan de alta.
+- Nuévalos 200.000 € / 767 m²: sigue solo en el índice Idealista. Fotocasa Nuévalos sigue mostrando dos anuncios, ninguno esa casa. Fotocasa 190098702 volvió a devolver el listado del municipio. No se da de alta.
+- Añón 195.000 € / 400 m²: ficha individual abierta en Fotocasa 189258847. Alta PC-015. El índice Idealista coincide en precio y superficies; no se obtuvo ID.
+- Borja Jauja: el índice Idealista sigue mostrando 130.000 €, 140 m² y parcela de 3.068 m². No se obtuvo ID ni se abrió ficha individual. PC-011 no cambia; la parcela sigue sin acreditarse.
+- Fotocasa 189215402: la URL individual volvió a devolver el listado de Tarazona. No se marca retirado.
+
+### Alta de la continuación
+
+- **PC-015** `fotocasa-189258847` — Añón de Moncayo, 195.000 €, 180 m² estructurados (el texto dice 160 m²), 4 hab., parcela 400 m². Estado anunciado Muy bien, cocina equipada y chimenea. Chalet adosado en complejo residencial. Precio cercano al techo, parcela por debajo de 500 m² y viaje 221 min (Rome2Rio, 3 h 41 min). Coordenadas PARES del municipio. Cobertura de entorno del mapa aún no incluye Añón de Moncayo.
+
+### Otras fichas abiertas y no altas
+
+- Idealista 102266407, Sigüenza: ficha individual, 59.800 €, parcela 3.720 m². El texto la presenta como finca de recreo a rehabilitar, sin agua, luz ni desagües. No sirve ahora para fines de semana.
+- Índices de Medinaceli, Santa María de Huerta, Sigüenza, Jadraque, Alcolea del Pinar, Arcos de Jalón, Daroca y Cariñena: casas de pueblo, parcelas pequeñas, ruinas, uso mixto o precios por encima del techo. No apareció otra ficha individual nueva que encajara.
+- Portadas de Fincas Artal y Alfa Tarazona: sin casa rural con terreno nueva que encajara. Fincas Valero: HTTP 504. Tecnocasa Sigüenza: índice de casas y pisos de pueblo, sin ficha individual de casa con terreno usable abierta.
+
 ## Próximos pasos
 
-- Reintentar Milanuncios, las fichas de Alhama y Nuévalos, y Fotocasa 189215402.
-- Abrir ficha individual de Idealista para PC-011 y acreditar la parcela.
+- Reintentar Milanuncios y las fichas individuales de Alhama, Nuévalos 767 m², Jauja en Idealista y Fotocasa 189215402 cuando el portal no bloquee.
 - Obtener coordenadas PARES o IGN de Mandayona para PC-014.
-- Completar cobertura de entorno de Borja, Ibdes, Arcos de Jalón y Mandayona.
-- Seguir PC-009 a PC-014 por margen, parcela, calefacción y legalidad.
+- Completar cobertura de entorno de Borja, Ibdes, Arcos de Jalón, Mandayona y Añón de Moncayo.
+- Seguir PC-009 a PC-015 por margen, parcela, calefacción y legalidad.
 - Mantener PC-003 y PC-004 en el histórico hasta que el propietario decida su tratamiento.
