@@ -18,7 +18,7 @@
     "land_m2": 6000,
     "built_m2": 60,
     "bedrooms": 1,
-    "cultivable_m2": 200,
+    "cultivable_m2": null,
     "travel_minutes_madrid": 132,
     "services_minutes": null,
     "dwelling": "recreation_building",
@@ -48,10 +48,6 @@
     "bedrooms": {
       "source": "listing",
       "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
-    },
-    "cultivable_m2": {
-      "source": "listing",
-      "note": "Huerto existente anunciado de unos 200 m²; no representa superficie total cultivable."
     },
     "dwelling": {
       "source": "listing",
@@ -127,7 +123,7 @@
   ],
   "summary": "Terreno escalonado, caseta equipada, frutales, huerto y gallinero según anuncio.",
   "strengths": [
-    "Huerto y gallinero ya anunciados",
+    "Huerto de unos 200 m² y gallinero anunciados; superficie cultivable total no determinada",
     "Pozo, almacenamiento de agua y placas",
     "Proximidad al pueblo anunciada"
   ],

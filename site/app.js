@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const fmt=new Intl.NumberFormat("es-ES");
+const fmt=new Intl.NumberFormat("es-ES",{useGrouping:"always"});
 const euro=n=>n==null?"—":fmt.format(n)+" €";
 const num=n=>n==null?"—":fmt.format(n);
 const labels={phase:{pending:"Pendiente de verificar",alert:"Alerta de encaje",reviewed:"Revisión completa",rejected:"Descartado",archived:"Retirado"},availability:{listed:"Ficha localizada",unverified:"No comprobable",withdrawn:"Retirado",rejected:"Descartado",stale:"Revisión caducada"},dwelling:{habitable:"Habitable según anuncio",minor_renovation:"Reforma menor",renovation_unknown:"Reforma sin cuantificar",major_renovation:"Reforma mayor",recreation_building:"Construcción de recreo",land_only:"Solo terreno"},setting:{edge:"Afueras",isolated:"Aislada",town:"Casco urbano"},water:{verified_reliable:"Agua legal y fiable comprobada",claimed_well:"Pozo/manantial anunciado",claimed_network:"Red anunciada",claimed_irrigation:"Regadío anunciado",none:"Sin agua anunciada"},energy:{grid_solar:"Red + solar",solar:"Solar anunciada",grid:"Red eléctrica anunciada",preinstallation:"Preinstalación",none:"Sin energía"},climate:{favorable:"Favorable",moderate:"Moderado",extreme:"Extremo"},legal_status:{verified_residential:"Residencial comprobado",incompatible:"Incompatible"},risk:{acceptable:"Aceptable según comprobación",significant:"Significativo",unacceptable:"Inaceptable"},access:{verified:"Comprobado",claimed:"Anunciado",difficult:"Difícil"}};
@@ -29,7 +29,7 @@ function calcStats(){
   $("updated").textContent="Catálogo generado: "+data.generated_at.split("-").reverse().join("/");
 }
 function initMap(){
-  if(!window.L){$("mapFallback").textContent="Mapa no disponible. Las fichas y enlaces siguen funcionando.";return}
+  if(!window.L||!document.querySelector('link[href*="leaflet.css"]')?.sheet){$("fit").disabled=true;$("mapFallback").textContent="Mapa no disponible. Las fichas y enlaces siguen funcionando.";return}
   $("mapFallback").remove();
   map=L.map("map",{scrollWheelZoom:false}).setView([41.05,-2.3],7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
@@ -47,7 +47,7 @@ function renderMap(fit=false){
     const loc=ps[0].location; points.push([loc.lat,loc.lon]);
     const cls=ps.some(p=>["pending","reviewed"].includes(p.evaluation.phase))?"":ps.some(p=>p.evaluation.phase==="alert")?"alert":"other";
     const icon=L.divIcon({className:"custom-icon",html:'<span class="pin '+cls+(ps.some(x=>x.id===highlighted)?" selected":"")+'">'+ps.length+"</span>",iconSize:[32,31],iconAnchor:[16,16]});
-    const marker=L.marker([loc.lat,loc.lon],{icon,title:loc.municipality+" · "+ps.length+" propiedades",alt:loc.municipality}).addTo(markers);
+    const marker=L.marker([loc.lat,loc.lon],{icon,title:loc.municipality+" · "+ps.length+(ps.length===1?" propiedad":" propiedades"),alt:loc.municipality}).addTo(markers);
     const pop=el("div","map-popup");pop.append(el("strong",null,loc.municipality),el("small",null,"Ubicación aproximada"));
     for(const p of ps)pop.append(button(p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
     marker.bindPopup(pop);

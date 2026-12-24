@@ -16,7 +16,7 @@ Proyecto de segunda residencia rural, tranquila y progresivamente autosuficiente
 
 ## Web
 
-URL prevista: https://gorfreee.github.io/prepping-and-chill/ (disponible una vez habilitado Pages).
+Web publicada: https://gorfreee.github.io/prepping-and-chill/.
 
 ```sh
 python3 -m pip install -r requirements.txt
