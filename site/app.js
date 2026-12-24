@@ -228,16 +228,16 @@ function renderCompare(){
   const ps=[...compare].map(id=>data.properties.find(p=>p.id===id)).filter(Boolean),root=$("compare");root.replaceChildren();
   $("compareHint").textContent=ps.length+" de 4 seleccionadas. La selección se guarda en este navegador.";
   if(!ps.length){const empty=el("div","empty");empty.append(el("p",null,"Selecciona propiedades del listado para comparar sus características, alertas y potencial."),button("Ir al listado",()=>setView("list"),"primary"));root.append(empty);return}
-  if(ps.length>1)root.append(el("p","compare-note","Desliza la tabla horizontalmente para ver todas las propiedades."));
+  if(ps.length>1)root.append(el("p","compare-note"+(ps.length===2?" pair":""),"Desliza la tabla horizontalmente para ver todas las propiedades."));
   const scroller=el("div","compare-scroll"),table=el("table"),head=el("thead"),body=el("tbody");
   scroller.tabIndex=0;scroller.setAttribute("role","region");scroller.setAttribute("aria-label","Tabla comparativa desplazable");
-  table.style.minWidth=(108+ps.length*168)+"px";
-  rowVals(head,"Característica",ps.map(p=>{
+  table.style.minWidth=(ps.length<=2?100+ps.length*120:108+ps.length*168)+"px";
+  rowVals(head,"Campo",ps.map(p=>{
     const h=el("div");h.append(button(p.title,()=>showDetail(p),"compare-property-btn"),button("Quitar",()=>{toggleCompare(p.id);$("clearCompare").focus()},"remove-compare"));return h
   }),true);
   rowVals(body,"Municipio",ps.map(p=>p.location.municipality));
   rowVals(body,"Evaluación",ps.map(p=>labels.phase[p.evaluation.phase]));
-  rowVals(body,"Disponibilidad",ps.map(p=>labels.availability[p.evaluation.availability]));
+  rowVals(body,"Anuncio",ps.map(p=>labels.availability[p.evaluation.availability]));
   rowVals(body,"Potencial",ps.map(p=>p.evaluation.minimum+"–"+p.evaluation.maximum+"/100"));
   rowVals(body,"Cobertura",ps.map(p=>p.evaluation.coverage+"%"));
   rowVals(body,"Principales alertas",ps.map(p=>[...p.evaluation.blockers,...p.concerns].join(" · ")||"No constan"));

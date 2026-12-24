@@ -35,11 +35,11 @@ def check(page, catalog, url, width):
     assert not external, "Initial list must not request third-party resources"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"List overflow at {width}px"
 
-    if width in (390, 1280):
+    if width in (320, 390, 1280):
         page.screenshot(path=OUTPUT / f"list-light-{width}.png")
     page.select_option("#theme", "dark")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
-    if width in (390, 1280):
+    if width in (320, 390, 1280):
         page.screenshot(path=OUTPUT / f"list-dark-{width}.png")
     page.fill("#search", "no-existe-9ff")
     expect(cards).to_have_count(0)
@@ -63,6 +63,7 @@ def check(page, catalog, url, width):
     expect(page.locator("#compare thead th")).to_have_count(3)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflow at {width}px"
     if width == 390:
+        assert page.locator(".compare-scroll").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Two properties should fit at 390px"
         page.screenshot(path=OUTPUT / "compare-dark-390.png")
     page.reload()
     expect(cards).to_have_count(count)
