@@ -10,6 +10,7 @@ Proyecto de segunda residencia rural, tranquila y progresivamente autosuficiente
 - [Procedimiento de búsqueda para agentes](docs/discovery.md)
 - [Comprobaciones antes de comprar](docs/due-diligence.md)
 - [Decisiones y preguntas abiertas](docs/decisions.md)
+- [Fotografías de anuncios y mantenimiento](docs/photos.md)
 - [Modelo de datos](docs/data-model.md)
 - [Catálogo de inmuebles](data/properties/)
 - [Historial de búsquedas](data/search-runs/)
@@ -35,6 +36,8 @@ Abre http://localhost:8000. No hay servidor de aplicación ni base de datos exte
 Cada inmueble tiene una referencia pública permanente (p. ej. `PC-001`), visible y buscable en la web. El ID técnico original y los identificadores de los portales se conservan.
 
 La web abre el listado por defecto, con vistas de mapa y comparación. El mapa se carga solo cuando se solicita; el tema y las propiedades seleccionadas se conservan localmente en el navegador (sin modificar los datos del repositorio).
+
+Las tarjetas muestran las galerías autorizadas enlazadas directamente a los portales. Puedes alternar la vista visual y compacta, abrir el visor a pantalla completa y navegar entre fotos e inmuebles. Consulta [fotografías y mantenimiento](docs/photos.md).
 
 En el mapa, abre la brújula **Explorar** para buscar pueblos, consultar indicadores de clima y conectividad, guardar zonas o exportar una selección. Consulta [cobertura y mantenimiento](docs/map.md).
 

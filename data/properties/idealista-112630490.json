@@ -135,5 +135,96 @@
     "Confirmar legalidad residencial con documentación, no solo con el anuncio",
     "Aclarar abastecimiento de agua y derechos de la balsa comunitaria",
     "Comprobar si el precio deja margen tras impuestos y gastos"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 26,
+      "count_kind": "items",
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/df/f0/04/1476660067.webp",
+          "thumbnail": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-P/0/id.pro.es.image.master/df/f0/04/1476660067.jpg"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/9c/b6/f8/1476660043.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/13/06/8f/1476660044.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/9c/a8/3a/1476660059.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/c1/3c/47/1476523499.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/d3/6e/ac/1476523391.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/54/28/39/1476523466.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/c6/3b/8d/1476523485.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/63/8b/1e/1476523467.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/82/92/25/1476523392.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/1f/2d/1d/1476523468.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/4a/8e/87/1476523357.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/37/57/b4/1476523359.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/cc/a0/25/1476523394.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/18/65/00/1476523404.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/81/fb/3a/1476523495.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/b8/7c/33/1476523470.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/52/70/e0/1476523360.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/38/62/b6/1476523471.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/dc/93/09/1476523363.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/9c/fa/2e/1476523362.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/ab/b3/73/1476523361.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/89/b5/52/1476523498.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/9c/2c/bc/1476523483.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/26/99/7f/1476523496.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/90/id.pro.es.image.master/46/5c/c1/1476523505.webp"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    }
   ]
 }

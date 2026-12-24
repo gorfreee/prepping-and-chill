@@ -127,5 +127,46 @@
     "Confirmar superficie real de patio y huerto",
     "Preguntar calefacción",
     "Valorar si el terreno limitado encaja con el uso buscado"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 8,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/a1cfaeaf-fd8b-450e-b097-17302a5e0565?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/a1cfaeaf-fd8b-450e-b097-17302a5e0565?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/1eb0c53c-0d24-4b59-a15d-9891bcf52c7b?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/1eb0c53c-0d24-4b59-a15d-9891bcf52c7b?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ab0de577-090e-4fc5-8af9-81f4751b1702?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/ab0de577-090e-4fc5-8af9-81f4751b1702?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2b5e73d6-5045-49d9-987a-ebf20648986f?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/2b5e73d6-5045-49d9-987a-ebf20648986f?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/64d55732-ef3f-426e-8735-35b84076d683?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/64d55732-ef3f-426e-8735-35b84076d683?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/134c1bd4-454a-4835-8164-5aa3a3cc449e?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d03f7fb2-cf5c-465e-bcc7-27ed11560dfb?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/30f53381-be5f-43b2-8a01-995c5e757468?rule=web_1200x0_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
   ]
 }

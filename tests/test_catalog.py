@@ -84,3 +84,28 @@ class CatalogueTests(unittest.TestCase):
         p=copy.deepcopy(self.p);p["facts"]["legal_status"]="verified_residential";p["evidence"]["legal_status"]={"source":"listing","note":"advertiser"}
         with self.assertRaisesRegex(ValueError,"documentary evidence"):
             build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
+
+    def test_gallery_validation(self):
+        p=copy.deepcopy(self.p)
+        gallery={"source":"listing","checked_at":"2026-12-24","status":"embedded",
+                 "count":1,"count_kind":"photos","images":[{"url":"https://cdn.example.com/photo.jpg"}],
+                 "authorization":"Permission recorded"}
+        p["photo_galleries"]=[gallery]
+        def validate():
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
+        validate()
+        gallery["count"]=0
+        with self.assertRaisesRegex(ValueError,"count smaller"):
+            validate()
+        gallery["count"]=1
+        gallery["images"][0]["url"]="https://127.0.0.1/image.jpg"
+        with self.assertRaisesRegex(ValueError,"public HTTPS image"):
+            validate()
+        gallery["images"][0]["url"]="https://cdn.example.com/photo.jpg"
+        gallery["source"]="missing"
+        with self.assertRaisesRegex(ValueError,"individual listing"):
+            validate()
+        gallery["source"]="listing"
+        del gallery["authorization"]
+        with self.assertRaisesRegex(ValueError,"authorization"):
+            validate()

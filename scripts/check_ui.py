@@ -31,14 +31,54 @@ def check(page, catalog, url, width):
     errors, external = [], []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("request", lambda req: external.append(req.url) if req.url.startswith("https://") else None)
-    # No dependency on live CDNs during CI; map failure must not break browsing.
-    page.route("https://**/*", lambda route: route.abort())
+    # Deterministic fixtures; no dependence on live CDNs during CI.
+    photos = {i[k] for p in properties for g in p.get("photo_galleries", [])
+              for i in g["images"] for k in ("url", "thumbnail") if k in i}
+    covers = {g["images"][0].get("thumbnail", g["images"][0]["url"])
+              for p in properties for g in p.get("photo_galleries", []) if g["images"]}
+    def remote(route):
+        if route.request.url in photos:
+            route.fulfill(status=200, content_type="image/svg+xml",
+                          body='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#758f76"/></svg>')
+        else:
+            route.abort()
+    page.route("https://**/*", remote)
     page.goto(url)
     cards = page.locator(".property")
     expect(cards).to_have_count(count)
     assert page.locator(".intro").count() == 0, "Intro should not occupy catalogue space"
     assert page.locator("#overview").bounding_box()["y"] > cards.first.bounding_box()["y"], "Overview should follow results"
-    assert not external, "Initial list must not request third-party resources"
+    assert set(external) <= covers, "Initial list must only request cover images"
+    if covers:
+        assert len(set(external)) < len(covers), "Initial list loaded every cover"
+        visual = cards.filter(has=page.locator(".gallery-card")).first
+        visual.locator(".gallery-card img").scroll_into_view_if_needed()
+        expect(visual.locator(".gallery-card img")).to_have_attribute("src", re.compile("^https://"))
+        expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^1 / \d+$"))
+        visual.locator(".gallery-card .gallery-next").click()
+        expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^2 / \d+$"))
+        visual.locator(".gallery-expand").click()
+        expect(page.locator("#photoViewer")).to_be_visible()
+        expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^2 / \d+$"))
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^3 / \d+$"))
+        assert page.locator("#photoThumbs button").count() <= 7
+        page.click("#photoZoom")
+        expect(page.locator("#photoStage")).to_have_class(re.compile("zoomed"))
+        page.click("#photoZoom")
+        assert page.evaluate("document.querySelector('#photoViewer').scrollWidth <= innerWidth")
+        page.screenshot(path=OUTPUT / f"gallery-{width}.png")
+        page.keyboard.press("Escape")
+        expect(page.locator("#photoViewer")).to_be_hidden()
+        page.click("#galleryMode")
+        expect(page.locator(".gallery-card")).to_have_count(0)
+        expect(page.locator("#galleryMode")).to_have_attribute("aria-pressed", "false")
+        page.reload()
+        expect(cards).to_have_count(count)
+        expect(page.locator(".gallery-card")).to_have_count(0)
+        page.click("#galleryMode")
+        expect(visual.locator(".gallery-card")).to_be_visible()
+        page.evaluate("window.scrollTo(0,0)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"List overflow at {width}px"
 
     if width in (320, 390, 1280):

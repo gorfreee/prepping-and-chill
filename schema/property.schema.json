@@ -470,6 +470,121 @@
         "minLength": 1
       },
       "minItems": 0
+    },
+    "photo_galleries": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "enum": [
+              "external",
+              "unverified",
+              "embedded"
+            ]
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "count_kind": {
+            "enum": [
+              "photos",
+              "items"
+            ]
+          },
+          "images": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 4096
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 4096
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "authorization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "source",
+          "checked_at",
+          "status",
+          "count",
+          "count_kind",
+          "images"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "embedded"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "authorization"
+              ],
+              "properties": {
+                "images": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "images": {
+                  "maxItems": 0
+                }
+              },
+              "not": {
+                "required": [
+                  "authorization"
+                ]
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "required": [

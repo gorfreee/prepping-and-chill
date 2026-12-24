@@ -128,5 +128,284 @@
     "Confirmar si puede usarse en invierno sin calefacción",
     "Aclarar agua potable, luz y legalidad residencial",
     "Obtener coordenadas municipales de PARES o IGN para el mapa"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 89,
+      "count_kind": "items",
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/f5/d3/da/1348721707.jpg"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/13/3b/44/1348721740.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/4e/24/51/1348721687.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ac/85/dd/1348721694.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/24/8c/66/1348721761.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0c/e1/4b/1348721696.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/12/12/e3/1348721672.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/f8/87/3b/1348721689.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0c/a7/84/1348721691.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/db/42/a0/1348721700.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/cb/61/e3/1348721695.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/00/2b/37/1348721693.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ee/97/b2/1348721706.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ee/39/a9/1348721690.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a1/88/b4/1348721671.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/d2/8d/b5/1348721705.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/c3/59/bb/1348721699.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a7/8e/f4/1348721735.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/33/73/aa/1348721698.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/5c/67/73/1348721704.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/7f/3a/16/1348721702.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/9c/2d/b2/1348721708.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0d/97/2e/1348721701.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/95/5d/1b/1348721725.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/f1/2e/03/1348721728.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/18/8d/82/1348721686.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/66/c2/5a/1348721807.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/61/36/dc/1348721745.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/50/2e/22/1348721604.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/88/4c/f8/1348721692.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/02/15/f6/1348721714.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/40/f4/f2/1348721734.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/f5/57/2a/1348721779.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/03/8c/39/1348721811.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/63/2a/fa/1348721744.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/2b/33/86/1348721738.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/09/ef/38/1348721673.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/35/31/ea/1348721697.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/64/67/53/1348721674.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/4d/00/6e/1348721727.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/33/f1/e7/1348721710.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/00/01/43/1348721729.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/41/05/12/1348721736.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/95/be/41/1348721730.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/e6/62/7a/1348721731.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/85/0f/85/1348721757.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/b2/48/46/1348721759.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/de/85/41/1348721765.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/8e/66/ba/1348721766.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/95/ea/54/1348721763.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/42/9c/ea/1348721775.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/6e/bd/2e/1348721776.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/48/c2/c4/1348721768.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/61/9d/d8/1348721737.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/44/9e/69/1348721777.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/b8/a9/3f/1348721739.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/d2/24/f3/1348721778.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/5e/19/b1/1348721774.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/34/78/1c/1348721796.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ff/27/dc/1348721741.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/e9/a7/0a/1348721799.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/df/5b/10/1348721780.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/32/63/66/1348721781.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/e4/19/dd/1348721782.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/02/ee/08/1348721803.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/7f/f8/37/1348721804.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/db/e2/28/1348721783.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0f/38/79/1348721742.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/02/3b/b1/1348721743.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/d6/5b/4b/1348721815.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/c7/28/6c/1348721816.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/fc/52/02/1348721818.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/b3/2d/3a/1348721813.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/06/0f/7e/1348721821.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/9a/08/ee/1348721814.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/60/fc/c0/1348721825.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a3/c8/f3/1348721835.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/da/29/8c/1348721837.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/63/d6/bc/1348721826.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/5b/e2/a9/1348721841.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/c1/b1/a9/1348721827.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0a/a7/fc/1348721829.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/61/7d/22/1348721839.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ff/b0/06/1348721840.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/0d/52/b8/1348721842.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/67/94/a2/1348721843.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/69/79/8a/1348721845.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/bd/56/4a/1348721677.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/eb/ec/ff/1348721844.webp"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    }
   ]
 }

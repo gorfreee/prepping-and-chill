@@ -10,12 +10,12 @@ Este repositorio es la fuente de verdad. Lee primero README.md y sigue sus enlac
 - Si no hay cambios relevantes, informa sin crear commits vacíos. Resume los cambios y las verificaciones realizadas al propietario.
 
 ## Trabajo de discovery
-1. Parte de main actualizado. Lee docs/discovery.md, docs/data-model.md, docs/scoring.md y docs/areas.md, además de los requisitos.
+1. Parte de main actualizado. Lee docs/discovery.md, docs/data-model.md, docs/scoring.md, docs/areas.md y docs/photos.md, además de los requisitos.
 2. Inspecciona todos los registros existentes; busca oportunidades nuevas y revisa anuncios anteriores. Emplea fuentes públicas permitidas, sin eludir restricciones ni hacer scraping prohibido.
 3. Un archivo JSON por inmueble físico, no por anuncio. Busca por ID del portal, URL, municipio, superficies y descripción; si hay duplicado confirmado añade la fuente al inmueble existente. Si es dudoso, indícalo y no fusiones sin evidencia.
 4. Registra fuentes directas, fecha, precisión geográfica, hechos y su evidencia. No inventes datos, precios, coordenadas, tiempo de viaje ni legalidad. Usa null para lo desconocido. Una ficha indexada no acredita disponibilidad; los datos del anunciante no son verificación independiente.
 5. No borres el histórico. Registra cambios de precio, disponibilidad y hechos contradictorios; conserva las razones de descarte. Marca retirado solo con evidencia explícita; ante bloqueo o error marca no comprobable.
-6. No contactes con vendedores, no realices pagos ni compromisos. No publiques teléfonos, correos, nombres de particulares, documentos privados, fotos del portal o direcciones exactas.
+6. No contactes con vendedores, no realices pagos ni compromisos. No publiques teléfonos, correos, nombres de particulares, documentos privados, archivos de fotos del portal o direcciones exactas. Para fotografías solo guarda enlaces HTTPS directos autorizados y observados, según [docs/photos.md](docs/photos.md); actualiza las galerías en cada discovery sin API ni descarga.
 7. Registra el alcance, URLs consultadas, limitaciones y resultados en data/search-runs/AAAA-MM-DD-slug.md. Ejecuta `python3 scripts/build.py` y `python3 -m unittest discover -s tests -v`. No edites dist.
 8. Publica el resultado validado mediante un commit directo en main. Describe altas, cambios, descartes y verificaciones. No cambies criterios sin autorización. Si no hay cambios relevantes, informa sin crear ruido.
 

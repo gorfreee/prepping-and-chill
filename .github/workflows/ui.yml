@@ -3,12 +3,18 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - 'data/properties/**'
+      - 'schema/property.schema.json'
+      - 'scripts/build.py'
       - 'scripts/check_ui.py'
       - '.github/workflows/ui.yml'
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'data/properties/**'
+      - 'schema/property.schema.json'
+      - 'scripts/build.py'
       - 'scripts/check_ui.py'
       - '.github/workflows/ui.yml'
   workflow_dispatch:

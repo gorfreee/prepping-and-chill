@@ -143,5 +143,62 @@
     "Derechos de agua y análisis de caudal",
     "Confirmar titularidad y uso, acceso y costes",
     "Comparar identificadores de las dos fincas de Ateca"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 15,
+      "count_kind": "items",
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/c3/a6/02/135612349.jpg"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a8/78/99/135612480.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/26/9f/bc/135612500.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/48/d2/41/135612501.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/32/89/19/135612569.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/7d/8c/e5/135612597.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/87/c0/6f/135612599.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/8f/36/d8/135612681.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/7f/72/86/135612772.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/4f/d0/20/135612789.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/aa/86/ad/135612828.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/9a/a0/12/135612829.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/30/bf/da/135612896.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/63/2c/0a/135612951.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/65/4f/76/135612955.webp"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    }
   ]
 }

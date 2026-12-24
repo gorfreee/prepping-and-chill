@@ -143,5 +143,87 @@
     "Aclarar qué obra falta y si la casa es usable ya",
     "Confirmar agua, luz, acceso y uso residencial",
     "Separar superficie de casa y anexos"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 19,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/c9abe523-1ddd-4d98-859b-3ce5289b35e3?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/c9abe523-1ddd-4d98-859b-3ce5289b35e3?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cfc40768-1ad4-4fa6-80d5-796b7938d0d8?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/cfc40768-1ad4-4fa6-80d5-796b7938d0d8?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/78df9154-be86-4cf4-9454-5a35bde9e1df?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/78df9154-be86-4cf4-9454-5a35bde9e1df?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/35384a13-df72-4ad7-b284-a64c1f9a1449?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/35384a13-df72-4ad7-b284-a64c1f9a1449?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/21d35531-7b48-4421-a42f-f606695d9083?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/21d35531-7b48-4421-a42f-f606695d9083?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c035d654-64c7-4069-ad08-87e0d36e9665?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7a73993a-6ef0-4c84-a73d-12eb3e491ac1?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/41f7349d-b3a0-47b3-8d45-aa834cf01b40?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5efc3904-77ac-41e7-b520-d870c82fe5e7?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/249281bc-0f50-4f2e-8a6b-f6a04305512f?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7ae1f3b1-294d-48c5-a71d-350f79bee273?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/38f5ed45-e4a3-4c0c-83d6-b9a5eb86e0f4?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c361b426-8bf1-4e58-8c74-8bdfd6fa02c4?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6f50c403-7d99-4c0a-be1c-98000bd469c1?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fdfd52c8-93e3-46d0-9735-316994c87959?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/038709ec-099a-47ed-93c0-96dd0abefd4b?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/622f4bba-438f-4158-a926-851b9e710825?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6015f3d6-0990-4f0e-a6f2-265a4cce2c1c?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/439bb686-11b9-4722-a287-cdc10e1a355d?rule=web_1200x0_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "habitaclia",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": 19,
+      "count_kind": "photos",
+      "images": []
+    }
   ]
 }

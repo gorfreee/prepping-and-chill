@@ -7,7 +7,7 @@ const labels={availability:{listed:"Ficha consultada",unverified:"Anuncio no com
 const factorLabels={price:"Precio",travel:"Viaje",land:"Terreno",dwelling:"Vivienda",water:"Agua",setting:"Entorno",energy:"Energía",climate:"Clima"};
 const FILTER_IDS=["area","maxPrice","minLand","phase","water"];
 const storage={get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
-let data,visible=[],compare=new Set(),view="list",map,markers,currentGroup,highlighted=null,mapReady=false,mapPromise;
+let data,visible=[],visualPhotos=storage.get("pc-photo-mode")!=="compact",compare=new Set(),view="list",map,markers,currentGroup,highlighted=null,mapReady=false,mapPromise;
 const scrollPositions={list:0,map:0,compare:0};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function link(text,url,cls){const a=el("a",cls,text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
@@ -126,7 +126,7 @@ function renderMap(fit=false){
       const local=ps.filter(p=>p.location.municipality===town);
       if(towns.length>1)pop.append(el("strong",null,town));
       pop.append(button("Ver tiempos en coche",()=>window.atlas.drive(local[0].location),"drive-link"));
-      for(const p of local)pop.append(button(p.reference+" · "+p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
+      for(const p of local){pop.append(button(p.reference+" · "+p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));const photos=gallery.create(p,{variant:"popup"});if(photos)pop.append(photos)}
     }
     marker.bindPopup(pop,{maxHeight:Math.max(145,map.getSize().y-125),maxWidth:Math.min(295,map.getSize().x-70),autoPanPaddingTopLeft:[14,30]});
     if(ps.some(p=>p.id===highlighted))currentGroup=marker;
@@ -222,7 +222,10 @@ function card(p){
   const f=p.facts,e=p.evaluation,article=el("article","property"+(highlighted===p.id?" highlight":""));article.dataset.id=p.id;
   const head=el("div","property-head"),left=el("div"),title=el("h3","property-title");
   title.append(button(p.title,()=>showDetail(p)));const meta=el("div","property-meta");meta.append(el("span","property-ref",p.reference),el("span","location",p.location.municipality+" · "+p.location.province));left.append(meta,title);
-  head.append(left,el("div","price",euro(f.price_eur)));article.append(head);
+  head.append(left,el("div","price",euro(f.price_eur)));
+  const photos=gallery.create(p,{variant:"card",visual:visualPhotos});
+  if(photos?.classList.contains("gallery-carousel"))article.append(photos);
+  article.append(head);if(photos&&!photos.classList.contains("gallery-carousel"))article.append(photos);
   const badges=statusBadges(p);if(badges)article.append(badges);
   const metrics=el("div","metrics");
   for(const [k,v,unknown] of [["Terreno",fact("land_m2",f.land_m2),f.land_m2==null],["Casa",fact("built_m2",f.built_m2),f.built_m2==null],["Agua",fact("water",f.water),f.water==null],["Madrid → municipio",travel(f.travel_minutes_madrid),f.travel_minutes_madrid==null]]){
@@ -280,7 +283,7 @@ function render(){
   if(sort==="recent")visible.sort((a,b)=>b.last_reviewed.localeCompare(a.last_reviewed));
   $("count").textContent=visible.length+(visible.length===data.properties.length?"":" de "+data.properties.length)+(data.properties.length===1?" propiedad":" propiedades");
   $("loading").hidden=true;
-  $("results").replaceChildren(...visible.map(card));
+  gallery.dispose($("results"));$("results").replaceChildren(...visible.map(card));
   if(!visible.length){const empty=el("div","empty");empty.append(el("p",null,"Ninguna propiedad coincide con estos filtros."),button("Restablecer filtros",resetFilters,"secondary"));$("results").append(empty)}
   filterUI();syncCompareButtons();renderMap(true);
   if(view==="compare")renderCompare();
@@ -291,7 +294,7 @@ function rowVals(tbody,label,values,header=false){
 }
 function renderCompare(){
   if(!data)return;
-  const ps=[...compare].map(id=>data.properties.find(p=>p.id===id)).filter(Boolean),root=$("compare");root.replaceChildren();
+  const ps=[...compare].map(id=>data.properties.find(p=>p.id===id)).filter(Boolean),root=$("compare");gallery.dispose(root);root.replaceChildren();
   $("compareHint").textContent=ps.length+" de 4 seleccionadas. La selección se guarda en este navegador.";
   if(!ps.length){const empty=el("div","empty");empty.append(el("p",null,"Selecciona propiedades del listado para comparar sus características, alertas y potencial."),button("Ir al listado",()=>setView("list"),"primary"));root.append(empty);return}
   if(ps.length>1)root.append(el("p","compare-note"+(ps.length===2?" pair":""),"Desliza la tabla horizontalmente para ver todas las propiedades."));
@@ -301,6 +304,7 @@ function renderCompare(){
   rowVals(head,"Campo",ps.map(p=>{
     const h=el("div");h.append(el("span","property-ref",p.reference),button(p.title,()=>showDetail(p),"compare-property-btn"),button("Quitar",()=>{toggleCompare(p.id);$("clearCompare").focus()},"remove-compare"));return h
   }),true);
+  rowVals(body,"Fotos",ps.map(p=>gallery.create(p,{variant:"compare"})||"—"));
   rowVals(body,"Municipio",ps.map(p=>p.location.municipality));
   rowVals(body,"Potencial",ps.map(p=>p.evaluation.minimum+"–"+p.evaluation.maximum+"/100"));
   rowVals(body,"Cobertura",ps.map(p=>p.evaluation.coverage+"%"));
@@ -320,7 +324,8 @@ function detailDisclosure(root,title,open=false){
 function showDetail(p){
   const e=p.evaluation,root=$("detailBody"),title=el("h2",null,p.title);title.id="detailTitle";
   $("detailReference").textContent=p.reference;
-  root.replaceChildren(el("p","location",p.location.municipality+" · "+p.location.area+" · Ubicación aproximada"),title,el("p","price",euro(p.facts.price_eur)),el("p",null,p.summary));
+  gallery.dispose(root);root.replaceChildren(el("p","location",p.location.municipality+" · "+p.location.area+" · Ubicación aproximada"),title,el("p","price",euro(p.facts.price_eur)));
+  const photos=gallery.create(p,{variant:"detail"});if(photos)root.append(photos);root.append(el("p",null,p.summary));
   const badges=statusBadges(p);if(badges)root.append(badges);
   root.append(el("p","last-reviewed","Última revisión: "+dateLabel(p.last_reviewed)),scoreBar(p));
   section(root,"Alertas y límites",[...e.blockers,...p.concerns],"risk-list");
@@ -349,6 +354,9 @@ function setFiltersOpen(open){
 }
 function initControls(){
   initTheme();
+  gallery.init(()=>view==="compare"?[...compare].map(id=>data.properties.find(p=>p.id===id)).filter(Boolean):visible);
+  function syncPhotoMode(){const b=$("galleryMode");b.setAttribute("aria-pressed",String(visualPhotos));b.title=visualPhotos?"Cambiar a tarjetas compactas":"Mostrar fotografías en las tarjetas"}
+  syncPhotoMode();$("galleryMode").addEventListener("click",()=>{visualPhotos=!visualPhotos;storage.set("pc-photo-mode",visualPhotos?"visual":"compact");syncPhotoMode();if(data)render()});
   for(const b of document.querySelectorAll(".view-btn"))b.addEventListener("click",()=>setView(b.dataset.view));
   $("filterToggle").addEventListener("click",()=>setFiltersOpen($("filterPanel").hidden));
   $("applyFilters").addEventListener("click",()=>{setFiltersOpen(false);$("filterToggle").focus()});
@@ -356,6 +364,7 @@ function initControls(){
   $("fit").addEventListener("click",()=>window.atlas.exploring?window.atlas.candidates():renderMap(true));
   $("clearCompare").addEventListener("click",()=>{compare.clear();storage.set("pc-compare","[]");syncCompareButtons();renderCompare()});
   $("closeDetail").addEventListener("click",()=>$("detail").close());
+  $("detail").addEventListener("close",()=>{gallery.dispose($("detailBody"));$("detailBody").replaceChildren()});
   $("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close()});
   const menu=document.querySelector(".project-menu");
   for(const event of ["click","focusin"])document.addEventListener(event,e=>{
@@ -380,6 +389,7 @@ async function start(){
       }
     }
     try{const saved=JSON.parse(storage.get("pc-compare")||"[]");if(Array.isArray(saved))compare=new Set(saved.filter(id=>data.properties.some(p=>p.id===id)).slice(0,4))}catch{}
+    $("galleryMode").hidden=!data.properties.some(p=>gallery.galleries(p).some(g=>g.images.length));
     calcStats();
     [...new Set(data.properties.map(p=>p.location.area))].sort().forEach(area=>{let opt=el("option",null,area);opt.value=area;$("area").append(opt)});
     for(const id of ["search","sort",...FILTER_IDS])$(id).addEventListener(["search","maxPrice","minLand"].includes(id)?"input":"change",render);

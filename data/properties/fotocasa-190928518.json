@@ -137,5 +137,123 @@
     "Confirmar legalidad residencial, agua y estado real",
     "Comprobar si el jardín permite cultivo o solo uso ornamental",
     "Valorar margen tras impuestos y gastos"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 31,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/369a0937-0734-4c8e-9844-7c71ca452e33?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/369a0937-0734-4c8e-9844-7c71ca452e33?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ffe70d1f-c4e5-4d21-b10c-eb20ea595216?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/ffe70d1f-c4e5-4d21-b10c-eb20ea595216?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d895df4e-efbe-48e2-ae57-e5cf13a47181?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/d895df4e-efbe-48e2-ae57-e5cf13a47181?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8f4cee8f-ae77-4d68-9316-f7c0529bee67?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/8f4cee8f-ae77-4d68-9316-f7c0529bee67?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c4478277-5e75-489e-8fd0-32e786ff5914?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/c4478277-5e75-489e-8fd0-32e786ff5914?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2df4e168-a075-4ffe-86f5-325a17d595c9?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/02e68b0c-6a05-482b-acd3-e1d128f4fe8a?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a95d16db-8fbd-4859-84a4-d62feee25790?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fc76abb5-a0dd-45cd-b3b3-8d1c016567bf?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d4ef6013-5f4c-4d74-9801-cf2aa01c9699?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bfdbae18-b404-4bd6-a936-14103b78f8eb?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d6cbe9ff-493d-4dae-8dd3-8995478fde9f?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/328a8107-a249-4751-b23c-cb0b174295f5?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cedabaed-7ceb-4d53-85ca-2fab8e0d4e04?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ca407133-0852-4c84-a5b2-9fcc1887c474?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/35ad51a8-0bf7-4f75-abb4-62abc3e0f636?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a4bf7d2a-a921-4c73-a414-b55ddc0dd184?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3526b823-ffe7-4d03-8d75-d22a68bc5bff?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/19945ab9-81fc-4080-9b6c-703de902ad8b?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4a07f178-48ea-4fe6-9a5d-fb69f084e711?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/813e74ea-3dfd-4143-8e9e-26bd880ef837?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/31ec4341-cfca-439b-8875-59bad5bcc1f6?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/35d9962b-fd04-4372-a164-16b617c06cb4?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/310b204d-1f02-4a8e-b595-0731f8eb77d5?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ed1ea605-6393-493f-b956-4f5367725064?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d2b27030-2314-42bf-97a0-5202363d28c5?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/119bd036-dacd-49b3-a96b-dbeb9088c1d8?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c5e5f485-3ed3-4f5f-b68a-fb88dfbf2b14?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7a6d7ed8-f63d-41e0-a618-ba02ac03fc0d?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/efdfe4ce-a067-4550-b9bb-f6af706ed584?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/1abc670e-79b8-471b-b8e2-7d0568c81622?rule=web_1200x0_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "habitaclia",
+      "checked_at": "2026-12-24",
+      "status": "unverified",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
   ]
 }

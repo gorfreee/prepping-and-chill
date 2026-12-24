@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import gzip
+import ipaddress
 import math
 from collections import defaultdict
 import datetime as dt
@@ -52,6 +53,32 @@ def validate(p, path, today, seen_ids, seen_urls, seen_external, seen_refs):
             seen_urls.add(k); seen_external.add(ext)
     require(any(s["kind"] == "listing" for s in sources.values()), "at least one individual listing required")
     require(p["first_seen"] <= p["last_reviewed"] <= today.isoformat(), "invalid dates")
+    gallery_sources = set()
+    for gallery in p.get("photo_galleries", []):
+        sid = gallery["source"]
+        require(sid in sources and sources[sid]["kind"] == "listing" and sources[sid]["method"] != "index",
+                "photo gallery must reference an individual listing")
+        require(sid not in gallery_sources, "duplicate photo gallery source")
+        gallery_sources.add(sid)
+        require(p["first_seen"] <= gallery["checked_at"] <= today.isoformat(), "invalid photo gallery date")
+        images = gallery["images"]
+        require(gallery["count"] is None or gallery["count"] >= len(images), "gallery count smaller than linked images")
+        require(len({image["url"] for image in images}) == len(images), "duplicate photo URL")
+        for image in images:
+            for field in ("url", "thumbnail"):
+                if field not in image:
+                    continue
+                try:
+                    u = urlsplit(image[field])
+                    host = u.hostname or ""
+                    try:
+                        public_host = ipaddress.ip_address(host).is_global
+                    except ValueError:
+                        public_host = "." in host and not host.lower().endswith((".localhost", ".local", ".internal", ".test"))
+                    valid = u.scheme == "https" and public_host and not u.username and not u.password and u.port in (None, 443)
+                except ValueError:
+                    valid = False
+                require(valid, "photo URL must be a public HTTPS image link")
     f = p["facts"]; evidence = p["evidence"]
     require(set(evidence) == {k for k,v in f.items() if v is not None}, "evidence keys must exactly match known facts")
     for field, e in evidence.items():

@@ -140,5 +140,93 @@
     "Confirmar que es vivienda y no construcción de recreo",
     "Verificar agua, luz y acceso",
     "Valorar si 75 m² bastan para fines de semana y estancias posteriores"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 21,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/0b5e2388-fde0-40d7-a062-67bd09932f37?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/0b5e2388-fde0-40d7-a062-67bd09932f37?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5d4975d7-21ef-4b0c-8b9e-678ee456f7a0?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/5d4975d7-21ef-4b0c-8b9e-678ee456f7a0?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4fb39ecc-026e-46e3-a81c-84638f3ad3f3?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/4fb39ecc-026e-46e3-a81c-84638f3ad3f3?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/408b5bb8-2b19-41a9-b04f-00dec0c8f0f7?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/408b5bb8-2b19-41a9-b04f-00dec0c8f0f7?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4872bae6-53c8-4cd2-987f-8d828f6aec59?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/4872bae6-53c8-4cd2-987f-8d828f6aec59?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c0f2498a-f93e-4284-a43f-bcdf5ed7364f?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2e9a5aa2-b1d1-4fd3-90db-5c09b75e5f82?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/312b5f10-9fa1-42c2-9a98-b574cda2d9de?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8c9178e4-1a71-4824-8364-780276da9e28?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cfae2c70-0ea4-47f5-b0c2-34bc2e49fd98?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c1961a07-e083-450b-a774-4647f9760e81?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6c8ea163-baf1-4a5d-819b-fcc1f3924c97?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4c12042a-fe4a-452f-8271-0989109b246b?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4b6e7486-c3ce-4207-b5db-957b4c7d0686?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cb5f4ee3-cff4-4180-94a8-68dd6cbdabe8?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/42c48034-78c2-462d-8bab-de9988f85c8a?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f6c01557-11ac-423a-9de7-da1e95ba0021?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d519ae40-06c3-4012-a52a-853a30ee4362?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/80623ce5-8151-40b6-8814-2505e7780bad?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4b5ab377-f448-4a9d-82ee-9f3c5faea69c?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fc4ca719-ade4-4bf2-b3c5-f701a5e55ba0?rule=web_1200x0_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "habitaclia",
+      "checked_at": "2026-12-24",
+      "status": "unverified",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
   ]
 }

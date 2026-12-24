@@ -137,5 +137,15 @@
     "Abrir ficha individual de Idealista u otra fuente que acredite la parcela",
     "Confirmar legalidad residencial, agua y acceso",
     "Comprobar distancia real a servicios de Borja"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "unverified",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
   ]
 }

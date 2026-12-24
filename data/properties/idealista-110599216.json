@@ -158,5 +158,110 @@
     "Revisar legalidad de casa/anexos y presupuestar reforma",
     "Confirmar costes de intermediación",
     "Aclarar si puede usarse ya en fines de semana"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 13,
+      "count_kind": "items",
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/8a/9b/40/1409782547.jpg"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/34/c5/a9/1409782548.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ff/84/cc/1409782549.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/06/ca/77/1409782550.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a4/c0/ba/1409782551.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/e8/a9/5f/1409782552.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a3/ab/0a/1409782553.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/77/0e/9d/1409782554.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a5/05/de/1409782565.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/53/c9/ca/1409782566.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/12/d1/45/1409782567.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/22/93/b1/1409782568.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/1c/b2/cf/1409782569.webp"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "alternate",
+      "checked_at": "2026-12-24",
+      "status": "embedded",
+      "count": 13,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/a4b2d6c9-1cc0-4bce-921a-0abdfe79296d?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/a4b2d6c9-1cc0-4bce-921a-0abdfe79296d?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bf86d1fa-6894-4224-9317-1d640a65a9d8?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/bf86d1fa-6894-4224-9317-1d640a65a9d8?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/53268931-ee6d-4cde-a54e-3cd8d63d62af?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/53268931-ee6d-4cde-a54e-3cd8d63d62af?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/49f862d2-464a-45c3-a00e-07ddc1a6483f?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/49f862d2-464a-45c3-a00e-07ddc1a6483f?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7fdebd48-1432-467e-a645-17e61450a1c2?rule=web_1200x0_ar",
+          "thumbnail": "https://static.fotocasa.es/images/ads/7fdebd48-1432-467e-a645-17e61450a1c2?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f856553c-be80-4ce1-b465-4a29ddb739ca?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/75336df9-02f6-4c16-8dd2-5c6546749ef1?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5074bdec-260f-4711-8eb4-d1ea79126d3f?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/eaef40c6-273b-4a33-9cea-2980f62f3dcf?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/215ce1dd-9164-48ba-bb3b-97fe6ab13d7d?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6456927e-cc4a-40db-881c-7b2aa37f3030?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fb12a49b-bbd7-41f7-b4fd-f111bd61606a?rule=web_1200x0_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4bbb2bd7-607b-4fd9-8025-9f920c11a28e?rule=web_1200x0_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
   ]
 }
