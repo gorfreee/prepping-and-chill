@@ -103,7 +103,7 @@ function renderMap(fit=false){
     const icon=L.divIcon({className:"custom-icon",html:'<span class="pin '+cls+(ps.some(x=>x.id===highlighted)?" selected":"")+'">'+ps.length+"</span>",iconSize:[34,34],iconAnchor:[17,17]});
     const marker=L.marker([loc.lat,loc.lon],{icon,title:loc.municipality+" · "+ps.length+(ps.length===1?" propiedad":" propiedades"),alt:loc.municipality}).addTo(markers);
     const pop=el("div","map-popup");pop.append(el("strong",null,loc.municipality),el("small",null,"Ubicación aproximada"));
-    for(const p of ps)pop.append(button(p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
+    for(const p of ps)pop.append(button(p.reference+" · "+p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
     marker.bindPopup(pop);
     if(ps.some(p=>p.id===highlighted))currentGroup=marker;
   });
@@ -137,7 +137,7 @@ function filters(){
   const max=$("maxPrice").value===""?Infinity:Math.max(0,Number($("maxPrice").value));
   const min=$("minLand").value===""?0:Math.max(0,Number($("minLand").value));
   return data.properties.filter(p=>{
-    const f=p.facts;const searchable=normalize([p.title,p.location.municipality,p.location.province,p.location.area,p.summary,...p.strengths,...p.concerns,...Object.entries(f).map(([k,v])=>fact(k,v))].join(" "));
+    const f=p.facts;const searchable=normalize([p.reference,p.id,p.title,p.location.municipality,p.location.province,p.location.area,p.summary,...p.strengths,...p.concerns,...Object.entries(f).map(([k,v])=>fact(k,v))].join(" "));
     return terms.every(q=>searchable.includes(q))&&(!area||p.location.area===area)&&(!phase||p.evaluation.phase===phase)
       &&(max===Infinity||f.price_eur!=null&&f.price_eur<=max)&&(min===0||f.land_m2!=null&&f.land_m2>=min)
       &&(!water||water==="unknown"&&f.water==null||water==="none"&&f.water==="none"||water==="yes"&&f.water!=null&&f.water!=="none");
@@ -176,7 +176,7 @@ function toggleCompare(id){
 function card(p){
   const f=p.facts,e=p.evaluation,article=el("article","property"+(highlighted===p.id?" highlight":""));article.dataset.id=p.id;
   const head=el("div","property-head"),left=el("div"),title=el("h3","property-title");
-  title.append(button(p.title,()=>showDetail(p)));left.append(el("div","location",p.location.municipality+" · "+p.location.province),title);
+  title.append(button(p.title,()=>showDetail(p)));const meta=el("div","property-meta");meta.append(el("span","property-ref",p.reference),el("span","location",p.location.municipality+" · "+p.location.province));left.append(meta,title);
   head.append(left,el("div","price",euro(f.price_eur)));article.append(head);
   const status=el("div","statusline");status.append(el("span","tag "+e.phase,labels.phase[e.phase]),el("span","tag availability",labels.availability[e.availability]));article.append(status);
   const metrics=el("div","metrics");
@@ -233,7 +233,7 @@ function renderCompare(){
   scroller.tabIndex=0;scroller.setAttribute("role","region");scroller.setAttribute("aria-label","Tabla comparativa desplazable");
   table.style.minWidth=(ps.length<=2?100+ps.length*120:108+ps.length*168)+"px";
   rowVals(head,"Campo",ps.map(p=>{
-    const h=el("div");h.append(button(p.title,()=>showDetail(p),"compare-property-btn"),button("Quitar",()=>{toggleCompare(p.id);$("clearCompare").focus()},"remove-compare"));return h
+    const h=el("div");h.append(el("span","property-ref",p.reference),button(p.title,()=>showDetail(p),"compare-property-btn"),button("Quitar",()=>{toggleCompare(p.id);$("clearCompare").focus()},"remove-compare"));return h
   }),true);
   rowVals(body,"Municipio",ps.map(p=>p.location.municipality));
   rowVals(body,"Evaluación",ps.map(p=>labels.phase[p.evaluation.phase]));
@@ -253,6 +253,7 @@ function detailDisclosure(root,title,open=false){
 }
 function showDetail(p){
   const e=p.evaluation,root=$("detailBody"),title=el("h2",null,p.title);title.id="detailTitle";
+  $("detailReference").textContent=p.reference;
   root.replaceChildren(el("p","location",p.location.municipality+" · "+p.location.area+" · Ubicación aproximada"),title,el("p","price",euro(p.facts.price_eur)),el("p",null,p.summary));
   const status=el("div","statusline");status.append(el("span","tag "+e.phase,labels.phase[e.phase]),el("span","tag availability",labels.availability[e.availability]));root.append(status,el("p","location","Revisado "+dateLabel(p.last_reviewed)+" · Precio anunciado, no coste total"),scoreBar(p));
   section(root,"Alertas y límites",[...e.blockers,...p.concerns],"risk-list");

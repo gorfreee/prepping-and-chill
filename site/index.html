@@ -38,19 +38,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="intro" aria-labelledby="pageTitle">
-    <div><h1 id="pageTitle">Fincas rurales</h1><p>Corredor noreste de Madrid</p></div>
-    <p class="updated" id="updated" role="status">Cargando catálogo…</p>
-  </section>
-  <details class="overview" id="overview">
-    <summary><span>Resumen del catálogo</span><span class="overview-brief"><strong id="statTotal">—</strong> inmuebles · <strong id="statTowns">—</strong> municipios</span></summary>
-    <div class="stats">
-      <article><span>Sin bloqueo conocido</span><strong id="statPotential">—</strong><small>Con comprobaciones pendientes</small></article>
-      <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong><small>No incluye gastos o adaptación</small></article>
-    </div>
-    <p class="quality-note">Los anuncios son pistas de investigación: no acreditan disponibilidad, legalidad ni habitabilidad.</p>
-  </details>
-
+  <h1 class="sr-only">Catálogo de fincas</h1>
   <div class="view-nav-wrap">
     <nav class="view-nav" aria-label="Vistas del catálogo">
       <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-controls="workspace"><span class="nav-symbol" aria-hidden="true">☷</span>Listado</button>
@@ -60,7 +48,7 @@
   </div>
   <section class="catalog-tools" id="catalogTools" aria-label="Búsqueda y filtros">
     <div class="quick-tools">
-      <div class="search-wrap"><label class="sr-only" for="search">Buscar propiedades</label><input id="search" type="search" placeholder="Buscar propiedades…" autocomplete="off"></div>
+      <div class="search-wrap"><label class="sr-only" for="search">Buscar propiedades</label><input id="search" type="search" placeholder="Buscar por ID, municipio…" autocomplete="off"></div>
       <button type="button" id="filterToggle" class="secondary filter-toggle" aria-expanded="false" aria-controls="filterPanel">Filtros <span class="count-pill" id="filterCount" hidden>0</span></button>
     </div>
     <div id="filterPanel" class="filter-panel" hidden>
@@ -92,6 +80,15 @@
     <div id="compare"></div>
   </section>
   <p id="selectionMessage" role="status" class="sr-only"></p>
+  <details class="overview" id="overview">
+    <summary><span>Resumen del catálogo</span><span class="overview-brief"><strong id="statTotal">—</strong> inmuebles · <strong id="statTowns">—</strong> municipios</span></summary>
+    <div class="stats">
+      <article><span>Sin bloqueo conocido</span><strong id="statPotential">—</strong><small>Con comprobaciones pendientes</small></article>
+      <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong><small>No incluye gastos o adaptación</small></article>
+    </div>
+    <p class="quality-note updated" id="updated" role="status">Cargando catálogo…</p>
+    <p class="quality-note">Los anuncios son pistas de investigación: no acreditan disponibilidad, legalidad ni habitabilidad.</p>
+  </details>
   <details class="guidance">
     <summary>Cómo interpretar esta información</summary>
     <p>La puntuación es un intervalo de potencial, no una valoración de compra. El mínimo refleja factores documentados; el máximo incluye los desconocidos. La cobertura indica cuánto se conoce. Los anuncios no acreditan legalidad, disponibilidad ni estado real.</p>
@@ -102,7 +99,7 @@
 <footer><span>Prepping &amp; Chill · Catálogo versionado en GitHub</span><span>Información orientativa, no una oferta inmobiliaria.</span></footer>
 <dialog id="detail" aria-labelledby="detailTitle">
   <div class="dialog-shell">
-    <header class="dialog-top"><span>Ficha de propiedad</span><button class="secondary" id="closeDetail" type="button" autofocus>Cerrar ×</button></header>
+    <header class="dialog-top"><span class="property-ref" id="detailReference"></span><button class="dialog-close" id="closeDetail" type="button" aria-label="Cerrar ficha" title="Cerrar ficha" autofocus><span aria-hidden="true">×</span></button></header>
     <div id="detailBody" class="dialog-body"></div>
     <div id="detailActions" class="dialog-actions"></div>
   </div>
