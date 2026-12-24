@@ -1,43 +1,111 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#193a32"><title>Prepping & Chill · Catálogo rural</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Prepping &amp; Chill · Explorador de fincas</title>
+  <meta name="description" content="Catálogo de casas rurales con terreno, mapa, filtros y comparación de oportunidades.">
+  <script>
+    try {
+      const theme = localStorage.getItem("pc-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="app.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al catálogo</a>
 <header class="topbar">
-  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌂</span><span>Prepping <span class="amp">&</span> Chill<small>Explorador de fincas</small></span></a>
-  <nav aria-label="Proyecto"><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/vision.md">Visión</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/requirements.md">Requisitos</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/areas.md">Zonas</a><a href="https://github.com/gorfreee/prepping-and-chill">Repositorio ↗</a></nav>
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌂</span><span>Prepping <span class="amp">&amp;</span> Chill<small>Explorador de fincas</small></span></a>
+    <div class="header-actions">
+      <label class="sr-only" for="theme">Apariencia</label>
+      <select id="theme" class="theme-select"><option value="system">Auto</option><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+      <details class="project-menu">
+        <summary>Proyecto</summary>
+        <nav aria-label="Documentación del proyecto">
+          <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/vision.md">Visión</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/requirements.md">Requisitos</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/areas.md">Zonas de búsqueda</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill">Repositorio ↗</a>
+        </nav>
+      </details>
+    </div>
+  </div>
 </header>
-<main>
-<section class="hero"><div><p class="eyebrow">CATÁLOGO DE OPORTUNIDADES</p><h1>Encuentra tu lugar en el campo.</h1><p>Casas con terreno, agua y potencial de autonomía en el corredor noreste de Madrid.</p></div><div class="hero-meta"><span class="dot"></span><span id="updated">Cargando catálogo…</span></div></section>
-<section class="stats" aria-label="Resumen del catálogo">
-  <article><span>Inmuebles registrados</span><strong id="statTotal">—</strong><small>Sin contar anuncios duplicados</small></article>
-  <article><span>Sin bloqueo conocido</span><strong id="statPotential">—</strong><small>Con comprobaciones pendientes</small></article>
-  <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong><small>No incluye gastos o adaptación</small></article>
-  <article><span>Municipios</span><strong id="statTowns">—</strong><small>Ubicaciones aproximadas</small></article>
-</section>
-<section class="controls" aria-label="Filtros">
-  <div class="control"><label for="search">Buscar</label><input id="search" type="search" placeholder="Municipio, nombre, característica"></div>
-  <div class="control"><label for="area">Zona</label><select id="area"><option value="">Todas las zonas</option></select></div>
-  <div class="control"><label for="maxPrice">Precio máximo (€)</label><input id="maxPrice" type="number" step="5000" min="0" placeholder="Cualquiera"></div>
-  <div class="control"><label for="minLand">Terreno mínimo (m²)</label><input id="minLand" type="number" step="100" min="0" placeholder="Cualquiera"></div>
-  <div class="control"><label for="phase">Evaluación</label><select id="phase"><option value="">Todos los estados</option><option value="pending">Pendiente</option><option value="alert">Alerta</option><option value="reviewed">Revisado</option><option value="rejected">Descartado</option><option value="archived">Retirado</option></select></div>
-  <div class="control"><label for="water">Agua anunciada</label><select id="water"><option value="">Cualquier opción</option><option value="yes">Pozo, red o riego</option><option value="unknown">No consta</option><option value="none">Sin agua</option></select></div>
-  <button id="reset" class="secondary" type="button">Restablecer</button>
-</section>
-<section class="workspace" aria-label="Resultados">
-  <div class="map-panel"><div class="panel-top"><div><h2>Mapa de búsqueda</h2><p>Los puntos representan municipios o zonas, no parcelas exactas.</p></div><button class="secondary" id="fit" type="button">Ver todos</button></div><div id="map" role="region" aria-label="Mapa de inmuebles"><p id="mapFallback">Cargando mapa…</p></div><div class="map-foot"><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span><span>Los puntos agrupan anuncios por ubicación.</span></div></div>
-  <div class="results-panel"><div class="panel-top"><div><h2>Propiedades <span id="count" aria-live="polite"></span></h2><p>Ranking por potencial documentado</p></div><select id="sort" aria-label="Ordenar"><option value="rank">Mejor encaje</option><option value="price">Menor precio</option><option value="land">Mayor terreno</option><option value="recent">Más reciente</option><option value="travel">Menor viaje</option></select></div><p id="loading" role="status">Cargando propiedades…</p><div id="results"></div></div>
-</section>
-<section class="comparison" id="compareSection"><div class="panel-top"><div><h2>Comparar propiedades</h2><p>Selecciona hasta cuatro fichas para ver sus diferencias y campos pendientes.</p></div><button class="secondary" id="clearCompare" type="button">Limpiar selección</button></div><div id="compare" aria-live="polite"></div></section>
-<section class="guidance"><h2>Cómo interpretar el catálogo</h2><p>La puntuación es un intervalo de potencial, no una valoración de compra. El mínimo refleja factores documentados; el máximo incluye los desconocidos. La cobertura indica cuánto se conoce. Los anuncios no acreditan legalidad, disponibilidad ni estado real.</p><div class="doclinks"><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones antes de comprar ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/discovery.md">Proceso de búsqueda ↗</a></div></section>
-</main>
-<footer><span>Prepping & Chill · Catálogo versionado en GitHub</span><span>Información orientativa. No constituye una oferta inmobiliaria.</span></footer>
-<dialog id="detail"><div id="detailBody"></div><button class="secondary close" id="closeDetail" type="button">Cerrar</button></dialog>
+<main id="main">
+  <section class="intro" aria-labelledby="pageTitle">
+    <div><h1 id="pageTitle">Fincas rurales</h1><p>Corredor noreste de Madrid</p></div>
+    <p class="updated" id="updated" role="status">Cargando catálogo…</p>
+  </section>
+  <details class="overview" id="overview">
+    <summary><span>Resumen del catálogo</span><span class="overview-brief"><strong id="statTotal">—</strong> inmuebles · <strong id="statTowns">—</strong> municipios</span></summary>
+    <div class="stats">
+      <article><span>Sin bloqueo conocido</span><strong id="statPotential">—</strong><small>Con comprobaciones pendientes</small></article>
+      <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong><small>No incluye gastos o adaptación</small></article>
+    </div>
+    <p class="quality-note">Los anuncios son pistas de investigación: no acreditan disponibilidad, legalidad ni habitabilidad.</p>
+  </details>
 
-</body></html>
+  <div class="view-nav-wrap">
+    <nav class="view-nav" aria-label="Vistas del catálogo">
+      <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-controls="workspace"><span class="nav-symbol" aria-hidden="true">☷</span>Listado</button>
+      <button type="button" class="view-btn" data-view="map" aria-pressed="false" aria-controls="workspace"><span class="nav-symbol" aria-hidden="true">⌖</span>Mapa</button>
+      <button type="button" class="view-btn" data-view="compare" aria-pressed="false" aria-controls="compareSection"><span class="nav-symbol" aria-hidden="true">⇄</span>Comparar <span id="compareCount" class="count-pill">0</span></button>
+    </nav>
+  </div>
+  <section class="catalog-tools" id="catalogTools" aria-label="Búsqueda y filtros">
+    <div class="quick-tools">
+      <div class="search-wrap"><label class="sr-only" for="search">Buscar propiedades</label><input id="search" type="search" placeholder="Buscar propiedades…" autocomplete="off"></div>
+      <button type="button" id="filterToggle" class="secondary filter-toggle" aria-expanded="false" aria-controls="filterPanel">Filtros <span class="count-pill" id="filterCount" hidden>0</span></button>
+    </div>
+    <div id="filterPanel" class="filter-panel" hidden>
+      <div class="filter-grid">
+        <div class="control"><label for="area">Zona</label><select id="area"><option value="">Todas las zonas</option></select></div>
+        <div class="control"><label for="maxPrice">Precio máximo (€)</label><input id="maxPrice" type="number" step="5000" min="0" inputmode="numeric" placeholder="Sin límite"></div>
+        <div class="control"><label for="minLand">Terreno mínimo (m²)</label><input id="minLand" type="number" step="100" min="0" inputmode="numeric" placeholder="Sin mínimo"></div>
+        <div class="control"><label for="phase">Evaluación</label><select id="phase"><option value="">Todos los estados</option><option value="pending">Pendiente</option><option value="alert">Alerta</option><option value="reviewed">Revisado</option><option value="rejected">Descartado</option><option value="archived">Retirado</option></select></div>
+        <div class="control"><label for="water">Agua anunciada</label><select id="water"><option value="">Cualquier opción</option><option value="yes">Pozo, red o riego</option><option value="unknown">No consta</option><option value="none">Sin agua</option></select></div>
+      </div>
+      <div class="filter-actions"><button id="reset" class="secondary" type="button">Restablecer todo</button><button id="applyFilters" class="primary" type="button">Ver resultados</button></div>
+    </div>
+    <div id="activeFilters" class="active-filters" aria-label="Filtros activos" hidden></div>
+  </section>
+  <section class="workspace" id="workspace" data-view="list" aria-label="Resultados">
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-head"><div><h2><span id="count" aria-live="polite">Propiedades</span></h2><span class="results-note">Datos anunciados</span></div><div class="sort-wrap"><label class="sr-only" for="sort">Ordenar propiedades</label><select id="sort"><option value="rank">Mejor encaje</option><option value="price">Menor precio</option><option value="land">Mayor terreno</option><option value="recent">Más reciente</option><option value="travel">Menor viaje</option></select></div></div>
+      <p class="loading" id="loading" role="status">Cargando propiedades…</p>
+      <div id="results"></div>
+    </div>
+    <div class="map-panel" id="mapPanel" hidden>
+      <div class="panel-top"><div><h2>Mapa de búsqueda</h2><p id="mapCount" aria-live="polite">Ubicaciones aproximadas</p></div><button class="secondary" id="fit" type="button" disabled>Ver todos</button></div>
+      <div id="map" role="region" aria-label="Mapa de inmuebles"><p id="mapFallback" role="status">Abriendo mapa…</p></div>
+      <div class="map-foot"><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span><p>Los puntos representan municipios o zonas, no parcelas exactas.</p></div>
+    </div>
+  </section>
+  <section class="comparison" id="compareSection" aria-labelledby="compareTitle" hidden>
+    <div class="panel-top"><div><h2 id="compareTitle">Comparar propiedades</h2><p id="compareHint">Selecciona hasta cuatro fichas del listado.</p></div><button class="secondary" id="clearCompare" type="button" disabled>Limpiar</button></div>
+    <div id="compare"></div>
+  </section>
+  <p id="selectionMessage" role="status" class="sr-only"></p>
+  <details class="guidance">
+    <summary>Cómo interpretar esta información</summary>
+    <p>La puntuación es un intervalo de potencial, no una valoración de compra. El mínimo refleja factores documentados; el máximo incluye los desconocidos. La cobertura indica cuánto se conoce. Los anuncios no acreditan legalidad, disponibilidad ni estado real.</p>
+    <div class="doclinks"><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones antes de comprar ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/discovery.md">Proceso de búsqueda ↗</a></div>
+  </details>
+  <noscript><p>Activa JavaScript para consultar el catálogo interactivo o abre los datos en el <a href="https://github.com/gorfreee/prepping-and-chill/tree/main/data/properties">repositorio</a>.</p></noscript>
+</main>
+<footer><span>Prepping &amp; Chill · Catálogo versionado en GitHub</span><span>Información orientativa, no una oferta inmobiliaria.</span></footer>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="dialog-shell">
+    <header class="dialog-top"><span>Ficha de propiedad</span><button class="secondary" id="closeDetail" type="button" autofocus>Cerrar ×</button></header>
+    <div id="detailBody" class="dialog-body"></div>
+    <div id="detailActions" class="dialog-actions"></div>
+  </div>
+</dialog>
+</body>
+</html>
