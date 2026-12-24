@@ -2,6 +2,13 @@
 
 Este repositorio es la fuente de verdad. Lee primero README.md y sigue sus enlaces. Los requisitos vigentes están en docs/requirements.md y data/policy.json; si difieren, detén la clasificación y propone resolver la discrepancia. No conviertas una hipótesis en decisión del propietario.
 
+## Flujo de trabajo para todos los agentes
+
+- Trabaja directamente sobre `main` y publica los cambios con commits pequeños y descriptivos. No crees ramas de trabajo remotas ni abras pull requests, salvo petición expresa del propietario. Esta regla se aplica a discovery, datos, documentación, web y mantenimiento.
+- Parte siempre del último `main`. Antes de publicar, revisa si ha avanzado; integra los cambios concurrentes, resuelve conflictos sin sobrescribir trabajo ajeno y repite las comprobaciones pertinentes. Nunca hagas force-push ni reescribas el histórico de `main`.
+- Valida antes del commit; ejecuta el build y las pruebas pertinentes, comprueba CI y el despliegue después cuando aplique. Corrige o revierte mediante un nuevo commit si aparece una regresión. No cambies criterios del proyecto sin autorización.
+- Si no hay cambios relevantes, informa sin crear commits vacíos. Resume los cambios y las verificaciones realizadas al propietario.
+
 ## Trabajo de discovery
 1. Parte de main actualizado. Lee docs/discovery.md, docs/data-model.md, docs/scoring.md y docs/areas.md, además de los requisitos.
 2. Inspecciona todos los registros existentes; busca oportunidades nuevas y revisa anuncios anteriores. Emplea fuentes públicas permitidas, sin eludir restricciones ni hacer scraping prohibido.
@@ -10,6 +17,6 @@ Este repositorio es la fuente de verdad. Lee primero README.md y sigue sus enlac
 5. No borres el histórico. Registra cambios de precio, disponibilidad y hechos contradictorios; conserva las razones de descarte. Marca retirado solo con evidencia explícita; ante bloqueo o error marca no comprobable.
 6. No contactes con vendedores, no realices pagos ni compromisos. No publiques teléfonos, correos, nombres de particulares, documentos privados, fotos del portal o direcciones exactas.
 7. Registra el alcance, URLs consultadas, limitaciones y resultados en data/search-runs/AAAA-MM-DD-slug.md. Ejecuta `python3 scripts/build.py` y `python3 -m unittest discover -s tests -v`. No edites dist.
-8. Abre una PR pequeña contra main, describe altas/cambios/descartes y verificaciones. No hagas merge automático ni cambies criterios, salvo solicitud expresa. Si no hay cambios relevantes, informa sin crear ruido.
+8. Publica el resultado validado mediante un commit directo en main. Describe altas, cambios, descartes y verificaciones. No cambies criterios sin autorización. Si no hay cambios relevantes, informa sin crear ruido.
 
 Para desarrollo de la web, conserva accesibilidad, filtros funcionales, trazabilidad y las advertencias de calidad. La falta de datos debe ser visible.

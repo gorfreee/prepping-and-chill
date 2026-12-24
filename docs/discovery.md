@@ -10,10 +10,10 @@
 6. Enriquecer hechos con evidencia: superficie utilizable, agua/suministros, condición, duración de viaje hasta Madrid, servicios, régimen urbanístico, riesgos, orientación. No usar distancia en línea recta como viaje. Si solo existe dato del anunciante se mantiene como afirmación, no verificación.
 7. Revalidar candidatos anteriores: precio, URL y disponibilidad, conservar el histórico. Si página no accesible, estado no comprobable; retirado solo cuando hay evidencia explícita. Si hay un cambio importante en fuentes diferentes, documentar contradicción, no sobrescribir a ciegas.
 8. Mantener incluso excepciones justificadas o descartados pertinentes para evitar redescubrimiento; no añadir cientos de casas sin terreno. Registrar notas de rechazo en cada fichero cuando proceda.
-9. Registrar resumen de la sesión en data/search-runs/ (fecha, fuentes, cobertura, limitaciones, altas/variaciones, próximos pasos). Ejecutar validación/tests y abrir PR.
+9. Registrar resumen de la sesión en data/search-runs/ (fecha, fuentes, cobertura, limitaciones, altas/variaciones, próximos pasos). Ejecutar validación/tests y publicar un commit directo en main según [AGENTS.md](../AGENTS.md).
 
 ## División entre agentes
 
-Un agente puede especializarse en cada zona o portal. Cada uno debe partir de main y revisar PRs de discovery abiertas para evitar trabajo repetido. No tocar archivos ajenos salvo corrección específica. PR por tanda, sin modificar los pesos ni archivos derivados. Se recomienda una revisión semanal inicial; reducir/ampliar según volumen.
+Un agente puede especializarse en cada zona o portal. Cada uno debe partir del main actualizado y revisar el catálogo y las sesiones recientes para evitar trabajo repetido. No tocar archivos ajenos salvo corrección específica. Un commit directo en main por tanda, coordinando las altas y referencias con los cambios concurrentes; actualizar main y volver a validar antes de publicar. No modificar los pesos ni archivos derivados. Se recomienda una revisión semanal inicial; reducir/ampliar según volumen.
 
 Un agente de revisión puede validar fuentes y deduplicación, enriquecer incertidumbres y comprobar el diff. No confirmar documentalmente lo que solo dice el anuncio. No contactar con anunciantes sin autorización.

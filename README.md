@@ -14,6 +14,10 @@ Proyecto de segunda residencia rural, tranquila y progresivamente autosuficiente
 - [Historial de búsquedas](data/search-runs/)
 - [Instrucciones para colaboradores y agentes](AGENTS.md)
 
+## Flujo de trabajo
+
+Todos los colaboradores y agentes de IA trabajan directamente en `main`, sin pull requests por defecto. Los cambios se validan antes de publicarse y se mantienen pequeños y reversibles mediante Git. Consulta [AGENTS.md](AGENTS.md) para el procedimiento y las precauciones ante cambios concurrentes.
+
 ## Web
 
 Web publicada: https://gorfreee.github.io/prepping-and-chill/.
