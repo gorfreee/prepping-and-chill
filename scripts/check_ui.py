@@ -77,6 +77,14 @@ def check(page, catalog, url, width):
     assert set(cards.locator(".property-ref").all_text_contents()) == {p["reference"] for p in properties}
 
     cards.nth(0).locator(".compare-toggle").click()
+    expect(cards.first.locator(".compare-toggle")).to_have_attribute("aria-pressed", "true")
+    expect(cards.locator(".actions .card-source")).to_have_count(count)
+    assert cards.locator(".actions").evaluate_all("""rows => rows.every(row => {
+        const controls = [...row.children];
+        return row.scrollWidth <= row.clientWidth + 1 && controls.every(control =>
+            control.offsetTop === controls[0].offsetTop && control.offsetHeight >= 44 &&
+            control.offsetWidth >= 44 && control.scrollWidth <= control.clientWidth + 1);
+    })"""), f"Card action overflow or small tap target at {width}px"
     cards.nth(1).locator(".compare-toggle").click()
     page.locator('.view-btn[data-view="compare"]').click()
     expect(page.locator("#compare thead th")).to_have_count(3)

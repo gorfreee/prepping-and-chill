@@ -198,9 +198,30 @@ function card(p){
   const alert=e.blockers[0]??p.concerns[0]??e.pending[0];
   if(alert)article.append(el("p","card-alert","Atención: "+alert));
   article.append(scoreBar(p));
-  const actions=el("div","actions");actions.append(compareButton(p),button("Ver ficha",()=>showDetail(p),"primary"));
-  if(p.location.lat!=null)actions.append(button("Mapa",()=>locate(p),"map-link"));
-  article.append(actions,link("Ver anuncio original",sourceListing(p).url,"card-source"));return article;
+  const actions=el("div","actions");
+  actions.setAttribute("role","group");
+  actions.setAttribute("aria-label","Acciones de "+p.reference);
+  actions.append(button("Ver ficha",()=>showDetail(p),"primary"),compareButton(p));
+  if(p.location.lat!=null){
+    actions.append(cardAction(button("",()=>locate(p),"map-link"),"Mapa","Ver en el mapa",
+      "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"));
+  }
+  actions.append(cardAction(link("",sourceListing(p).url,"card-source"),"Anuncio",
+    "Ver anuncio original en otra pestaña","M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"));
+  article.append(actions);return article;
+}
+function cardAction(control,label,description,d){
+  const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("class","icon");
+  svg.setAttribute("aria-hidden","true");
+  path.setAttribute("d",d);
+  svg.append(path);
+  control.title=description;
+  control.setAttribute("aria-label",label+" · "+description);
+  control.append(svg,el("span",null,label));
+  return control;
 }
 function filterUI(){
   const active=FILTER_IDS.filter(id=>$(id).value!=="");
