@@ -1,0 +1,141 @@
+{
+  "id": "pisos-70080661738",
+  "reference": "PC-011",
+  "title": "Chalet en diseminado con jardín en Borja",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Borja",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.83419,
+    "lon": -1.5327842,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 130000,
+    "land_m2": null,
+    "built_m2": 140,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 200,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 130.000 €. El índice de Idealista muestra bajada desde 140.000 €."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 140 m² construidos y útiles; el texto reparte unos 65 m² por planta."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Conservación anunciada en buen estado, con cocina, baños, salón con chimenea y calefacción individual. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio describe el chalet como diseminado, con jardín y caseta; no se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El anuncio afirma línea de luz propia; no detalla contrato ni potencia."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Pisos.com",
+      "external_id": "70080661738",
+      "url": "https://www.pisos.com/comprar/chalet-borja_centro_urbano-70080661738_106400/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta el 2026-12-24; anuncio actualizado el 23/12/2026. Sin confirmación con vendedor."
+    },
+    {
+      "id": "idealista-index",
+      "provider": "Idealista",
+      "external_id": "borja-chalets-index",
+      "url": "https://www.idealista.com/venta-viviendas/borja-zaragoza/con-chalets/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "index",
+      "note": "El índice muestra el mismo texto, 130.000 €, 140 m² y parcela de 3.068 m². No se obtuvo ID ni se abrió ficha individual; la parcela no se da por acreditada."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69783",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Borja",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 3 h 20 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 130000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Pisos.com; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Chalet de dos plantas en diseminado de Borja, anunciado en buen estado, con jardín y caseta. Precio en el rango preferido; la superficie de parcela no consta en la ficha abierta.",
+  "strengths": [
+    "Precio anunciado 130.000 €, en el límite del rango preferido",
+    "Casa anunciada en buen estado, con calefacción, chimenea, cocina y baños",
+    "Agua potable y luz propia anunciadas; entorno diseminado"
+  ],
+  "concerns": [
+    "La ficha abierta no indica metros de parcela; el índice de Idealista muestra 3.068 m² sin ficha individual abierta",
+    "Agua potable anunciada sin fuente ni verificación",
+    "Legalidad residencial y confort de invierno no acreditados",
+    "Viaje estimado al municipio por encima de 3 h",
+    "Cobertura de entorno del mapa aún no incluye Borja"
+  ],
+  "next_checks": [
+    "Abrir ficha individual de Idealista u otra fuente que acredite la parcela",
+    "Confirmar legalidad residencial, agua y acceso",
+    "Comprobar distancia real a servicios de Borja"
+  ]
+}

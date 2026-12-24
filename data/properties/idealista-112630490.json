@@ -1,0 +1,139 @@
+{
+  "id": "idealista-112630490",
+  "reference": "PC-010",
+  "title": "Casa con terreno vallado junto al núcleo de Tarazona",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Tarazona",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.905342,
+    "lon": -1.7273003,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 185000,
+    "land_m2": 550,
+    "built_m2": 160,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 194,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": "claimed",
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 185.000 €, cerca del techo de 200.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "La ficha indica parcela de 550 m². El texto habla de unos 150 m² de vivienda y 400 m² de terreno; se usa la cifra estructurada de parcela."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 160 m² construidos y 150 m² útiles; el texto habla de aproximadamente 150 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Segunda mano en buen estado, con cocina, baño, salón y calefacción de gasoil. El anunciante afirma vivienda legalizada; no hay documento."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto sitúa la finca a unos 100 m del núcleo urbano, al inicio de una zona de caminos con chalets."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El anuncio afirma luz; no detalla contrato ni potencia. Afirmación del anunciante."
+    },
+    "access": {
+      "source": "listing",
+      "note": "El texto afirma alumbrado y asfalto hasta la puerta; no verificado sobre el terreno."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "112630490",
+      "url": "https://www.idealista.com/inmueble/112630490/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86062",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Tarazona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, reutilizado del catálogo: 194 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 185000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Idealista; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de dos plantas junto al núcleo de Tarazona, anunciada en buen estado, con terreno vallado. Precio cercano al techo y parcela por debajo del rango orientativo.",
+  "strengths": [
+    "Casa anunciada en buen estado, con cocina, baño y calefacción de gasoil",
+    "Terreno vallado y acceso asfaltado anunciados, cerca del núcleo",
+    "Uso de fin de semana plausible según el anuncio"
+  ],
+  "concerns": [
+    "Precio 185.000 € cercano al techo de 200.000 €; margen escaso para impuestos y gastos",
+    "Parcela anunciada de 550 m², por debajo del rango orientativo de 1.500–5.000 m²",
+    "Agua anunciada sin fuente ni verificación; participación en balsa comunitaria sin detalle",
+    "Legalidad residencial solo afirmada por el anunciante",
+    "Viaje estimado al municipio por encima de 3 h"
+  ],
+  "next_checks": [
+    "Confirmar legalidad residencial con documentación, no solo con el anuncio",
+    "Aclarar abastecimiento de agua y derechos de la balsa comunitaria",
+    "Comprobar si el precio deja margen tras impuestos y gastos"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "idealista-108569184",
+  "reference": "PC-014",
+  "title": "Finca con casa, siembra y piscina en Mandayona",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Mandayona",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": null,
+    "lon": null,
+    "precision": null,
+    "source": null
+  },
+  "facts": {
+    "price_eur": 195000,
+    "land_m2": 7656,
+    "built_m2": 161,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 74,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "isolated",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 195.000 €, cerca del techo de 200.000 €. Impuestos y gastos no incluidos."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 7.656 m²; afirmación del anunciante. Por encima del rango orientativo."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 161 m² construidos; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Segunda mano en buen estado, con salón, cocina, baño y chimenea. La ficha indica que no dispone de calefacción."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto sitúa la finca en el término de Aragosa, pedanía de Mandayona; no se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "108569184",
+      "url": "https://www.idealista.com/inmueble/108569184/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Mandayona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 14 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 195000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Idealista; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Finca de 7.656 m² con casa de 161 m², zona de siembra y piscina en Mandayona. Precio cercano al techo; sin calefacción anunciada y sin coordenadas municipales de PARES en esta tanda.",
+  "strengths": [
+    "Casa anunciada en buen estado, con cocina, baño y chimenea",
+    "Parcela amplia con zona de siembra anunciada",
+    "Viaje estimado al municipio por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 195.000 € cercano al techo de 200.000 €; margen escaso para impuestos y gastos",
+    "La ficha indica que no dispone de calefacción; confort de invierno no acreditado",
+    "Parcela de 7.656 m², por encima del rango orientativo; mantenimiento a valorar",
+    "Agua potable, energía y legalidad no indicadas; el caz de agua no acredita abastecimiento doméstico",
+    "No se obtuvo ficha PARES del municipio; la ficha queda sin marcador",
+    "Cobertura de entorno del mapa aún no incluye Mandayona"
+  ],
+  "next_checks": [
+    "Confirmar si puede usarse en invierno sin calefacción",
+    "Aclarar agua potable, luz y legalidad residencial",
+    "Obtener coordenadas municipales de PARES o IGN para el mapa"
+  ]
+}

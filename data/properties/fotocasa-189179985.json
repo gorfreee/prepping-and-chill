@@ -1,0 +1,140 @@
+{
+  "id": "fotocasa-189179985",
+  "reference": "PC-013",
+  "title": "Casa en buen estado con jardín vallado en Arcos de Jalón",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Arcos de Jalón",
+    "province": "Soria",
+    "area": "Alto Jalón",
+    "lat": 41.21355,
+    "lon": -2.272725,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 180000,
+    "land_m2": 584,
+    "built_m2": 320,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 104,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": "claimed_network",
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 180.000 €, por encima del rango preferido y por debajo del techo."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "El texto indica jardín vallado en parcela anexa de 584 m² catastrales de terreno rústico. No se anuncia la superficie del suelo urbano de la casa."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 320 m² construidos; el texto reparte 220 m² de vivienda, 50 m² de garaje y 50 m² de anexo."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El anuncio dice buen estado y que no necesita obras; cocina, baños, chimenea y calefacción de gasóleo. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en el municipio, con jardín anexo; no se publica dirección exacta. Entorno de núcleo."
+    },
+    "water": {
+      "source": "listing",
+      "note": "El anuncio afirma agua corriente y alcantarillado municipal; no verificado."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El anuncio afirma electricidad; no detalla contrato ni potencia."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "189179985",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/arcos-de-jalon/parking-jardin-trastero-patio/189179985/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69195",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Arcos-de-Jal%C3%B3n",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 44 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 180000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa anunciada en buen estado en Arcos de Jalón, con jardín vallado de 584 m². Precio por encima del rango preferido y terreno por debajo del rango orientativo.",
+  "strengths": [
+    "Casa anunciada en buen estado, sin obra necesaria según el texto",
+    "Agua corriente, electricidad, alcantarillado y calefacción de gasóleo anunciados",
+    "Viaje estimado al municipio por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 180.000 € por encima del rango preferido de 130.000 €; margen a vigilar",
+    "Jardín anunciado de 584 m², por debajo del rango orientativo de 1.500–5.000 m²",
+    "La casa se anuncia en suelo urbano; el jardín, en parcela rústica anexa",
+    "Legalidad residencial y confort de invierno no acreditados de forma independiente",
+    "Idealista mostró el mismo anuncio en índice; no se obtuvo ID ni se abrió ficha individual allí",
+    "Cobertura de entorno del mapa aún no incluye Arcos de Jalón"
+  ],
+  "next_checks": [
+    "Confirmar legalidad residencial y régimen de la parcela rústica anexa",
+    "Verificar agua, luz y estado real de la vivienda",
+    "Valorar margen tras impuestos y gastos"
+  ]
+}

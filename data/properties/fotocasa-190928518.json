@@ -1,0 +1,141 @@
+{
+  "id": "fotocasa-190928518",
+  "reference": "PC-012",
+  "title": "Casa con jardín en Ibdes",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Ibdes",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.21809,
+    "lon": -1.8328243,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 149990,
+    "land_m2": 628,
+    "built_m2": 183,
+    "bedrooms": 8,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 142,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 149.990 €, por encima del rango preferido y por debajo del techo."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 628 m²; el texto dice que son datos según catastro, sin medición independiente."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 183 m² construidos y 142 m² útiles; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 8 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien, amueblada, con dos cocinas, dos baños, bodega y calefacción de gasóleo. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la vivienda en el municipio de Ibdes; no se publica dirección exacta. Entorno de núcleo."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "190928518",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/ibdes/calefaccion-amueblado-television/190928518/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "8092ce3e-a717-4793-8836-a1b49be290bd",
+      "url": "https://www.habitaclia.com/comprar/vivienda/ibdes/8092ce3e-a717-4793-8836-a1b49be290bd/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca razonablemente identificada por precio, superficies, habitaciones y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/71775",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Ibdes",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 22 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 149990,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa anunciada en muy buen estado en Ibdes, con jardín. Precio por encima del rango preferido y parcela por debajo del rango orientativo de terreno.",
+  "strengths": [
+    "Casa anunciada en muy buen estado, amueblada y con calefacción de gasóleo",
+    "Jardín anunciado de unos 500 m², usable para estancia exterior",
+    "Viaje estimado al municipio por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 149.990 € por encima del rango preferido de 130.000 €",
+    "Parcela anunciada de 628 m², por debajo del rango orientativo de 1.500–5.000 m²",
+    "Entorno de núcleo; el jardín anunciado no acredita superficie cultivable",
+    "Agua, energía, legalidad y confort de invierno no verificados",
+    "Cobertura de entorno del mapa aún no incluye Ibdes"
+  ],
+  "next_checks": [
+    "Confirmar legalidad residencial, agua y estado real",
+    "Comprobar si el jardín permite cultivo o solo uso ornamental",
+    "Valorar margen tras impuestos y gastos"
+  ]
+}

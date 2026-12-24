@@ -1,0 +1,139 @@
+# Discovery búsqueda amplia · 2026-12-24
+
+Segunda tanda del día, más amplia que [Jalón-Moncayo](2026-12-24-jalon-moncayo.md). Alcance: revalidar el catálogo, reintentar anuncios que la tanda anterior no pudo abrir, cubrir portales ya permitidos y otras webs públicas de anuncios o agencias locales, y revisar prioridades 3 y 4 y zonas de exploración de `docs/areas.md`. No se han modificado `docs/requirements.md`, `data/policy.json` ni los pesos.
+
+## Criterios aplicados en esta tanda
+
+Guille confirmó, sin cambiar los archivos de criterios:
+
+1. Solo casas con uso residencial plausible. No se dan de alta casetas de recreo como oportunidad. PC-003 y PC-004 se conservan `listed`; no se marcan `rejected`, porque esa pregunta sigue abierta.
+2. El techo de 200.000 € se aplica al precio anunciado. Si el precio está cerca del techo o la reforma parece grande, la ficha queda en alerta; no se descarta solo por eso.
+3. La casa debe poder servir ahora para fines de semana y vacaciones, y más adelante para estancias largas. No se inventa confort de invierno ni legalidad; si falta el dato, queda `null` y en alerta.
+4. Requisitos y política no contradicen las cifras usadas (techo 200.000 €, viaje 180/240 min, terreno orientativo 1.500–5.000 m²).
+
+## Revalidación del catálogo
+
+Fichas individuales reabiertas el 2026-12-24. Precios anunciados sin cambio. Disponibilidad real no confirmada con vendedores. PC-003 y PC-004 siguen `listed`.
+
+| Ref | ID | Resultado |
+|---|---|---|
+| PC-001 | idealista-109068117 | Sigue visible, 29.000 €, 150 m², parcela 1.470 m², para reformar, sin calefacción anunciada. |
+| PC-002 | idealista-110599216 | Sigue visible, 65.000 €, 126 m², parcela 1.151 m². |
+| PC-003 | idealista-111752822 | Sigue visible, 48.000 €, 7.500 m². El texto sigue describiendo huerta de recreo, sin baño terminado y sin agua potable. Se conserva `listed`. |
+| PC-004 | idealista-112322383 | Sigue visible, 90.000 €, caseta de unos 60 m², parcela 6.000 m². Se conserva `listed`. |
+| PC-005 | idealista-32686907 | Sigue visible, 150.000 €, 179 m², parcela 6.000 m². |
+| PC-006 | fotocasa-160563834 | Sigue visible, 186.500 €, 724 m², parcela 1.060 m². |
+| PC-007 | fotocasa-191191668 | Sigue visible, 160.000 €, 220 m², 5.000 m². El texto sigue pidiendo finalizar obra. |
+| PC-008 | fotocasa-191373113 | Sigue visible, 150.000 €, 75 m², 3.932 m². |
+
+## Duplicados
+
+- PC-004 y PC-005 (Ateca, zona San Antonio, 6.000 m²): no se fusionan. Tipo de construcción, superficie edificada, precio y descripción distintos.
+- PC-009: Fotocasa 178801202 y Habitaclia coinciden en precio, superficies, habitaciones y descripción. Idealista mostró un anuncio coincidente en índice; no se obtuvo ID ni se abrió ficha individual allí.
+- PC-011: Pisos.com 70080661738 e índice Idealista de chalets de Borja coinciden en texto, 130.000 € y 140 m². No se obtuvo ID de Idealista; la parcela de 3.068 m² del índice no se da por acreditada.
+- PC-012: Fotocasa 190928518 y Habitaclia coinciden en precio, superficies, habitaciones y descripción.
+- PC-013: Fotocasa 189179985. Idealista mostró el mismo anuncio en índice de Arcos de Jalón; no se obtuvo ID ni se abrió ficha individual allí.
+
+## Reintentos de la tanda anterior
+
+- Calatayud, 200.000 €, parcela 1.400 m²: ficha individual abierta en Fotocasa 178801202 y Habitaclia. Alta PC-009.
+- Tarazona El Carmen, 185.000 €: ficha individual abierta en Idealista 112630490. Alta PC-010.
+- Alhama de Aragón, casa ~105.000 € / ~4.936 m² y otra ~90.000 € / ~1.000 m²: siguen solo en índice Idealista. Fotocasa Alhama no confirmó esas dos fichas. No se dan de alta.
+- Nuévalos, 200.000 € / 767 m²: sigue solo en índice Idealista. Fotocasa Nuévalos mostró dos anuncios, ninguno esa casa. No se da de alta.
+- Fotocasa 189215402, Tarazona: la URL individual volvió a devolver el listado del municipio, no la ficha. No se marca retirado.
+
+## Altas
+
+- **PC-009** `fotocasa-178801202` — Calatayud, 200.000 €, 350 m², 6 hab., parcela 1.400 m² (650 urbanos + 750 rústicos). Estado anunciado Bien, calefacción de gasóleo. Precio en el techo: margen nulo. Entorno de núcleo. Viaje al municipio: 140 min, reutilizado del catálogo. Coordenadas PARES del municipio.
+- **PC-010** `idealista-112630490` — Tarazona, 185.000 €, 160 m², 4 hab., parcela 550 m². Buen estado, calefacción de gasoil, agua y luz anunciadas. Precio cercano al techo y parcela por debajo del rango orientativo. Viaje: 194 min. Coordenadas PARES del municipio.
+- **PC-011** `pisos-70080661738` — Borja, 130.000 €, 140 m², 3 hab. Chalet en diseminado, buen estado, calefacción, agua potable y luz propia anunciadas. La ficha abierta no indica metros de parcela. Viaje: 200 min (Rome2Rio, 3 h 20 min). Coordenadas PARES del municipio. Cobertura de entorno del mapa aún no incluye Borja.
+- **PC-012** `fotocasa-190928518` — Ibdes, 149.990 €, 183 m², 8 hab., parcela 628 m². Estado anunciado Muy bien, calefacción de gasóleo, jardín de unos 500 m². Precio por encima del rango preferido y parcela por debajo del rango orientativo. Viaje: 142 min (Rome2Rio, 2 h 22 min). Coordenadas PARES del municipio. Cobertura de entorno del mapa aún no incluye Ibdes.
+- **PC-013** `fotocasa-189179985` — Arcos de Jalón, 180.000 €, 320 m² construidos (vivienda 220 + garaje 50 + anexo 50), 3 hab., jardín anexo 584 m² rústicos. Buen estado, agua corriente, electricidad, alcantarillado y calefacción de gasoil anunciados. Precio por encima del rango preferido y terreno por debajo del rango orientativo. Viaje: 104 min (Rome2Rio, 1 h 44 min). Coordenadas PARES del municipio. Cobertura de entorno del mapa aún no incluye Arcos de Jalón.
+- **PC-014** `idealista-108569184` — Mandayona / Aragosa, 195.000 €, 161 m², 4 hab., parcela 7.656 m². Casa en buen estado con cocina, baño y chimenea; la ficha indica que no dispone de calefacción. Precio cercano al techo. El caz de agua no acredita abastecimiento doméstico. Viaje: 74 min (Rome2Rio, 1 h 14 min). No se obtuvo ficha PARES del municipio; la ficha queda sin marcador. Cobertura de entorno del mapa aún no incluye Mandayona.
+
+No se publica dirección exacta, teléfono, correo ni nombre de anunciante.
+
+## No altas (sin ficha `listed`)
+
+- Fotocasa 189481860, Tarazona: el titular muestra 170.000 €, pero el texto ofrece el conjunto completo por 220.000 €, por encima del techo. Solo terreno: 70.000 €.
+- Fotocasa 190098702, Nuévalos: la URL devolvió el listado del municipio. Uso mixto de hostelería, 180.000 € / ~290 m². No es oportunidad residencial.
+- Daroca, conjunto histórico ~149.000 € (Fotocasa 187357990 / Habitaclia): habitabilidad actual no acreditada; cifras de terreno contradictorias. No sirve de forma clara ahora para fines de semana.
+- Jadraque, casa de madera ~180.000 € / 1.100 m²: aspecto de recreo; solo índice.
+- Sigüenza, Camino Toros ~180.000 €: obra sin terminar.
+- Borja, centro de recreo 265.000 € y otra 224.000 € / 8.100 m²: por encima del techo o uso no residencial.
+- Añón, chalet 195.000 € / 400 m²: solo índice.
+- Guara / Bierge: anuncios por encima del techo o parcelas pequeñas.
+- Casetas de recreo nuevas: no se publican como `listed`.
+- Prioridades 3 y 4 y exploración: sobre todo casas de pueblo, parcelas pequeñas, ruinas, uso mixto o precios fuera de techo, salvo PC-013 y PC-014.
+
+## Fuentes consultadas
+
+Idealista, primera página, sin paginación `pagina-*.htm`:
+
+- https://www.idealista.com/venta-viviendas/borja-zaragoza/con-chalets/
+- https://www.idealista.com/venta-viviendas/tarazona-zaragoza/con-chalets/
+- https://www.idealista.com/venta-viviendas/calatayud-zaragoza/con-chalets/
+- https://www.idealista.com/venta-viviendas/alhama-de-aragon-zaragoza/
+- https://www.idealista.com/venta-viviendas/nuevalos-zaragoza/
+- https://www.idealista.com/venta-viviendas/ateca-zaragoza/
+- https://www.idealista.com/venta-viviendas/cetina-zaragoza/
+- https://www.idealista.com/venta-viviendas/jaraba-zaragoza/
+- https://www.idealista.com/venta-viviendas/vera-de-moncayo-zaragoza/
+- https://www.idealista.com/venta-viviendas/anon-de-moncayo-zaragoza/
+- https://www.idealista.com/venta-viviendas/alcala-de-moncayo-zaragoza/
+- https://www.idealista.com/venta-viviendas/medinaceli-soria/
+- https://www.idealista.com/venta-viviendas/arcos-de-jalon-soria/
+- https://www.idealista.com/venta-viviendas/siguenza-guadalajara/
+- https://www.idealista.com/venta-viviendas/jadraque-guadalajara/
+- https://www.idealista.com/venta-viviendas/daroca-zaragoza/
+- https://www.idealista.com/venta-viviendas/carinena-zaragoza/
+- https://www.idealista.com/venta-viviendas/santa-maria-de-huerta-soria/
+- https://www.idealista.com/venta-viviendas/alcolea-del-pinar-guadalajara/
+- https://www.idealista.com/venta-viviendas/mandayona-guadalajara/
+- https://www.idealista.com/venta-viviendas/bierge-huesca/
+
+Fotocasa, listados de municipio, sin paginación `/l/2` ni posteriores:
+
+- https://www.fotocasa.es/es/comprar/viviendas/ibdes/todas-las-zonas/l
+- https://www.fotocasa.es/es/comprar/viviendas/alhama-de-aragon/todas-las-zonas/l
+- https://www.fotocasa.es/es/comprar/viviendas/arcos-de-jalon/todas-las-zonas/l
+- https://www.fotocasa.es/es/comprar/viviendas/nuevalos/todas-las-zonas/l
+- https://www.fotocasa.es/es/comprar/viviendas/calatayud/todas-las-zonas/l
+- https://www.fotocasa.es/es/comprar/viviendas/tarazona/todas-las-zonas/l
+
+Habitaclia y Pisos.com:
+
+- https://www.habitaclia.com/viviendas-calatayud.htm
+- https://www.habitaclia.com/viviendas-borja.htm
+- https://www.habitaclia.com/viviendas-tarazona.htm
+- https://www.habitaclia.com/viviendas-arcos-de-jalon.htm (404)
+- https://www.pisos.com/venta/casas-borja/
+- https://www.pisos.com/venta/casas-calatayud/
+- https://www.pisos.com/venta/casas-arcos_de_jalon/
+
+Fichas individuales nuevas o reabiertas: las URLs quedan en cada JSON del catálogo, más las no altas citadas arriba.
+
+Otras fuentes: PARES Borja https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69783 ; PARES Ibdes https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/71775 ; PARES Arcos de Jalón https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69195. Rome2Rio Madrid–Borja, Madrid–Ibdes, Madrid–Arcos de Jalón y Madrid–Mandayona. Calatayud y Tarazona reutilizan coordenadas y viaje ya publicados en el catálogo.
+
+Agencias locales: la portada de Fincas Artal se abrió; no apareció una casa rural con terreno que encajara. La portada de Fincas Valero devolvió error 500.
+
+## Limitaciones
+
+- Milanuncios: WebFetch en timeout y curl 403. No comprobable. No se eludió el bloqueo.
+- Idealista: curl 403; WebFetch abrió índices y varias fichas individuales. No se usó paginación. No se eludió captcha ni bloqueo. No se obtuvieron IDs individuales de Alhama, Nuévalos 767, Borja Jauja en Idealista ni El Paraíso.
+- Fotocasa 189215402 y 190098702: la URL individual devolvió el listado del municipio.
+- Habitaclia Arcos de Jalón: 404.
+- PARES Mandayona: la búsqueda y la ficha de provincia no devolvieron la autoridad municipal con coordenadas. No se usaron coordenadas de Wikipedia ni de otras cartografías no abiertas.
+- Cobertura de entorno del mapa: sigue limitada a Ateca, Calatayud, Tarazona y Terrer. Falta para Borja, Ibdes, Arcos de Jalón y Mandayona. No se extrapolaron datos de otro núcleo.
+- yaencontre e Indomio se vieron como agregadores; no sustituyen ficha del portal de origen.
+- Una ficha indexada no acredita disponibilidad. Los datos del anunciante no son verificación independiente.
+- No se contactó con vendedores.
+
+## Próximos pasos
+
+- Reintentar Milanuncios, las fichas de Alhama y Nuévalos, y Fotocasa 189215402.
+- Abrir ficha individual de Idealista para PC-011 y acreditar la parcela.
+- Obtener coordenadas PARES o IGN de Mandayona para PC-014.
+- Completar cobertura de entorno de Borja, Ibdes, Arcos de Jalón y Mandayona.
+- Seguir PC-009 a PC-014 por margen, parcela, calefacción y legalidad.
+- Mantener PC-003 y PC-004 en el histórico hasta que el propietario decida su tratamiento.
