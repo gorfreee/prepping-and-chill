@@ -4,7 +4,7 @@ La web muestra únicamente enlaces HTTPS directos a imágenes de los anuncios, c
 
 ## Alcance autorizado
 
-El 25-12-2026 el propietario confirmó que Idealista y Fotocasa le habían dado permiso para enlazar directamente sus fotos. Esta autorización comunicada no es una verificación independiente ni se extiende automáticamente a otros portales. Para cualquier otra fuente, conservar el enlace a la ficha hasta contar con autorización específica.
+El 25-12-2026 el propietario confirmó que Idealista, Fotocasa y Pisos.com le habían dado permiso para enlazar directamente sus fotos. Esta autorización comunicada no es una verificación independiente ni se extiende automáticamente a otros portales. Para cualquier otra fuente, conservar el enlace a la ficha hasta contar con autorización específica.
 
 ## Actualización durante discovery
 
@@ -21,6 +21,6 @@ El 25-12-2026 el propietario confirmó que Idealista y Fotocasa le habían dado 
 - La ficha de detalle y la comparación reutilizan el mismo componente; el mapa ofrece un acceso compacto sin cargar las fotos por adelantado. Cada galería mantiene un enlace al anuncio original y un estado de error local recuperable.
 - El catálogo agrega metadatos/URL, no fotos. No se precarga el carrusel ni se genera un archivo de imagen. El navegador controla su caché, según el servidor remoto.
 
-## Cobertura inicial
+## Cobertura inicial y ampliación
 
-Revisión de galerías realizada el 24-12-2026 UTC: 19 de 20 inmuebles tienen al menos una galería enlazada, 20 galerías autorizadas (12 Fotocasa, 8 Idealista), 616 URLs de imágenes en total. PC-002 tiene dos galerías autorizadas. PC-011 (Pisos.com) conserva el acceso externo. Las fuentes secundarias de Habitaclia conservan enlace externo cuando están registradas; las mismas propiedades ya tienen galería de Fotocasa. Son recuentos de elementos observados, no garantías de carga permanente en GitHub Pages.
+Revisión de galerías realizada el 24-12-2026 UTC: 19 de 20 inmuebles tienen al menos una galería enlazada, 20 galerías autorizadas (12 Fotocasa, 8 Idealista), 616 URLs de imágenes en total. PC-002 tiene dos galerías autorizadas. Tras la confirmación de autorización de Pisos.com, se incorporó la galería completa de PC-011 (20 fotos, con URL de miniatura observada y etiqueta del portal). La cobertura asciende a 20 de 20 inmuebles, 21 galerías y 636 imágenes enlazadas; revisión el 24-12-2026 UTC. Las fuentes secundarias de Habitaclia conservan enlace externo cuando están registradas; las mismas propiedades ya tienen galería de Fotocasa. Son recuentos de elementos observados, no garantías de carga permanente en GitHub Pages.

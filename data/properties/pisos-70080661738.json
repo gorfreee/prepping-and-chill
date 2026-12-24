@@ -142,10 +142,112 @@
     {
       "source": "listing",
       "checked_at": "2026-12-24",
-      "status": "unverified",
-      "count": null,
+      "status": "embedded",
+      "count": 20,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/5a8c1151-c629-4bca-aa2a-65d8361ba1e0.jpg",
+          "thumbnail": "https://fotos.imghs.net/fch-wp/1064/3230323631323233/5a8c1151-c629-4bca-aa2a-65d8361ba1e0.jpg",
+          "label": "Fachada"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/807c8836-9429-4a98-bd54-7d0b0e54c76b.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/807c8836-9429-4a98-bd54-7d0b0e54c76b.jpg",
+          "label": "Detalles"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/b7814619-73bb-450d-a17d-37a6027b5e14.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/b7814619-73bb-450d-a17d-37a6027b5e14.jpg",
+          "label": "Salón"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/dfc5d70d-25ed-4bb9-aa2a-943a35a44eb9.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/dfc5d70d-25ed-4bb9-aa2a-943a35a44eb9.jpg",
+          "label": "Fachada"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/6edc0f50-fab1-47ed-971a-353bf891618b.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/6edc0f50-fab1-47ed-971a-353bf891618b.jpg",
+          "label": "Dormitorio"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/8ebe1990-bbc8-4343-a85c-ba7d2657be96.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/8ebe1990-bbc8-4343-a85c-ba7d2657be96.jpg",
+          "label": "Dormitorio"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/daedf9fb-d22a-4158-b6e8-a5c557aa90a4.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/daedf9fb-d22a-4158-b6e8-a5c557aa90a4.jpg",
+          "label": "Dormitorio"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/f3974268-9462-4432-98cd-ec0e06dfdcb9.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/f3974268-9462-4432-98cd-ec0e06dfdcb9.jpg",
+          "label": "Dormitorio"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/a643e32c-494e-4de6-b7bd-5bbdd9903cad.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/a643e32c-494e-4de6-b7bd-5bbdd9903cad.jpg",
+          "label": "Dormitorio"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/42c633ac-3408-44eb-b0bc-6a229b08d227.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/42c633ac-3408-44eb-b0bc-6a229b08d227.jpg",
+          "label": "Baño"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/5e198320-061a-4cb9-9bd5-73d08706fbf3.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/5e198320-061a-4cb9-9bd5-73d08706fbf3.jpg",
+          "label": "Estancia"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/18518758-be89-4b82-b7bd-d66d3aa9780a.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/18518758-be89-4b82-b7bd-d66d3aa9780a.jpg",
+          "label": "Estancia"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/68873cd8-ceb4-4c0d-aff8-986f5aad20b1.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/68873cd8-ceb4-4c0d-aff8-986f5aad20b1.jpg",
+          "label": "Estancia"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/03916768-3dc0-4226-ad7e-cea46a68efdd.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/03916768-3dc0-4226-ad7e-cea46a68efdd.jpg",
+          "label": "Baño"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/42fbd382-439b-4ae3-84a4-03ef1116eb1e.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/42fbd382-439b-4ae3-84a4-03ef1116eb1e.jpg",
+          "label": "Terraza"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/ca5984f7-6edc-45df-abf7-778917b4b0e0.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/ca5984f7-6edc-45df-abf7-778917b4b0e0.jpg",
+          "label": "Detalles"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/890f626e-4487-4a43-b5c0-cf9b2d150ceb.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/890f626e-4487-4a43-b5c0-cf9b2d150ceb.jpg",
+          "label": "Terraza"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/75edce4c-df39-48d6-a9d3-685ea1167ddb.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/75edce4c-df39-48d6-a9d3-685ea1167ddb.jpg",
+          "label": "Jardín"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/18e473d2-886e-4da2-b270-efa8ab45afae.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/18e473d2-886e-4da2-b270-efa8ab45afae.jpg",
+          "label": "Jardín"
+        },
+        {
+          "url": "https://fotos.imghs.net/h700-wp/1064/3230323631323233/864c3413-1aa2-4ba1-99a8-d95bcc4a167d.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/864c3413-1aa2-4ba1-99a8-d95bcc4a167d.jpg",
+          "label": "Jardín"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Pisos.com comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }
