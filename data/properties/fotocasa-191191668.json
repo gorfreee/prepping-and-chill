@@ -1,0 +1,141 @@
+{
+  "id": "fotocasa-191191668",
+  "reference": "PC-007",
+  "title": "Finca rústica con casa en Tarazona",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Tarazona",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.905342,
+    "lon": -1.7273003,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 160000,
+    "land_m2": 5000,
+    "built_m2": 220,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 194,
+    "services_minutes": null,
+    "dwelling": "renovation_unknown",
+    "setting": "isolated",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 160.000 €; afirmación del anunciante. Por encima del rango preferido y con margen limitado hasta el techo."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 5.000 m² de terreno; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 220 m²; el texto habla de casa principal y edificaciones auxiliares sin desglose claro."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto pide finalizar trabajos de obra; la ficha estructurada dice reformado. Contradicción: no asumir habitabilidad actual."
+    },
+    "setting": {
+      "source": "habitaclia",
+      "note": "Habitaclia marca la finca como aislada; no hay coordenada parcelaria."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191191668",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/tarazona/jardin/191191668/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "3d8c2561-bc9c-43d1-8164-8da945170ee6",
+      "url": "https://www.habitaclia.com/comprar/casa-rustica/tarazona/3d8c2561-bc9c-43d1-8164-8da945170ee6/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca razonablemente identificada por precio, superficies, referencia de agencia y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86062",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Tarazona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 160000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Finca de 5.000 m² con casa de 3 dormitorios y anexos; el anuncio deja obra pendiente y no acredita uso inmediato.",
+  "strengths": [
+    "Parcela en el rango orientativo de terreno",
+    "Casa anunciada con dormitorios, cocina y baño",
+    "Precio por debajo del techo, aunque por encima del rango preferido"
+  ],
+  "concerns": [
+    "Obra pendiente sin cuantificar; uso de fin de semana ahora no acreditado",
+    "Contradicción entre estado reformado de la ficha y texto de obra por finalizar",
+    "Agua, energía, acceso y legalidad no indicados",
+    "Confort de invierno no documentado",
+    "Idealista no aportó ficha individual identificable en esta tanda"
+  ],
+  "next_checks": [
+    "Aclarar qué obra falta y si la casa es usable ya",
+    "Confirmar agua, luz, acceso y uso residencial",
+    "Separar superficie de casa y anexos"
+  ]
+}

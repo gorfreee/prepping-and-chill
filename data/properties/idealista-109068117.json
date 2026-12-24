@@ -68,7 +68,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 29.000 €, 150 m² y parcela de 1.470 m². Sin confirmación con vendedor."
     },
     {
       "id": "municipio",
@@ -104,6 +104,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Revalidación de la tanda Jalón-Moncayo: ficha individual visible, mismo precio anunciado."
     }
   ],
   "summary": "Casa de 150 m² para reformar con acceso anunciado a terreno de 1.470 m².",
@@ -112,13 +118,16 @@
     "Parcela anunciada cercana al rango orientativo"
   ],
   "concerns": [
-    "Alcance de reforma desconocido",
+    "Alcance de reforma desconocido; uso de fin de semana ahora no acreditado",
+    "La ficha indica que no dispone de calefacción; confort de invierno no acreditado",
     "Confirmar si terreno pertenece en pleno dominio",
-    "No constan agua, energía ni acceso"
+    "No constan agua, energía ni acceso",
+    "Legalidad residencial pendiente"
   ],
   "next_checks": [
     "Confirmar precio y disponibilidad",
     "Inspección estructural y presupuesto",
-    "Comprobar titularidad de jardín y suministros"
+    "Comprobar titularidad de jardín y suministros",
+    "Aclarar si puede usarse ya en fines de semana"
   ]
 }

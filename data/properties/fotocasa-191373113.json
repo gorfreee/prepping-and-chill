@@ -1,0 +1,138 @@
+{
+  "id": "fotocasa-191373113",
+  "reference": "PC-008",
+  "title": "Finca rústica con casa de 75 m²",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Tarazona",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.905342,
+    "lon": -1.7273003,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 150000,
+    "land_m2": 3932,
+    "built_m2": 75,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 194,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": null,
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 150.000 €; afirmación del anunciante. Por encima del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 3.932 m² de terreno; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 75 m² construidos; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Anunciante describe casa principal con cocina, baño, tres dormitorios y estado muy bueno; no acredita legalidad ni inspección."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191373113",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/tarazona/jardin/191373113/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "741e97b2-93fe-4d97-88b6-a28e88670aed",
+      "url": "https://www.habitaclia.com/comprar/vivienda/tarazona/741e97b2-93fe-4d97-88b6-a28e88670aed/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca razonablemente identificada por precio, superficies y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86062",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Tarazona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 150000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Finca de 3.932 m² con casa anunciada de 75 m², cocina, baño y chimenea. No se describe como caseta; legalidad y agua siguen pendientes.",
+  "strengths": [
+    "Parcela en el rango orientativo",
+    "Casa anunciada usable, con cocina, baño y chimenea",
+    "Olivos y zona de cultivo mencionados, sin superficie medida"
+  ],
+  "concerns": [
+    "Precio 150.000 € por encima del rango preferido; margen a vigilar",
+    "Superficie construida pequeña para estancias largas",
+    "Agua y luz anunciadas sin fuente, derechos ni tipo de suministro comprobados",
+    "Habitaclia marca aislada; el texto dice a pocos minutos del casco: entorno contradictorio",
+    "Legalidad residencial y confort de invierno no acreditados; la chimenea es afirmación del anuncio",
+    "Certificado energético exento: no prueba uso residencial"
+  ],
+  "next_checks": [
+    "Confirmar que es vivienda y no construcción de recreo",
+    "Verificar agua, luz y acceso",
+    "Valorar si 75 m² bastan para fines de semana y estancias posteriores"
+  ]
+}

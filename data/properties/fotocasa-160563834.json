@@ -1,0 +1,145 @@
+{
+  "id": "fotocasa-160563834",
+  "reference": "PC-006",
+  "title": "Casa independiente con huerto en Terrer",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Terrer",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.327854,
+    "lon": -1.7136,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 186500,
+    "land_m2": 1060,
+    "built_m2": 724,
+    "bedrooms": 5,
+    "cultivable_m2": 820,
+    "travel_minutes_madrid": 137,
+    "services_minutes": null,
+    "dwelling": "major_renovation",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 186.500 €; el anuncio indica una bajada previa. Cifra cercana al techo de 200.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 1.060 m²; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 724 m² construidos en tres plantas; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 5 habitaciones en la planta reformada; afirmación del anunciante."
+    },
+    "cultivable_m2": {
+      "source": "listing",
+      "note": "El texto anuncia jardín con huerto de 820 m²; no es medición independiente."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Segunda planta anunciada reformada y amueblada; primera y tercera para reformar. Alcance de obra grande y no presupuestado."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Anuncio sitúa la finca en el núcleo de Terrer, próxima a la zona de la azucarera; no se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "160563834",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/terrer/terraza-amueblado/160563834/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "97f4cf6b-3ef5-437c-8903-dbaa7032e1e8",
+      "url": "https://www.habitaclia.com/comprar/vivienda/terrer/97f4cf6b-3ef5-437c-8903-dbaa7032e1e8/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca razonablemente identificada por precio, superficies, plantas y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/75293",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Terrer",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 17 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 186500,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de tres plantas en Terrer; solo la segunda se anuncia reformada. Precio cercano al techo y reforma restante amplia.",
+  "strengths": [
+    "Planta reformada anunciada con salón, cocina, baños y terraza",
+    "Huerto anunciado de unos 820 m²",
+    "Viaje estimado al municipio por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 186.500 € cercano al techo de 200.000 €; margen escaso para impuestos y obra",
+    "Plantas primera y tercera para reformar; coste desconocido",
+    "Uso de fin de semana plausible solo en la planta reformada; legalidad y confort de invierno no acreditados",
+    "Agua y energía no indicadas",
+    "Idealista mostró el mismo anuncio en índice; no se obtuvo ID ni se abrió ficha individual allí"
+  ],
+  "next_checks": [
+    "Presupuesto de reforma de las plantas pendientes",
+    "Confirmar legalidad residencial, agua y calefacción",
+    "Comprobar si el precio incluye solo el inmueble o también honorarios"
+  ]
+}

@@ -80,7 +80,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 65.000 €, 126 m² y parcela de 1.151 m². Sin confirmación con vendedor."
     },
     {
       "id": "municipio",
@@ -100,7 +100,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Mismo inmueble razonablemente identificado por descripción, superficies, precio y ubicación coincidentes; no contabilizar dos veces."
+      "note": "Ficha Fotocasa reabierta el 2026-12-24; mismo precio y superficies. No contabilizar dos veces."
     },
     {
       "id": "route",
@@ -126,6 +126,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Revalidación de la tanda Jalón-Moncayo: Idealista y Fotocasa visibles, mismo precio anunciado."
     }
   ],
   "summary": "Finca vallada con casa, corral y anexos; cerca de Calatayud y de la autovía según anuncios.",
@@ -136,12 +142,15 @@
   ],
   "concerns": [
     "Agua no indicada",
-    "Reforma por cuantificar; terreno total incluye construcciones",
-    "Anuncio menciona honorarios adicionales a cargo del comprador"
+    "Reforma por cuantificar; uso de fin de semana ahora no acreditado",
+    "La ficha indica que no dispone de calefacción; confort de invierno no acreditado",
+    "Anuncio menciona honorarios adicionales a cargo del comprador",
+    "Legalidad residencial pendiente"
   ],
   "next_checks": [
     "Comprobar agua y superficie realmente cultivable",
     "Revisar legalidad de casa/anexos y presupuestar reforma",
-    "Confirmar costes de intermediación"
+    "Confirmar costes de intermediación",
+    "Aclarar si puede usarse ya en fines de semana"
   ]
 }

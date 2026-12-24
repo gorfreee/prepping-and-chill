@@ -76,7 +76,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual reabierta el 2026-12-24; sigue 150.000 €, 179 m² y parcela de 6.000 m²."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Revalidación de la tanda Jalón-Moncayo: ficha individual visible, mismo precio anunciado."
     }
   ],
   "summary": "Casa independiente anunciada con parcela amplia, dos pozos y placas solares.",
@@ -121,9 +127,10 @@
     "Pozos y solar anunciados"
   ],
   "concerns": [
-    "Precio elevado frente al rango preferido",
+    "Precio 150.000 € por encima del rango preferido; margen a vigilar",
     "Legalidad residencial, agua y riesgos por comprobar",
-    "Posible similitud de zona/superficie con la finca 112322383; edificaciones y precios distintos según fichas; no hay evidencia suficiente de duplicado."
+    "Confort de invierno no acreditado; la chimenea es afirmación del anuncio",
+    "Posible similitud de zona/superficie con PC-004; edificaciones y precios distintos; no hay evidencia suficiente de duplicado."
   ],
   "next_checks": [
     "Confirmar si sigue disponible",
