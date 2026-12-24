@@ -1,0 +1,127 @@
+{
+  "id": "idealista-107060648",
+  "reference": "PC-017",
+  "title": "Casa de pueblo de tres plantas en Cetina",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Cetina",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.29063,
+    "lon": -1.9619204,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 43000,
+    "land_m2": null,
+    "built_m2": 262,
+    "bedrooms": 8,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 122,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 43.000 €. Dentro del rango preferido."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 262 m² construidos en tres plantas; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 8 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado segunda mano/buen estado. La ficha indica que no dispone de calefacción."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la casa en el centro del municipio y menciona un patio exterior, sin superficie."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "107060648",
+      "url": "https://www.idealista.com/inmueble/107060648/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/70470",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cetina",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 2 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 43000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Idealista; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada en buen estado en el centro de Cetina, sin calefacción y con patio de superficie no indicada. Precio preferido; el texto también la presenta para uso de hospedaje.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Estado anunciado buen estado",
+    "Viaje estimado al municipio de unas 2 h"
+  ],
+  "concerns": [
+    "No dispone de calefacción, según la ficha",
+    "No consta superficie de parcela; solo se menciona un patio",
+    "El texto plantea también hotel rural o alquiler por habitaciones",
+    "Agua, energía y legalidad no acreditados",
+    "Cobertura de entorno del mapa aún no incluye Cetina"
+  ],
+  "next_checks": [
+    "Confirmar habitabilidad de invierno sin calefacción",
+    "Confirmar si hay parcela propia",
+    "Valorar margen tras impuestos"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "fotocasa-185287107",
+  "reference": "PC-016",
+  "title": "Casa de pueblo en el centro de Cetina",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Cetina",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.29063,
+    "lon": -1.9619204,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 54000,
+    "land_m2": null,
+    "built_m2": 178,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 122,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 54.000 € y anuncia una bajada de 11.000 €. Dentro del rango preferido."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha estructurada indica 178 m². El texto habla de 168 m²; se usa la cifra estructurada y se deja la contradicción visible."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto dice disponible para entrar a vivir y estancias en perfecto estado. No se indica calefacción ni legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la casa en el centro del municipio. Hay patio, sin superficie de parcela."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "185287107",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/cetina/cetina/185287107/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "9c0c03d4-af1c-4a2f-99f0-31bd2b9d283c",
+      "url": "https://www.habitaclia.com/comprar/vivienda/cetina/9c0c03d4-af1c-4a2f-99f0-31bd2b9d283c/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma descripción, precio y superficies que Fotocasa."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/70470",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cetina",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 2 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 54000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada lista para entrar a vivir en el centro de Cetina, con patio de superficie no indicada. Precio preferido y viaje corto; faltan parcela, calefacción y legalidad.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Texto anuncia casa lista para ocupar",
+    "Viaje estimado al municipio de unas 2 h"
+  ],
+  "concerns": [
+    "No consta superficie de parcela; solo se menciona un patio",
+    "La ficha dice 178 m² y el texto 168 m²",
+    "Calefacción, agua, energía y legalidad no acreditados",
+    "Entorno de núcleo, no finca con terreno",
+    "Cobertura de entorno del mapa aún no incluye Cetina"
+  ],
+  "next_checks": [
+    "Confirmar si hay parcela propia y su superficie",
+    "Preguntar calefacción y estado real de instalaciones",
+    "Valorar margen tras impuestos"
+  ]
+}

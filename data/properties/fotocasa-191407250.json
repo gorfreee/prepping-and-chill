@@ -1,0 +1,142 @@
+{
+  "id": "fotocasa-191407250",
+  "reference": "PC-020",
+  "title": "Casa de piedra con jardín en Villaverde del Ducado",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Alcolea del Pinar",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": 41.0359,
+    "lon": -2.4668074,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 199900,
+    "land_m2": null,
+    "built_m2": 336,
+    "bedrooms": 6,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 84,
+    "services_minutes": null,
+    "dwelling": "minor_renovation",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 199.900 €, prácticamente en el techo. Margen escaso para impuestos y mejoras."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 336 m²; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 6 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio de Alcolea del Pinar, no hasta la pedanía ni puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto describe cocina, baños, estufa de leña y calefacción eléctrica, y añade zonas que requieren actualización y mejoras."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la casa en la aldea de Villaverde del Ducado, con jardín de superficie no indicada."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "La ficha indica calefacción y agua caliente eléctricas; se interpreta como suministro de red, sin verificar."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191407250",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/alcolea-del-pinar/calefaccion-jardin-trastero-no-amueblado/191407250/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "9e1ee42b-d638-4388-bb5e-9fea8ea7c8d0",
+      "url": "https://www.habitaclia.com/comprar/vivienda/alcolea-del-pinar/9e1ee42b-d638-4388-bb5e-9fea8ea7c8d0/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma descripción, precio, 336 m², 6 habitaciones y jardín."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86026",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de Villaverde del Ducado ni de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Alcolea-del-Pinar",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 24 min. El anuncio sitúa la aldea a 4 km del núcleo; ese tramo no está medido aquí."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 199900,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de piedra anunciada en Villaverde del Ducado, con jardín, estufa y calefacción eléctrica, y zonas que piden actualización. Precio prácticamente en el techo; la superficie del jardín no consta.",
+  "strengths": [
+    "Casa con cocina, baños, estufa y calefacción anunciadas",
+    "Jardín y entorno de aldea",
+    "Viaje estimado al municipio inferior a 90 min"
+  ],
+  "concerns": [
+    "Precio 199.900 € prácticamente en el techo de 200.000 €",
+    "No consta superficie del jardín",
+    "El texto indica zonas que requieren actualización y mejoras",
+    "Agua y legalidad no acreditados",
+    "Las coordenadas son del municipio, no de la pedanía",
+    "Cobertura de entorno del mapa aún no incluye Alcolea del Pinar"
+  ],
+  "next_checks": [
+    "Confirmar superficie del jardín",
+    "Valorar alcance de las mejoras y margen tras impuestos",
+    "Comprobar acceso y servicios de la pedanía"
+  ]
+}

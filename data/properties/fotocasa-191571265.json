@@ -1,0 +1,139 @@
+{
+  "id": "fotocasa-191571265",
+  "reference": "PC-019",
+  "title": "Casa de pueblo en uso en Alcolea del Pinar",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Alcolea del Pinar",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": 41.0359,
+    "lon": -2.4668074,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 54000,
+    "land_m2": 62,
+    "built_m2": 186,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 84,
+    "services_minutes": null,
+    "dwelling": "minor_renovation",
+    "setting": "town",
+    "water": "claimed_network",
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 54.000 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 62 m² de terreno. El texto menciona además una corrala compartida de 101 m², que no se suma como parcela propia."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 186 m²; el texto reparte unos 61 m² por planta."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; el texto describe 2 en la planta superior y no detalla la tercera."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Bien y vivienda en uso, con mejoras estéticas y de confort pendientes. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa de pueblo en el núcleo, con patio o corrala. No se publica dirección exacta en el resumen."
+    },
+    "water": {
+      "source": "listing",
+      "note": "El texto afirma agua potable de red y desagües de red pública; no verificado."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma instalación eléctrica; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191571265",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/alcolea-del-pinar/trastero-patio-amueblado/191571265/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86026",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad ni de la pedanía."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Alcolea-del-Pinar",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 24 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 54000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada en uso en Alcolea del Pinar, con agua y luz de red según el anuncio, y mejoras de confort pendientes. Parcela de 62 m², muy por debajo del rango orientativo.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Anunciada en uso, con agua y luz",
+    "Viaje estimado al municipio inferior a 90 min"
+  ],
+  "concerns": [
+    "Terreno anunciado de 62 m², muy por debajo del rango orientativo",
+    "Necesita mejoras estéticas y de confort, según el texto",
+    "La corrala de 101 m² se describe como espacio de varios vecinos",
+    "Calefacción y legalidad no acreditados",
+    "Cobertura de entorno del mapa aún no incluye Alcolea del Pinar"
+  ],
+  "next_checks": [
+    "Confirmar alcance de las mejoras pendientes",
+    "Aclarar uso de la corrala compartida",
+    "Valorar si el terreno limitado encaja con el uso buscado"
+  ]
+}

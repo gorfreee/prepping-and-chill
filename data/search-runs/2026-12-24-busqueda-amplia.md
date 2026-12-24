@@ -135,7 +135,7 @@ Segunda pasada del 2026-12-24, sin cambiar criterios. Se reintentaron Milanuncio
 
 ### Reintentos
 
-- Milanuncios: WebFetch volvió a caducar. curl a la portada y a un listado de Borja devolvió HTTP 403. Un navegador visible recibió un desafío de verificación y no se eludió. Sigue no comprobable.
+- Milanuncios: en ese momento WebFetch volvió a caducar y curl a la portada y a un listado de Borja devolvió HTTP 403. El desafío de verificación del navegador fue de Idealista, no de Milanuncios. Más tarde, en esta misma continuación, WebFetch abrió algunos índices de Milanuncios; ver el apartado siguiente.
 - Alhama 105.000 € / 4.936 m² y 90.000 € / 1.000 m²: el índice Idealista sigue mostrándolos. Fotocasa, Habitaclia y Pisos.com no abrieron esas dos fichas. El navegador no pudo abrir Idealista. No se dan de alta.
 - Nuévalos 200.000 € / 767 m²: sigue solo en el índice Idealista. Fotocasa Nuévalos sigue mostrando dos anuncios, ninguno esa casa. Fotocasa 190098702 volvió a devolver el listado del municipio. No se da de alta.
 - Añón 195.000 € / 400 m²: ficha individual abierta en Fotocasa 189258847. Alta PC-015. El índice Idealista coincide en precio y superficies; no se obtuvo ID.
@@ -152,10 +152,30 @@ Segunda pasada del 2026-12-24, sin cambiar criterios. Se reintentaron Milanuncio
 - Índices de Medinaceli, Santa María de Huerta, Sigüenza, Jadraque, Alcolea del Pinar, Arcos de Jalón, Daroca y Cariñena: casas de pueblo, parcelas pequeñas, ruinas, uso mixto o precios por encima del techo. No apareció otra ficha individual nueva que encajara.
 - Portadas de Fincas Artal y Alfa Tarazona: sin casa rural con terreno nueva que encajara. Fincas Valero: HTTP 504. Tecnocasa Sigüenza: índice de casas y pisos de pueblo, sin ficha individual de casa con terreno usable abierta.
 
+## Milanuncios y fichas abiertas después del alta de PC-015
+
+WebFetch llegó a abrir índices de Milanuncios de Calatayud, Alhama de Aragón, Arcos de Jalón, Sigüenza, Cetina y Alcolea del Pinar. curl siguió en 403. El navegador recibió captcha o interrupción y no se eludió. No se usó paginación. El índice no basta para el alta: las fichas individuales se abrieron en Fotocasa, Habitaclia o Idealista cuando existía URL pública.
+
+### Altas
+
+- **PC-016** `fotocasa-185287107` — Cetina, 54.000 €, 178 m² estructurados (el texto dice 168 m²), 4 hab., patio sin superficie. Anunciada lista para entrar a vivir. Habitaclia coincide. Viaje 122 min. Coordenadas PARES del municipio.
+- **PC-017** `idealista-107060648` — Cetina, 43.000 €, 262 m², 8 hab., buen estado, sin calefacción, patio sin superficie. Viaje 122 min.
+- **PC-018** `fotocasa-182074427` — Cetina, 115.000 €, 100 m², 4 hab., terreno 104 m², anunciada totalmente reformada. Viaje 122 min.
+- **PC-019** `fotocasa-191571265` — Alcolea del Pinar, 54.000 €, 186 m², 3 hab., terreno 62 m². En uso, con mejoras de confort pendientes; agua y luz de red según el texto. Viaje 84 min. Coordenadas PARES del municipio, no de una pedanía.
+- **PC-020** `fotocasa-191407250` — Villaverde del Ducado, Alcolea del Pinar, 199.900 €, 336 m², 6 hab., jardín sin superficie. Estufa y calefacción eléctrica; zonas que piden actualización. Habitaclia coincide. Precio prácticamente en el techo. Viaje 84 min al municipio.
+
+### No altas
+
+- Pelegrina, lote 84.500 €: fichas abiertas en Fotocasa 191582447 y Pisos.com. El portal marca A reformar; planta superior en bruto, cuadra con reforma integral y sin calefacción. No sirve ahora como vivienda de fin de semana sin obra.
+- Sigüenza, casa rural de Horna 29.900 €: ficha Tecnocasa abierta; el texto dice que necesita reforma.
+- Sigüenza 102266407: finca de recreo a rehabilitar, sin agua, luz ni desagües.
+- Índices de Milanuncios: Calatayud por encima del techo o a reformar; Alhama casas de pueblo o pisos sin posesión; Arcos 205.000 € y 650.000 € por encima del techo, Chaorna y Velilla a reforma integral; Sigüenza ruina, reforma o edificio; Alcolea 65.000 € y 66.000 € a rehabilitar. Utrilla 99.000 € solo en índice de Milanuncios; no se obtuvo ficha individual.
+- Cetina 80.000 € / 740 m²: el índice habla de grandes posibilidades de reforma; no se abrió ficha individual.
+
 ## Próximos pasos
 
-- Reintentar Milanuncios y las fichas individuales de Alhama, Nuévalos 767 m², Jauja en Idealista y Fotocasa 189215402 cuando el portal no bloquee.
+- Reintentar las fichas individuales de Alhama, Nuévalos 767 m², Jauja en Idealista, Fotocasa 189215402 y los anuncios de Milanuncios que solo se vieron en índice.
 - Obtener coordenadas PARES o IGN de Mandayona para PC-014.
-- Completar cobertura de entorno de Borja, Ibdes, Arcos de Jalón, Mandayona y Añón de Moncayo.
-- Seguir PC-009 a PC-015 por margen, parcela, calefacción y legalidad.
+- Completar cobertura de entorno de Borja, Ibdes, Arcos de Jalón, Mandayona, Añón de Moncayo, Cetina y Alcolea del Pinar.
+- Seguir PC-009 a PC-020 por margen, parcela, calefacción y legalidad.
 - Mantener PC-003 y PC-004 en el histórico hasta que el propietario decida su tratamiento.

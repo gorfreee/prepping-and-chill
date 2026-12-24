@@ -1,0 +1,131 @@
+{
+  "id": "fotocasa-182074427",
+  "reference": "PC-018",
+  "title": "Casa adosada reformada con patio en Cetina",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Cetina",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.29063,
+    "lon": -1.9619204,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 115000,
+    "land_m2": 104,
+    "built_m2": 100,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 122,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 115.000 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 104 m² de terreno. Por debajo de 500 m² y del rango orientativo."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 100 m²; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto dice totalmente reformada, con garaje, dos baños y aseo. No se indica sistema de calefacción ni legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa adosada en zona anunciada como tranquila del municipio. No se publica dirección exacta en el resumen."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "182074427",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/cetina/parking-trastero-patio/182074427/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/70470",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cetina",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 2 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 115000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa adosada anunciada totalmente reformada en Cetina, con patio, pequeño huerto y 104 m² de terreno. Precio preferido y viaje corto; la parcela queda muy por debajo del rango orientativo.",
+  "strengths": [
+    "Anunciada totalmente reformada",
+    "Precio dentro del rango preferido",
+    "Viaje estimado al municipio de unas 2 h"
+  ],
+  "concerns": [
+    "Terreno anunciado de 104 m², muy por debajo del rango orientativo",
+    "Casa adosada en núcleo, no finca independiente",
+    "Calefacción, agua, energía y legalidad no acreditados",
+    "Las placas solares se anuncian como instalación futura, no existente",
+    "Cobertura de entorno del mapa aún no incluye Cetina"
+  ],
+  "next_checks": [
+    "Confirmar superficie real de patio y huerto",
+    "Preguntar calefacción",
+    "Valorar si el terreno limitado encaja con el uso buscado"
+  ]
+}
