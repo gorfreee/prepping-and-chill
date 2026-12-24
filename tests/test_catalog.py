@@ -1,0 +1,46 @@
+import copy
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import build
+
+class CatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.policy=build.load(build.ROOT/"data/policy.json")
+        self.before=dt.date(2026,12,24)
+        self.p=build.load(build.ROOT/"data/properties/idealista-32686907.json")
+    def test_build(self):
+        with TemporaryDirectory() as d:
+            build.build(Path(d),max(self.before,dt.date.today()))
+            catalog=build.load(Path(d)/"catalog.json")
+            self.assertTrue(catalog["properties"])
+            self.assertEqual(len([p for p in catalog["properties"] if p["id"]=="idealista-110599216"]),1)
+    def test_missing_data_range(self):
+        p=copy.deepcopy(self.p);p["facts"]={k:None for k in p["facts"]}
+        e=build.score(p,self.policy,self.before)
+        self.assertEqual((e["minimum"],e["maximum"],e["coverage"]),(0,100,0))
+    def test_price_gate(self):
+        p=copy.deepcopy(self.p);p["facts"]["price_eur"]=200001
+        self.assertEqual(build.score(p,self.policy,self.before)["phase"],"rejected")
+    def test_recreation_gate(self):
+        p=copy.deepcopy(self.p);p["facts"]["dwelling"]="recreation_building"
+        self.assertEqual(build.score(p,self.policy,self.before)["phase"],"alert")
+    def test_stale(self):
+        self.assertEqual(build.score(self.p,self.policy,dt.date(2027,2,1))["availability"],"stale")
+    def test_duplicate_listing(self):
+        ids=set();urls=set();external=set();path=Path(self.p["id"]+".json")
+        build.validate(self.p,path,self.before,ids,urls,external)
+        p=copy.deepcopy(self.p);p["id"]="new-listing"
+        with self.assertRaisesRegex(ValueError,"duplicate listing"):
+            build.validate(p,Path("new-listing.json"),self.before,ids,urls,external)
+    def test_unknown_evidence_not_allowed(self):
+        p=copy.deepcopy(self.p);p["facts"]["price_eur"]=None
+        with self.assertRaisesRegex(ValueError,"evidence keys"):
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set())
+    def test_legal_requires_document(self):
+        p=copy.deepcopy(self.p);p["facts"]["legal_status"]="verified_residential";p["evidence"]["legal_status"]={"source":"listing","note":"advertiser"}
+        with self.assertRaisesRegex(ValueError,"documentary evidence"):
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set())

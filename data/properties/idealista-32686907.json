@@ -1,0 +1,133 @@
+{
+  "id": "idealista-32686907",
+  "title": "Casa con parcela y pozos",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Ateca",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.3309,
+    "lon": -1.7916628,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 150000,
+    "land_m2": 6000,
+    "built_m2": 179,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 132,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": null,
+    "water": "claimed_well",
+    "energy": "solar",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Anunciante describe buen estado, cocina y baño; no acredita uso residencial ni inspección."
+    },
+    "water": {
+      "source": "listing",
+      "note": "Anuncia dos pozos y agua de montaña; derechos, potabilidad y caudal no comprobados."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Menciona instalación solar; potencia y estado no especificados."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "32686907",
+      "url": "https://www.idealista.com/inmueble/32686907/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69363",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Ateca",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 150000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa independiente anunciada con parcela amplia, dos pozos y placas solares.",
+  "strengths": [
+    "Parcela de 6.000 m²",
+    "Casa con cocina, baño y chimenea",
+    "Pozos y solar anunciados"
+  ],
+  "concerns": [
+    "Precio elevado frente al rango preferido",
+    "Legalidad residencial, agua y riesgos por comprobar",
+    "Posible similitud de zona/superficie con la finca 112322383; edificaciones y precios distintos según fichas; no hay evidencia suficiente de duplicado."
+  ],
+  "next_checks": [
+    "Confirmar si sigue disponible",
+    "Derechos de agua y análisis de caudal",
+    "Confirmar titularidad y uso, acceso y costes",
+    "Comparar identificadores de las dos fincas de Ateca"
+  ]
+}

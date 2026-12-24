@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Validate the canonical files and build a deterministic, static Pages catalogue."""
+from __future__ import annotations
+import argparse
+import datetime as dt
+import json
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import urlsplit
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = {
+    "price_eur": "Precio anunciado", "land_m2": "Parcela anunciada",
+    "built_m2": "Superficie construida", "bedrooms": "Habitaciones",
+    "cultivable_m2": "Superficie cultivable", "travel_minutes_madrid": "Viaje estimado al municipio",
+    "services_minutes": "Servicios", "dwelling": "Estado de vivienda",
+    "setting": "Entorno", "water": "Agua", "energy": "Energía",
+    "climate": "Clima", "legal_status": "Uso residencial",
+    "risk": "Riesgos naturales", "access": "Acceso legal y practicable",
+    "cost_total_eur": "Coste total estimado", "water_verified": "Agua comprobada",
+}
+SCHEMA = ROOT / "schema/property.schema.json"
+
+def load(path): return json.loads(path.read_text(encoding="utf-8"))
+
+def validate(p, path, today, seen_ids, seen_urls, seen_external):
+    errors = sorted(Draft202012Validator(load(SCHEMA), format_checker=FormatChecker()).iter_errors(p), key=lambda x: str(list(x.path)))
+    if errors:
+        raise ValueError(f"{path}: " + "; ".join(f"{e.json_path}: {e.message}" for e in errors))
+    def require(ok, message):
+        if not ok: raise ValueError(f"{path}: {message}")
+    require(path.stem == p["id"] and p["id"] not in seen_ids, "ID mismatch/duplicate")
+    seen_ids.add(p["id"])
+    sources = {}
+    for s in p["sources"]:
+        require(s["id"] not in sources, "duplicate source ID")
+        sources[s["id"]] = s
+        u = urlsplit(s["url"])
+        require(u.scheme == "https" and bool(u.hostname) and not u.username and not u.password, "source URL must be public HTTPS")
+        require(s["checked_at"] <= p["last_reviewed"] <= today.isoformat(), "future or inconsistent review date")
+        if s["kind"] == "listing":
+            k = (u.hostname.removeprefix("www."), u.path.rstrip("/"))
+            ext = (s["provider"].casefold(), s["external_id"])
+            require(k not in seen_urls and ext not in seen_external, "duplicate listing across catalogue or within property")
+            seen_urls.add(k); seen_external.add(ext)
+    require(any(s["kind"] == "listing" for s in sources.values()), "at least one individual listing required")
+    require(p["first_seen"] <= p["last_reviewed"] <= today.isoformat(), "invalid dates")
+    f = p["facts"]; evidence = p["evidence"]
+    require(set(evidence) == {k for k,v in f.items() if v is not None}, "evidence keys must exactly match known facts")
+    for field, e in evidence.items():
+        require(e["source"] in sources, f"missing evidence source for {field}")
+        verified = ((field == "legal_status" and f[field] in {"verified_residential","incompatible"}) or
+                    (field == "water_verified" and f[field] is not None) or
+                    (field == "risk" and f[field] in {"acceptable","unacceptable"}) or
+                    (field == "access" and f[field] == "verified") or
+                    (field == "water" and f[field] == "verified_reliable"))
+        if verified:
+            require(sources[e["source"]]["kind"] in {"official","document"}, f"{field} requires official/documentary evidence")
+    loc = p["location"]
+    require((loc["lat"] is None) == (loc["lon"] is None), "coordinates must be both present or absent")
+    if loc["lat"] is not None:
+        require(loc["precision"] in {"municipality","area"} and loc["source"] in sources, "coordinates require approximate precision and source")
+    else:
+        require(loc["precision"] is None and loc["source"] is None, "no coordinates means no precision/source")
+    if f["cultivable_m2"] is not None and f["land_m2"] is not None:
+        require(f["cultivable_m2"] <= f["land_m2"], "cultivable area exceeds land")
+    for hkey, valuekey, fact in [("price_history","price_eur",f["price_eur"]),("status_history","status",p["status"])]:
+        history=p[hkey]
+        require(all(p["first_seen"] <= h["date"] <= p["last_reviewed"] and h["source"] in sources for h in history), f"invalid {hkey} dates/source")
+        require([h["date"] for h in history] == sorted(h["date"] for h in history), f"unsorted {hkey}")
+        if fact is not None: require(bool(history) and history[-1][valuekey] == fact, f"{hkey} must end at current value")
+    if p["status"] == "listed":
+        require(any(s["kind"]=="listing" and s["method"]=="individual_page" and s["checked_at"] == p["status_history"][-1]["date"] for s in sources.values()), "listed needs a direct listing observation on status date")
+
+def score(p, policy, today):
+    f = p["facts"]; w = policy["weights"]
+    price=f["price_eur"]; travel=f["travel_minutes_madrid"]; land=f["land_m2"]
+    cap=policy["max_price_eur"]; ideal=policy["preferred_price_eur"]
+    factors={
+        "price": None if price is None else 1 if price<=ideal else (1-.75*(price-ideal)/(cap-ideal)) if price<=cap else 0,
+        "travel": None if travel is None else 1 if travel<=policy["ideal_travel_minutes"] else .5 if travel<=policy["max_travel_minutes"] else 0,
+        "land": None if land is None else 1 if policy["preferred_land_min_m2"]<=land<=policy["preferred_land_max_m2"] else .85 if land>policy["preferred_land_max_m2"] else .6 if land>=500 else .2,
+        "dwelling": {"habitable":1,"minor_renovation":.8,"renovation_unknown":.4,"major_renovation":.1,"recreation_building":0,"land_only":0}.get(f["dwelling"]),
+        "water": {"verified_reliable":1,"claimed_well":.65,"claimed_network":.55,"claimed_irrigation":.35,"none":0}.get(f["water"]),
+        "setting": {"edge":1,"isolated":.65,"town":.5}.get(f["setting"]),
+        "energy": {"grid_solar":1,"solar":.85,"grid":.65,"preinstallation":.3,"none":0}.get(f["energy"]),
+        "climate": {"favorable":1,"moderate":.5,"extreme":0}.get(f["climate"]),
+    }
+    known=sum(w[k] for k,v in factors.items() if v is not None)
+    low=sum(w[k]*v for k,v in factors.items() if v is not None)
+    reasons=[]; blockers=[]
+    if price is not None and price>cap: blockers.append("Precio por encima del techo")
+    if travel is not None and travel>policy["max_travel_minutes"]: blockers.append("Viaje por encima de 4 h")
+    if f["legal_status"]=="incompatible": blockers.append("Uso residencial incompatible")
+    if f["risk"]=="unacceptable": blockers.append("Riesgo inaceptable documentado")
+    if p["status"]=="rejected": blockers.append("Descartado en revisión")
+    if f["cost_total_eur"] is not None and f["cost_total_eur"]>cap: reasons.append("Coste total supera el techo orientativo")
+    if f["dwelling"] in ("recreation_building","land_only","major_renovation"): reasons.append("No es vivienda lista o necesita reforma mayor")
+    if f["dwelling"] in (None,"renovation_unknown"): reasons.append("Reforma/habitabilidad por determinar")
+    if f["legal_status"]!="verified_residential": reasons.append("Legalidad residencial pendiente")
+    if f["water_verified"] is not True: reasons.append("Agua fiable/legal pendiente")
+    if f["risk"]!="acceptable": reasons.append("Riesgos por comprobar")
+    if f["access"]!="verified": reasons.append("Acceso por verificar")
+    if f["cost_total_eur"] is None: reasons.append("Coste total por calcular")
+    if travel is None: reasons.append("Viaje por comprobar")
+    if price is None: reasons.append("Precio por confirmar")
+    if land is None: reasons.append("Superficie de terreno por confirmar")
+    if land is not None and land<500: reasons.append("Terreno limitado")
+    if f["water"]=="none": reasons.append("Sin abastecimiento anunciado")
+    if f["services_minutes"] is None: reasons.append("Servicios por comprobar")
+    if f["climate"] is None: reasons.append("Clima y exposición por estudiar")
+    if f["cultivable_m2"] is None: reasons.append("Superficie cultivable por comprobar")
+    latest = dt.date.fromisoformat(p["status_history"][-1]["date"])
+    stale = (today-latest).days > policy["stale_after_days"]
+    # No claim of availability if old or not listed.
+    availability="stale" if p["status"]=="listed" and stale else p["status"]
+    phase="rejected" if blockers else "archived" if p["status"]=="withdrawn" else "alert" if f["dwelling"] in ("recreation_building","land_only","major_renovation") or f["water"]=="none" or (land is not None and land<500) else "pending" if reasons or availability!="listed" else "reviewed"
+    return {"minimum":round(low,1),"maximum":round(low+100-known,1),"coverage":known,"factors":{k:None if v is None else round(w[k]*v,1) for k,v in factors.items()},"weights":w,"phase":phase,"availability":availability,"blockers":blockers,"pending":reasons}
+
+def build(out, today):
+    policy=load(ROOT/"data/policy.json")
+    if sum(policy["weights"].values())!=100 or any(v<0 for v in policy["weights"].values()) or not 0<policy["preferred_price_eur"]<policy["max_price_eur"] or not 0<policy["ideal_travel_minutes"]<=policy["max_travel_minutes"] or not 0<policy["preferred_land_min_m2"]<=policy["preferred_land_max_m2"] or policy["stale_after_days"]<0:
+        raise ValueError("Invalid policy thresholds / weights")
+    ids=set(); urls=set(); external=set(); properties=[]
+    for path in sorted((ROOT/"data/properties").glob("*.json")):
+        p=load(path); validate(p,path,today,ids,urls,external)
+        properties.append({**p,"evaluation":score(p,policy,today)})
+    order={"reviewed":0,"pending":1,"alert":2,"archived":3,"rejected":4}
+    properties.sort(key=lambda p:(order[p["evaluation"]["phase"]],-p["evaluation"]["minimum"],-p["evaluation"]["coverage"],p["facts"]["price_eur"] if p["facts"]["price_eur"] is not None else float("inf"),p["id"]))
+    out.mkdir(parents=True,exist_ok=True)
+    shutil.copytree(ROOT/"site",out,dirs_exist_ok=True)
+    (out/"catalog.json").write_text(json.dumps({"schema_version":1,"generated_at":today.isoformat(),"policy":policy,"properties":properties,"fields":FIELDS},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"Validated {len(properties)} properties and built {out}")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--out",type=Path,default=ROOT/"dist")
+    parser.add_argument("--date",type=dt.date.fromisoformat,default=dt.datetime.now(dt.timezone.utc).date())
+    args=parser.parse_args()
+    build(args.out,args.date)

@@ -1,0 +1,145 @@
+{
+  "id": "idealista-112322383",
+  "title": "Finca de recreo con huerto y pozo",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Ateca",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.3309,
+    "lon": -1.7916628,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 90000,
+    "land_m2": 6000,
+    "built_m2": 60,
+    "bedrooms": 1,
+    "cultivable_m2": 200,
+    "travel_minutes_madrid": 132,
+    "services_minutes": null,
+    "dwelling": "recreation_building",
+    "setting": "edge",
+    "water": "claimed_well",
+    "energy": "solar",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": "claimed",
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "cultivable_m2": {
+      "source": "listing",
+      "note": "Huerto existente anunciado de unos 200 m²; no representa superficie total cultivable."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "La descripción habla de caseta de ocio de unos 60 m²; no se presume vivienda legal."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Anunciante sitúa finca aproximadamente a 1 km del pueblo."
+    },
+    "water": {
+      "source": "listing",
+      "note": "Pozo anunciado de 85 m, depósitos y balsas, no se acredita uso ni calidad."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Anuncia cuatro paneles solares."
+    },
+    "access": {
+      "source": "listing",
+      "note": "Anunciante menciona acceso sencillo desde la autovía; acceso legal y practicabilidad pendientes."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "112322383",
+      "url": "https://www.idealista.com/inmueble/112322383/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69363",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Ateca",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 90000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Terreno escalonado, caseta equipada, frutales, huerto y gallinero según anuncio.",
+  "strengths": [
+    "Huerto y gallinero ya anunciados",
+    "Pozo, almacenamiento de agua y placas",
+    "Proximidad al pueblo anunciada"
+  ],
+  "concerns": [
+    "Caseta de recreo, no vivienda acreditada",
+    "Pendiente de verificar derechos de agua",
+    "Desnivel y pinar: revisar riesgos y terreno útil",
+    "Posible similitud de zona/superficie con 32686907, pero no se ha probado identidad"
+  ],
+  "next_checks": [
+    "Consulta municipal sobre uso residencial",
+    "Verificar agua, acceso y riesgos",
+    "Confirmar distribución y condiciones de habitabilidad"
+  ]
+}

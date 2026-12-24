@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "max_price_eur": 200000,
+  "preferred_price_eur": 130000,
+  "ideal_travel_minutes": 180,
+  "max_travel_minutes": 240,
+  "preferred_land_min_m2": 1500,
+  "preferred_land_max_m2": 5000,
+  "stale_after_days": 30,
+  "weights": {"price": 20, "travel": 15, "land": 15, "dwelling": 15, "water": 15, "setting": 10, "energy": 5, "climate": 5}
+}

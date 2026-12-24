@@ -1,0 +1,123 @@
+{
+  "id": "idealista-109068117",
+  "title": "Casa para reformar con jardín",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Tarazona",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.905342,
+    "lon": -1.7273003,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 29000,
+    "land_m2": 1470,
+    "built_m2": 150,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 194,
+    "services_minutes": null,
+    "dwelling": "renovation_unknown",
+    "setting": null,
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual abierta muestra 29.000 €; resultado anterior mostraba 50.000 €; se usa cifra de ficha más reciente visible, no histórico fechado."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 1.470 m²; descripción dice acceso a ese terreno, comprobar propiedad efectiva."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Se anuncia para reformar; coste y alcance desconocidos."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "109068117",
+      "url": "https://www.idealista.com/inmueble/109068117/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86062",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Tarazona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 29000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de 150 m² para reformar con acceso anunciado a terreno de 1.470 m².",
+  "strengths": [
+    "Precio de entrada bajo",
+    "Parcela anunciada cercana al rango orientativo"
+  ],
+  "concerns": [
+    "Alcance de reforma desconocido",
+    "Confirmar si terreno pertenece en pleno dominio",
+    "No constan agua, energía ni acceso"
+  ],
+  "next_checks": [
+    "Confirmar precio y disponibilidad",
+    "Inspección estructural y presupuesto",
+    "Comprobar titularidad de jardín y suministros"
+  ]
+}

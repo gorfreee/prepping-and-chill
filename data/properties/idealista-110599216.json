@@ -1,0 +1,146 @@
+{
+  "id": "idealista-110599216",
+  "title": "Finca con casa y corral",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Calatayud",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.354153,
+    "lon": -1.6433506,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 65000,
+    "land_m2": 1151,
+    "built_m2": 126,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 140,
+    "services_minutes": null,
+    "dwelling": "renovation_unknown",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": "claimed",
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Anunciante indica edificaciones necesitan renovación, alcance sin cuantificar."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Anuncio sitúa finca a 2 km del centro, junto a salida A-2."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Anuncia suministro eléctrico de red."
+    },
+    "access": {
+      "source": "listing",
+      "note": "Proximidad a salida A-2 anunciada; acceso jurídico/físico no comprobado."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "110599216",
+      "url": "https://www.idealista.com/inmueble/110599216/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/84829",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "alternate",
+      "provider": "Fotocasa",
+      "external_id": "188813724",
+      "url": "https://www.fotocasa.es/ca/comprar/vivenda/calatayud/jardi/188813724/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Mismo inmueble razonablemente identificado por descripción, superficies, precio y ubicación coincidentes; no contabilizar dos veces."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/s/Madrid/Calatayud",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 65000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Finca vallada con casa, corral y anexos; cerca de Calatayud y de la autovía según anuncios.",
+  "strengths": [
+    "Buena posición respecto de servicios y A-2 según anunciante",
+    "Red eléctrica anunciada",
+    "Coinciden precio y superficies en dos portales"
+  ],
+  "concerns": [
+    "Agua no indicada",
+    "Reforma por cuantificar; terreno total incluye construcciones",
+    "Anuncio menciona honorarios adicionales a cargo del comprador"
+  ],
+  "next_checks": [
+    "Comprobar agua y superficie realmente cultivable",
+    "Revisar legalidad de casa/anexos y presupuestar reforma",
+    "Confirmar costes de intermediación"
+  ]
+}

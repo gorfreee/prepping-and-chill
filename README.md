@@ -1,1 +1,30 @@
-# prepping-and-chill
+# Prepping & Chill
+
+Proyecto de segunda residencia rural, tranquila y progresivamente autosuficiente. Este repositorio es la fuente de verdad: criterios, decisiones, investigación y catálogo de inmuebles, con una web estática que se genera desde los datos versionados.
+
+- [Visión del proyecto](docs/vision.md)
+- [Requisitos y preferencias](docs/requirements.md)
+- [Zonas de búsqueda](docs/areas.md)
+- [Método de evaluación y ranking](docs/scoring.md)
+- [Procedimiento de búsqueda para agentes](docs/discovery.md)
+- [Comprobaciones antes de comprar](docs/due-diligence.md)
+- [Decisiones y preguntas abiertas](docs/decisions.md)
+- [Modelo de datos](docs/data-model.md)
+- [Catálogo de inmuebles](data/properties/)
+- [Historial de búsquedas](data/search-runs/)
+- [Instrucciones para colaboradores y agentes](AGENTS.md)
+
+## Web
+
+URL prevista: https://gorfreee.github.io/prepping-and-chill/ (disponible una vez habilitado Pages).
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/build.py
+python3 -m unittest discover -s tests -v
+python3 -m http.server 8000 --directory dist
+```
+
+Abre http://localhost:8000. No hay servidor de aplicación ni base de datos externa. `dist/` es un artefacto generado, no debe editarse ni subirse. CI valida y construye el catálogo; el workflow de Pages publica cuando está habilitado (Settings → Pages → Source: GitHub Actions).
+
+**Privacidad:** el repositorio y la web pueden ser públicos. No publicar datos personales, contactos, documentos de titularidad, coordenadas privadas ni comentarios sensibles. Los marcadores iniciales son centros de municipios, no fincas exactas. No se garantiza disponibilidad, legalidad ni habitabilidad; los anuncios son pistas para investigar.

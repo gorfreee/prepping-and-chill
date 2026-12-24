@@ -1,0 +1,131 @@
+{
+  "id": "idealista-111752822",
+  "title": "Huerta de recreo con acequia",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Tarazona",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.905342,
+    "lon": -1.7273003,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 48000,
+    "land_m2": 7500,
+    "built_m2": 50,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 194,
+    "services_minutes": null,
+    "dwelling": "recreation_building",
+    "setting": null,
+    "water": "claimed_irrigation",
+    "energy": "preinstallation",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Dato mostrado en la ficha individual; afirmación del anunciante."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "La descripción indica huerta recreativa y baño sin terminar, aunque ficha estructurada indica un baño; priorizar contradicción, no asumir habitabilidad."
+    },
+    "water": {
+      "source": "listing",
+      "note": "Acequia de regadío anunciada; texto indica ausencia de agua potable."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Preinstalación eléctrica anunciada, no suministro activo."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "111752822",
+      "url": "https://www.idealista.com/inmueble/111752822/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual recuperada mediante búsqueda web; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86062",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Tarazona",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 48000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual recuperada; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Parcela de regadío con construcción recreativa y baño pendiente.",
+  "strengths": [
+    "Precio bajo",
+    "Terreno amplio y regadío anunciado"
+  ],
+  "concerns": [
+    "Sin agua potable ni baño terminado según texto",
+    "Uso residencial no acreditado",
+    "No confundir con otra finca de 7.000 m² a igual precio (Idealista 111881546): identidad no confirmada"
+  ],
+  "next_checks": [
+    "Consultar uso urbanístico",
+    "Verificar abastecimiento potable y derechos de riego",
+    "Confirmar si es distinta de 111881546"
+  ]
+}

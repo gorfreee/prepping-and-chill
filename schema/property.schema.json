@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prepping & Chill property",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first_seen": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "listed",
+        "unverified",
+        "withdrawn",
+        "rejected"
+      ]
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "municipality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "province": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lat": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 35,
+          "maximum": 44
+        },
+        "lon": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -10,
+          "maximum": 5
+        },
+        "precision": {
+          "enum": [
+            "municipality",
+            "area",
+            null
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "municipality",
+        "province",
+        "area",
+        "lat",
+        "lon",
+        "precision",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "price_eur": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "land_m2": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "built_m2": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "bedrooms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cultivable_m2": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "travel_minutes_madrid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "services_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "dwelling": {
+          "enum": [
+            "habitable",
+            "minor_renovation",
+            "renovation_unknown",
+            "major_renovation",
+            "recreation_building",
+            "land_only",
+            null
+          ]
+        },
+        "setting": {
+          "enum": [
+            "edge",
+            "isolated",
+            "town",
+            null
+          ]
+        },
+        "water": {
+          "enum": [
+            "verified_reliable",
+            "claimed_well",
+            "claimed_network",
+            "claimed_irrigation",
+            "none",
+            null
+          ]
+        },
+        "energy": {
+          "enum": [
+            "grid_solar",
+            "solar",
+            "grid",
+            "preinstallation",
+            "none",
+            null
+          ]
+        },
+        "climate": {
+          "enum": [
+            "favorable",
+            "moderate",
+            "extreme",
+            null
+          ]
+        },
+        "legal_status": {
+          "enum": [
+            "verified_residential",
+            "incompatible",
+            null
+          ]
+        },
+        "risk": {
+          "enum": [
+            "acceptable",
+            "significant",
+            "unacceptable",
+            null
+          ]
+        },
+        "access": {
+          "enum": [
+            "verified",
+            "claimed",
+            "difficult",
+            null
+          ]
+        },
+        "cost_total_eur": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "water_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "price_eur",
+        "land_m2",
+        "built_m2",
+        "bedrooms",
+        "cultivable_m2",
+        "travel_minutes_madrid",
+        "services_minutes",
+        "dwelling",
+        "setting",
+        "water",
+        "energy",
+        "climate",
+        "legal_status",
+        "risk",
+        "access",
+        "cost_total_eur",
+        "water_verified"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "price_eur",
+          "land_m2",
+          "built_m2",
+          "bedrooms",
+          "cultivable_m2",
+          "travel_minutes_madrid",
+          "services_minutes",
+          "dwelling",
+          "setting",
+          "water",
+          "energy",
+          "climate",
+          "legal_status",
+          "risk",
+          "access",
+          "cost_total_eur",
+          "water_verified"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "external_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "kind": {
+            "enum": [
+              "listing",
+              "official",
+              "document",
+              "routing",
+              "other"
+            ]
+          },
+          "method": {
+            "enum": [
+              "individual_page",
+              "index",
+              "official_record",
+              "route",
+              "document_review",
+              "other"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "provider",
+          "external_id",
+          "url",
+          "checked_at",
+          "kind",
+          "method",
+          "note"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "listing"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "external_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "method": {
+                  "enum": [
+                    "individual_page",
+                    "index",
+                    "other"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "price_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "price_eur": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "date",
+          "price_eur",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "status_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "enum": [
+              "listed",
+              "unverified",
+              "withdrawn",
+              "rejected"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "date",
+          "status",
+          "source",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "next_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "first_seen",
+    "last_reviewed",
+    "status",
+    "location",
+    "facts",
+    "evidence",
+    "sources",
+    "price_history",
+    "status_history",
+    "summary",
+    "strengths",
+    "concerns",
+    "next_checks"
+  ],
+  "additionalProperties": false
+}
