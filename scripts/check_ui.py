@@ -39,7 +39,19 @@ def check(page, catalog, url, width):
 
     if width in (320, 390, 1280):
         page.screenshot(path=OUTPUT / f"list-light-{width}.png")
-    page.select_option("#theme", "dark")
+    expect(page.locator(".view-btn svg")).to_have_count(3)
+    page.click("#theme")
+    expect(page.locator("#theme .sun")).to_be_visible()
+    page.click(".project-menu summary")
+    page.check("#autoTheme")
+    expect(page.locator("html")).not_to_have_attribute("data-theme", "dark")
+    page.keyboard.press("Escape")
+    expect(page.locator(".project-menu nav")).to_be_hidden()
+    page.emulate_media(color_scheme="dark")
+    expect(page.locator("#theme .sun")).to_be_visible()
+    page.click("#theme")
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    page.click("#theme")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     if width in (320, 390, 1280):
         page.screenshot(path=OUTPUT / f"list-dark-{width}.png")

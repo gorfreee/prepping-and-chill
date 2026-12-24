@@ -12,6 +12,7 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
@@ -19,19 +20,19 @@
 <a class="skip" href="#main">Saltar al catálogo</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌂</span><span>Prepping <span class="amp">&amp;</span> Chill<small>Explorador de fincas</small></span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="mark.svg" width="44" height="44" alt=""><span>Prepping <span class="amp">&amp;</span> Chill</span></a>
     <div class="header-actions">
-      <label class="sr-only" for="theme">Apariencia</label>
-      <select id="theme" class="theme-select"><option value="system">Auto</option><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+      <button type="button" id="theme" aria-label="Cambiar tema"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       <details class="project-menu">
-        <summary>Proyecto</summary>
+        <summary aria-label="Proyecto"><svg class="icon menu-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Proyecto</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <nav aria-label="Documentación del proyecto">
           <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/vision.md">Visión</a>
           <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/requirements.md">Requisitos</a>
           <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/areas.md">Zonas de búsqueda</a>
           <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking</a>
           <a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones</a>
-          <a href="https://github.com/gorfreee/prepping-and-chill">Repositorio ↗</a>
+          <a href="https://github.com/gorfreee/prepping-and-chill">Repositorio</a>
+          <label class="auto-theme"><input type="checkbox" id="autoTheme"> Usar tema del sistema</label>
         </nav>
       </details>
     </div>
@@ -39,40 +40,42 @@
 </header>
 <main id="main">
   <h1 class="sr-only">Catálogo de fincas</h1>
-  <div class="view-nav-wrap">
-    <nav class="view-nav" aria-label="Vistas del catálogo">
-      <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-controls="workspace"><span class="nav-symbol" aria-hidden="true">☷</span>Listado</button>
-      <button type="button" class="view-btn" data-view="map" aria-pressed="false" aria-controls="workspace"><span class="nav-symbol" aria-hidden="true">⌖</span>Mapa</button>
-      <button type="button" class="view-btn" data-view="compare" aria-pressed="false" aria-controls="compareSection"><span class="nav-symbol" aria-hidden="true">⇄</span>Comparar <span id="compareCount" class="count-pill">0</span></button>
-    </nav>
-  </div>
-  <section class="catalog-tools" id="catalogTools" aria-label="Búsqueda y filtros">
-    <div class="quick-tools">
-      <div class="search-wrap"><label class="sr-only" for="search">Buscar propiedades</label><input id="search" type="search" placeholder="Buscar por ID, municipio…" autocomplete="off"></div>
-      <button type="button" id="filterToggle" class="secondary filter-toggle" aria-expanded="false" aria-controls="filterPanel">Filtros <span class="count-pill" id="filterCount" hidden>0</span></button>
+  <div class="toolbar">
+    <div class="view-nav-wrap">
+      <nav class="view-nav" aria-label="Vistas del catálogo">
+        <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-controls="workspace"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6"/></svg>Listado</button>
+        <button type="button" class="view-btn" data-view="map" aria-pressed="false" aria-controls="workspace"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>Mapa</button>
+        <button type="button" class="view-btn" data-view="compare" aria-pressed="false" aria-controls="compareSection"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H4q-2 0-2 2v10q0 2 2 2h4M16 5h4q2 0 2 2v10q0 2-2 2h-4"/></svg>Comparar <span id="compareCount" class="count-pill">0</span></button>
+      </nav>
     </div>
-    <div id="filterPanel" class="filter-panel" hidden>
-      <div class="filter-grid">
-        <div class="control"><label for="area">Zona</label><select id="area"><option value="">Todas las zonas</option></select></div>
-        <div class="control"><label for="maxPrice">Precio máximo (€)</label><input id="maxPrice" type="number" step="5000" min="0" inputmode="numeric" placeholder="Sin límite"></div>
-        <div class="control"><label for="minLand">Terreno mínimo (m²)</label><input id="minLand" type="number" step="100" min="0" inputmode="numeric" placeholder="Sin mínimo"></div>
-        <div class="control"><label for="phase">Evaluación</label><select id="phase"><option value="">Todos los estados</option><option value="pending">Pendiente</option><option value="alert">Alerta</option><option value="reviewed">Revisado</option><option value="rejected">Descartado</option><option value="archived">Retirado</option></select></div>
-        <div class="control"><label for="water">Agua anunciada</label><select id="water"><option value="">Cualquier opción</option><option value="yes">Pozo, red o riego</option><option value="unknown">No consta</option><option value="none">Sin agua</option></select></div>
+    <section class="catalog-tools" id="catalogTools" aria-label="Búsqueda y filtros">
+      <div class="quick-tools">
+        <div class="search-wrap"><label class="sr-only" for="search">Buscar propiedades</label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id="search" type="search" placeholder="ID o municipio…" autocomplete="off"></div>
+        <button type="button" id="filterToggle" class="secondary filter-toggle" aria-expanded="false" aria-controls="filterPanel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg>Filtros <span class="count-pill" id="filterCount" hidden>0</span></button>
       </div>
-      <div class="filter-actions"><button id="reset" class="secondary" type="button">Restablecer todo</button><button id="applyFilters" class="primary" type="button">Ver resultados</button></div>
-    </div>
-    <div id="activeFilters" class="active-filters" aria-label="Filtros activos" hidden></div>
-  </section>
+      <div id="filterPanel" class="filter-panel" hidden>
+        <div class="filter-grid">
+          <div class="control"><label for="area">Zona</label><select id="area"><option value="">Todas las zonas</option></select></div>
+          <div class="control"><label for="maxPrice">Precio máximo (€)</label><input id="maxPrice" type="number" step="5000" min="0" inputmode="numeric" placeholder="Sin límite"></div>
+          <div class="control"><label for="minLand">Terreno mínimo (m²)</label><input id="minLand" type="number" step="100" min="0" inputmode="numeric" placeholder="Sin mínimo"></div>
+          <div class="control"><label for="phase">Evaluación</label><select id="phase"><option value="">Todos los estados</option><option value="pending">Pendiente</option><option value="alert">Alerta</option><option value="reviewed">Revisado</option><option value="rejected">Descartado</option><option value="archived">Retirado</option></select></div>
+          <div class="control"><label for="water">Agua anunciada</label><select id="water"><option value="">Cualquier opción</option><option value="yes">Pozo, red o riego</option><option value="unknown">No consta</option><option value="none">Sin agua</option></select></div>
+        </div>
+        <div class="filter-actions"><button id="reset" class="secondary" type="button">Restablecer todo</button><button id="applyFilters" class="primary" type="button">Ver resultados</button></div>
+      </div>
+      <div id="activeFilters" class="active-filters" aria-label="Filtros activos" hidden></div>
+    </section>
+  </div>
   <section class="workspace" id="workspace" data-view="list" aria-label="Resultados">
     <div class="results-panel" id="resultsPanel">
-      <div class="results-head"><div><h2><span id="count" aria-live="polite">Propiedades</span></h2><span class="results-note">Datos anunciados</span></div><div class="sort-wrap"><label class="sr-only" for="sort">Ordenar propiedades</label><select id="sort"><option value="rank">Mejor encaje</option><option value="price">Menor precio</option><option value="land">Mayor terreno</option><option value="recent">Más reciente</option><option value="travel">Menor viaje</option></select></div></div>
+      <div class="results-head"><div><h2><span id="count" aria-live="polite">Propiedades</span></h2></div><div class="sort-wrap"><label class="sr-only" for="sort">Ordenar propiedades</label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4-4 4 4M7 3v18M13 17l4 4 4-4M17 21V3"/></svg><select id="sort"><option value="rank">Mejor encaje</option><option value="price">Menor precio</option><option value="land">Mayor terreno</option><option value="recent">Más reciente</option><option value="travel">Menor viaje</option></select></div></div>
       <p class="loading" id="loading" role="status">Cargando propiedades…</p>
       <div id="results"></div>
     </div>
     <div class="map-panel" id="mapPanel" hidden>
       <div class="panel-top"><div><h2>Mapa de búsqueda</h2><p id="mapCount" aria-live="polite">Ubicaciones aproximadas</p></div><button class="secondary" id="fit" type="button" disabled>Ver todos</button></div>
       <div id="map" role="region" aria-label="Mapa de inmuebles"><p id="mapFallback" role="status">Abriendo mapa…</p></div>
-      <div class="map-foot"><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span><p>Los puntos representan municipios o zonas, no parcelas exactas.</p></div>
+      <div class="map-foot"><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span><p>Ubicaciones aproximadas por municipio o zona.</p></div>
     </div>
   </section>
   <section class="comparison" id="compareSection" aria-labelledby="compareTitle" hidden>
@@ -84,22 +87,20 @@
     <summary><span>Resumen del catálogo</span><span class="overview-brief"><strong id="statTotal">—</strong> inmuebles · <strong id="statTowns">—</strong> municipios</span></summary>
     <div class="stats">
       <article><span>Sin bloqueo conocido</span><strong id="statPotential">—</strong><small>Con comprobaciones pendientes</small></article>
-      <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong><small>No incluye gastos o adaptación</small></article>
+      <article><span>Precio mediano anunciado</span><strong id="statPrice">—</strong></article>
     </div>
     <p class="quality-note updated" id="updated" role="status">Cargando catálogo…</p>
-    <p class="quality-note">Los anuncios son pistas de investigación: no acreditan disponibilidad, legalidad ni habitabilidad.</p>
   </details>
   <details class="guidance">
-    <summary>Cómo interpretar esta información</summary>
-    <p>La puntuación es un intervalo de potencial, no una valoración de compra. El mínimo refleja factores documentados; el máximo incluye los desconocidos. La cobertura indica cuánto se conoce. Los anuncios no acreditan legalidad, disponibilidad ni estado real.</p>
-    <div class="doclinks"><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones antes de comprar ↗</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/discovery.md">Proceso de búsqueda ↗</a></div>
+    <summary>Cómo se calcula el potencial</summary>
+    <p>El mínimo suma los puntos documentados. El máximo añade los que podrían aportar los datos pendientes. La cobertura indica qué porcentaje del peso total se ha podido evaluar.</p>
+    <div class="doclinks"><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/scoring.md">Método de ranking</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/due-diligence.md">Comprobaciones antes de comprar</a><a href="https://github.com/gorfreee/prepping-and-chill/blob/main/docs/discovery.md">Proceso de búsqueda</a></div>
   </details>
   <noscript><p>Activa JavaScript para consultar el catálogo interactivo o abre los datos en el <a href="https://github.com/gorfreee/prepping-and-chill/tree/main/data/properties">repositorio</a>.</p></noscript>
 </main>
-<footer><span>Prepping &amp; Chill · Catálogo versionado en GitHub</span><span>Información orientativa, no una oferta inmobiliaria.</span></footer>
 <dialog id="detail" aria-labelledby="detailTitle">
   <div class="dialog-shell">
-    <header class="dialog-top"><span class="property-ref" id="detailReference"></span><button class="dialog-close" id="closeDetail" type="button" aria-label="Cerrar ficha" title="Cerrar ficha" autofocus><span aria-hidden="true">×</span></button></header>
+    <header class="dialog-top"><span class="property-ref" id="detailReference"></span><button class="dialog-close" id="closeDetail" type="button" aria-label="Cerrar ficha" title="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
     <div id="detailBody" class="dialog-body"></div>
     <div id="detailActions" class="dialog-actions"></div>
   </div>
