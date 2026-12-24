@@ -1,0 +1,136 @@
+{
+  "id": "campoborja-377",
+  "reference": "PC-027",
+  "title": "Vivienda unifamiliar con jardín en Borja",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Borja",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.83419,
+    "lon": -1.5327842,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 185000,
+    "land_m2": null,
+    "built_m2": 180.72,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 200,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 185.000 €. Cerca del techo."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 180,72 m² útiles."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 dormitorios."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Tiempo reutilizado del catálogo para el municipio de Borja."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Unifamiliar con cocina, salón, baños, jardín y calefacción de gas. No se indica necesidad de reforma."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la casa en zona tranquila a escasos minutos del centro. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Campo Borja Asesores Inmobiliarios",
+      "external_id": "377",
+      "url": "https://campoborja.net/inmueble/vivienda-unifamiliar-a-la-venta-en-borja",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69783",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio reutilizadas del catálogo, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Borja",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo de viaje al municipio reutilizado del catálogo: 200 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 185000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Campo Borja; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Unifamiliar anunciada en Borja con jardín y calefacción de gas. Precio cercano al techo y metros de parcela no indicados.",
+  "strengths": [
+    "Casa con cocina, baños, jardín y calefacción de gas",
+    "Uso residencial plausible ahora para fines de semana"
+  ],
+  "concerns": [
+    "Precio 185.000 € cercano al techo de 200.000 €; margen escaso",
+    "Metros de parcela no indicados",
+    "Viaje estimado 200 min, por encima de 3 h",
+    "Agua y legalidad no acreditados",
+    "No se fusiona con PC-011: precio, superficie y descripción distintos"
+  ],
+  "next_checks": [
+    "Confirmar superficie de jardín o parcela",
+    "Valorar margen tras impuestos y gastos",
+    "Aclarar agua y legalidad"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

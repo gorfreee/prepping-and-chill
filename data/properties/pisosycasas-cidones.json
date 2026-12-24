@@ -1,0 +1,139 @@
+{
+  "id": "pisosycasas-cidones",
+  "reference": "PC-023",
+  "title": "Casa independiente con jardín y txoko en Cidones",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Cidones",
+    "province": "Soria",
+    "area": "Soria / Pinares",
+    "lat": 41.81578489,
+    "lon": -2.639715798,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 199000,
+    "land_m2": 185,
+    "built_m2": 125,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 162,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 199.000 €. Prácticamente en el techo."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 185 m². Por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 125 m² de superficie útil."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 dormitorios."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Calidad anunciada buena, poco uso, amueblada, cocina completa y chimenea. Año 2002."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa independiente en Cidones. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Pisos y Casas",
+      "external_id": "completa-casa",
+      "url": "https://pisosycasas.biz/en-venta/completa-casa/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "700000857",
+      "url": "https://api-features.ign.es/collections/nuc/items/700000857?f=html",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Cidones, no de la propiedad. PARES no devolvió ficha municipal con coordenadas."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cidones",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Cidones: 2 h 42 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 199000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Pisos y Casas; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de piedra anunciada en buen estado en Cidones, con jardín y txoko. Precio prácticamente en el techo y parcela pequeña.",
+  "strengths": [
+    "Casa anunciada amueblada, de buena calidad y poco uso",
+    "Uso residencial plausible ahora para fines de semana",
+    "Viaje estimado por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 199.000 € prácticamente en el techo de 200.000 €; margen nulo",
+    "Parcela anunciada de 185 m², por debajo de 500 m² y del rango orientativo",
+    "Agua, energía y legalidad no acreditados"
+  ],
+  "next_checks": [
+    "Valorar margen tras impuestos y gastos",
+    "Confirmar superficie de parcela y calefacción",
+    "Aclarar legalidad residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

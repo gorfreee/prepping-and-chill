@@ -1,0 +1,137 @@
+{
+  "id": "habitaclia-borobia-662",
+  "reference": "PC-026",
+  "title": "Casa rústica con jardín en Borobia",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Borobia",
+    "province": "Soria",
+    "area": "Somontano del Moncayo",
+    "lat": 41.66458128,
+    "lon": -1.895966783,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 88000,
+    "land_m2": null,
+    "built_m2": 662,
+    "bedrooms": 6,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 176,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 88.000 €."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 662 m². El texto habla de superficie de la casa; no se interpreta como terreno."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "La ficha estructurada indica 6 habitaciones; el texto distingue 3 dobles y 3 sencillas."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado casi nuevo, amueblada, cocina equipada, calefacción y chimenea."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto sitúa la casa en zona centro de Borobia. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Habitaclia",
+      "external_id": "f6b30dc3-7d76-4165-907e-8a8adb6ad89f",
+      "url": "https://www.habitaclia.com/comprar/casa-rustica/borobia/f6b30dc3-7d76-4165-907e-8a8adb6ad89f/d",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "700002228",
+      "url": "https://api-features.ign.es/collections/nuc/items/700002228?f=html",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Borobia, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Borobia",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Borobia: 2 h 56 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 88000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada casi nueva en Borobia, amueblada y con jardín. Precio dentro del rango preferido; la superficie de terreno no está indicada.",
+  "strengths": [
+    "Precio 88.000 € dentro del rango preferido",
+    "Casa anunciada casi nueva, amueblada y con calefacción",
+    "Jardín anunciado",
+    "Viaje estimado por debajo de 3 h"
+  ],
+  "concerns": [
+    "Metros de terreno no indicados; 662 m² se toman como superficie de la casa",
+    "Casa en centro de pueblo, no finca de afueras",
+    "Agua mencionada sin detalle de abastecimiento",
+    "Legalidad y estado estructural no verificados"
+  ],
+  "next_checks": [
+    "Confirmar si hay parcela además de la superficie construida",
+    "Aclarar abastecimiento de agua",
+    "Revisar legalidad residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

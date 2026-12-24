@@ -1,0 +1,140 @@
+{
+  "id": "pisosycasas-peroniel-parcela",
+  "reference": "PC-022",
+  "title": "Casa con parcela, huerto y jardín en Peroniel del Campo",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Almenar de Soria",
+    "province": "Soria",
+    "area": "Campo de Gómara / Soria",
+    "lat": 41.71224084,
+    "lon": -2.21995844,
+    "precision": "area",
+    "source": "nucleo"
+  },
+  "facts": {
+    "price_eur": 172000,
+    "land_m2": 530,
+    "built_m2": 90,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 155,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 172.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "El título indica parcela de 530 m² y el texto habla de más de 500 m². Se usa la cifra del título."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 90 m² de superficie útil."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 2 dormitorios."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta Peroniel del Campo, no tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Casa amueblada, cocina completa, chimenea, calidad anunciada alta y año 2012. No se indica sistema de calefacción más allá de la chimenea."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anuncio sitúa la casa en Peroniel del Campo, a 30 km de Soria. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Pisos y Casas",
+      "external_id": "casa-con-parcela",
+      "url": "https://pisosycasas.biz/en-venta/casa-con-parcela/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "nucleo",
+      "provider": "IGN API Features",
+      "external_id": "700005711",
+      "url": "https://api-features.ign.es/collections/nuc/items/700005711?f=html",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo Peroniel del Campo, no de la propiedad. PARES no devolvió ficha municipal usable."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Peroniel-del-Campo",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Peroniel del Campo: 2 h 35 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 172000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Pisos y Casas; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa amueblada de 2012 en Peroniel del Campo, con parcela anunciada de 530 m², huerto y jardín. Precio por encima del rango preferido y parcela por debajo del rango orientativo.",
+  "strengths": [
+    "Casa anunciada amueblada, con cocina, baño y chimenea",
+    "Parcela con huerto, jardín y frutales anunciados",
+    "Viaje estimado por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 172.000 € por encima del rango preferido",
+    "Parcela anunciada de 530 m², por debajo del rango orientativo",
+    "Calefacción más allá de la chimenea no indicada",
+    "Agua, legalidad y superficie cultivable no acreditadas"
+  ],
+  "next_checks": [
+    "Confirmar superficie de parcela y uso del huerto",
+    "Aclarar calefacción y abastecimiento de agua",
+    "Valorar margen tras impuestos y gastos"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

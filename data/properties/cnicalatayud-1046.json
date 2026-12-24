@@ -1,0 +1,144 @@
+{
+  "id": "cnicalatayud-1046",
+  "reference": "PC-024",
+  "title": "Casa con terraza y parcela en Villalba de Perejil",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Villalba de Perejil",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.32674068,
+    "lon": -1.54813484,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 165000,
+    "land_m2": 286,
+    "built_m2": 426,
+    "bedrooms": 8,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 146,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 165.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica parcela de 286 m². Por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 426 m² construidos y 390 m² útiles."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 8 dormitorios."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado excelente, cocina amueblada, calefacción de gasoil y chimenea. El anuncio también la presenta para uso turístico."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en Villalba de Perejil. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "La ficha marca luz y gas."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "CNI Calatayud",
+      "external_id": "1046",
+      "url": "https://www.cnicalatayud.com/es/villalba_de_perejiles/casas/ref-1046",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. El municipio figura como Villalba de Perejiles en la URL y Villalba de Perejil en el nomenclátor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003296",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003296?f=html",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Villalba de Perejil, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Villalba-de-Perejil",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Villalba de Perejil: 2 h 26 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 165000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en CNI Calatayud; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa anunciada en excelente estado en Villalba de Perejil, con calefacción, agua y luz. Parcela pequeña y precio por encima del rango preferido.",
+  "strengths": [
+    "Casa anunciada en excelente estado, amueblada y con calefacción",
+    "Uso residencial plausible ahora para fines de semana",
+    "Viaje estimado por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 165.000 € por encima del rango preferido",
+    "Parcela anunciada de 286 m², por debajo de 500 m²",
+    "El anuncio insiste en uso turístico; legalidad residencial no verificada",
+    "Agua de red no detallada"
+  ],
+  "next_checks": [
+    "Confirmar uso residencial y no solo turístico",
+    "Aclarar abastecimiento de agua",
+    "Valorar margen tras impuestos y gastos"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

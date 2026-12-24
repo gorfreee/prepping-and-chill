@@ -1,0 +1,141 @@
+{
+  "id": "cnicalatayud-1136",
+  "reference": "PC-028",
+  "title": "Casa amueblada con terraza en Ateca",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Ateca",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.3309,
+    "lon": -1.7916628,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 160000,
+    "land_m2": null,
+    "built_m2": 233.22,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 132,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 160.000 €."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 233,22 m² construidos y 195,61 m² útiles."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 dormitorios."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Tiempo reutilizado del catálogo para el municipio de Ateca."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Anunciada amueblada y lista para entrar a vivir, con cocina equipada, aerotermia y aire acondicionado. Estado excelente."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en Ateca. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "La ficha marca luz."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "CNI Calatayud",
+      "external_id": "1136",
+      "url": "https://www.cnicalatayud.com/es/casa-venta-ateca-terraza-garaje-gimnasio/ateca/casas/ref-1136",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/69363",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio reutilizadas del catálogo, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Ateca",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo de viaje al municipio reutilizado del catálogo: 132 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 160000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en CNI Calatayud; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada lista para entrar a vivir en Ateca, con terraza de 45 m². Precio por encima del rango preferido y sin parcela de cultivo anunciada.",
+  "strengths": [
+    "Casa anunciada amueblada, lista para entrar y con aerotermia",
+    "Uso residencial plausible ahora para fines de semana",
+    "Viaje estimado por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 160.000 € por encima del rango preferido",
+    "No se anuncia parcela de terreno; solo terraza de 45 m²",
+    "Casa de núcleo urbano, no finca de afueras",
+    "No se fusiona con PC-004 ni PC-005: superficies, precio y tipo distintos",
+    "Legalidad y estado estructural no verificados"
+  ],
+  "next_checks": [
+    "Confirmar si existe patio o parcela no anunciados",
+    "Valorar margen tras impuestos y gastos",
+    "Revisar legalidad residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

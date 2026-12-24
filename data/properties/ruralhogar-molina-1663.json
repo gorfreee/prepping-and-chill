@@ -1,0 +1,146 @@
+{
+  "id": "ruralhogar-molina-1663",
+  "reference": "PC-021",
+  "title": "Casa con parcela, piscina y pozos en las afueras de Molina de Aragón",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Molina de Aragón",
+    "province": "Guadalajara",
+    "area": "Señorío de Molina / Alto Tajo",
+    "lat": 40.844128,
+    "lon": -1.889029,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 185000,
+    "land_m2": 1663,
+    "built_m2": 144,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 132,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": "claimed_well",
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 185.000 €, con precio anterior tachado de 199.000 €. Cerca del techo; no hay histórico fechado de la cifra anterior."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 1.663 m² de terreno. Dentro del rango orientativo."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 144 m² de superficie."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 3 habitaciones; afirmación del anunciante."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta; verificar finca y salida de Madrid."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto describe cocina equipada, baños, chimenea adaptada a estufa de pellets y uso para vacaciones o residencia. La ficha indica sin calefacción central."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto sitúa la casa en las afueras, a unos minutos del centro de Molina. No se publica dirección exacta."
+    },
+    "water": {
+      "source": "listing",
+      "note": "El anuncio afirma dos pozos propios con motores y fosa séptica. No hay verificación independiente ni acreditación de legalidad del pozo."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "RuralHogar",
+      "external_id": "molina-1663",
+      "url": "https://ruralhogar.es/propiedades/molina-de-aragon-casa-con-parcela-de-1-663-m%c2%b2-y-piscina-privada-en-las-afueras/",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Actualizada en marzo de 2026 según la propia ficha."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/82309",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Molina-de-Arag%C3%B3n",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 12 min. Sin tramo final a finca ni tráfico real."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 185000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en RuralHogar; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa anunciada en las afueras de Molina de Aragón, con parcela de 1.663 m², piscina y pozos. Precio cercano al techo y sin calefacción central anunciada.",
+  "strengths": [
+    "Parcela anunciada de 1.663 m², dentro del rango orientativo",
+    "Uso residencial plausible ahora para fines de semana, según el anuncio",
+    "Pozos propios y fosa séptica anunciados",
+    "Viaje estimado al municipio por debajo de 3 h"
+  ],
+  "concerns": [
+    "Precio 185.000 € cercano al techo de 200.000 €; margen escaso",
+    "La ficha indica sin calefacción; solo chimenea adaptada a estufa de pellets",
+    "Año de construcción contradictorio: el texto dice 1998 y los detalles 2003",
+    "Pozos y legalidad residencial no verificados",
+    "Fotocasa mostró un anuncio coincidente en índice de Molina; no se usó como fuente de alta"
+  ],
+  "next_checks": [
+    "Confirmar legalidad de pozos y uso residencial",
+    "Valorar margen tras impuestos, gastos y posible calefacción",
+    "Comprobar acceso y estado de piscina y fosa"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

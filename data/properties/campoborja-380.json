@@ -1,0 +1,143 @@
+{
+  "id": "campoborja-380",
+  "reference": "PC-025",
+  "title": "Casa amueblada con patio en Fuendejalón",
+  "first_seen": "2026-12-24",
+  "last_reviewed": "2026-12-24",
+  "status": "listed",
+  "location": {
+    "municipality": "Fuendejalón",
+    "province": "Zaragoza",
+    "area": "Campo de Borja",
+    "lat": 41.76093642,
+    "lon": -1.472556813,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 40000,
+    "land_m2": 131,
+    "built_m2": 150,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 187,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": "claimed",
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 40.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica solar de 131 m² y patio de 80 m². Se usa el solar; ambos quedan por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 150 m² construidos, 50 m² por planta."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "La distribución anuncia 1 habitación en planta baja, 2 en primera y 1 en segunda."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Estimación de carretera hasta el municipio, no tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Casa amueblada, con cocina, baños y calefacción eléctrica por acumuladores."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa de tres plantas en Fuendejalón. No se publica dirección exacta."
+    },
+    "access": {
+      "source": "listing",
+      "note": "El anuncio indica fácil acceso; acceso legal y practicabilidad pendientes."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Campo Borja Asesores Inmobiliarios",
+      "external_id": "380",
+      "url": "https://campoborja.net/inmueble/casa-a-la-venta-en-fuendejalon",
+      "checked_at": "2026-12-24",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003459",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003459?f=html",
+      "checked_at": "2026-12-24",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Fuendejalón, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Fuendejal%C3%B3n",
+      "checked_at": "2026-12-24",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Fuendejalón: 3 h 7 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-24",
+      "price_eur": 40000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-24",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Campo Borja; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa amueblada de 40.000 € en Fuendejalón, con patio y calefacción eléctrica. Precio dentro del rango preferido y terreno muy pequeño.",
+  "strengths": [
+    "Precio anunciado 40.000 €, dentro del rango preferido",
+    "Casa amueblada, con cocina, baños y calefacción",
+    "Uso residencial plausible ahora para fines de semana"
+  ],
+  "concerns": [
+    "Solar anunciado de 131 m² y patio de 80 m², por debajo de 500 m²",
+    "Viaje estimado 187 min, cerca del umbral de 3 h",
+    "Agua, legalidad y estado estructural no verificados"
+  ],
+  "next_checks": [
+    "Confirmar habitabilidad de invierno y estado del granero",
+    "Aclarar agua y legalidad",
+    "Valorar si el patio basta para el uso previsto"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-24",
+      "status": "external",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}
