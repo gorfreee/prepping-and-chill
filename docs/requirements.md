@@ -13,7 +13,7 @@
 | Terreno | Propio y usable para cultivo y animales; mirar superficie realmente cultivable, no solo catastral. |
 | Agua | Abastecimiento fiable todo el año; preferible disponer de fuente complementaria legal y verificable. |
 | Clima | Evitar calor extremo, frío muy limitante y lluvias excesivas; evaluar sequía y heladas, no solo medias. |
-| Región | Preferencia noreste Madrid–Barcelona/Pirineos, sin excluir alternativas excepcionales. |
+| Región | [Nueve zonas de búsqueda](areas.md) con preferencia por la A-2 Madrid–Zaragoza y buena conexión hacia Barcelona y Pirineos. Admitir excepciones justificadas. |
 
 ## Orientativos (no excluyentes)
 

@@ -20,3 +20,7 @@
 - ¿Qué compromisos de distancia, clima, terreno o reforma serían aceptables?
 - ¿Conservar el proyecto público? Datos sensibles o direcciones exactas deben quedar fuera de GitHub y Pages.
 - Pesos de ranking y cadencia de discovery: propuestas iniciales ajustables, no preferencias finales.
+
+## Ampliación territorial · 2026-12-24
+
+Se aprueba explorar Madrid, Guadalajara, Soria, Teruel, Zaragoza, Huesca, La Rioja, sur de Navarra y norte de Cuenca. Se prefiere la A-2 sin exigir proximidad. La prioridad operativa de [zonas](areas.md) guía las búsquedas. Se mantienen los umbrales de viaje y los pesos existentes.

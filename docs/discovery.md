@@ -17,3 +17,9 @@
 Un agente puede especializarse en cada zona o portal. Cada uno debe partir del main actualizado y revisar el catálogo y las sesiones recientes para evitar trabajo repetido. No tocar archivos ajenos salvo corrección específica. Un commit directo en main por tanda, coordinando las altas y referencias con los cambios concurrentes; actualizar main y volver a validar antes de publicar. No modificar los pesos ni archivos derivados. Se recomienda una revisión semanal inicial; reducir/ampliar según volumen.
 
 Un agente de revisión puede validar fuentes y deduplicación, enriquecer incertidumbres y comprobar el diff. No confirmar documentalmente lo que solo dice el anuncio. No contactar con anunciantes sin autorización.
+
+## Rotación territorial
+
+Revisar el historial por provincia y comarca antes de elegir portales. En cada iteración cubrir un tramo prioritario y rotar una zona menos explorada, empezando por las que lleven más tiempo sin revisarse. Incluir las tres prioridades de [zonas](areas.md) a lo largo de la rotación. Anotar en la sesión las comarcas consultadas, las que quedaron pendientes, las limitaciones y la siguiente zona propuesta. Medir los accesos por carretera cuando haya evidencia y distinguir la autovía concreta.
+
+Si el propietario aporta una selección exportada desde el mapa, incluir esos núcleos en la siguiente búsqueda. Los favoritos privados del navegador no están en el repositorio. Registrar solo núcleos públicos, nunca coordenadas de marcas personales.

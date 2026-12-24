@@ -13,3 +13,17 @@ Prioridad geográfica: A-2 y ramales hacia montañas al noreste. Es una selecci�
 Comparar municipio y micro-localización: duración real por carretera desde Madrid, conexión hacia Barcelona, altitud y orientación, máximas estivales/noches y heladas, precipitación/evapotranspiración, abastecimiento, servicios, incendios e inundabilidad.
 
 Fuentes de investigación: [AEMET](https://www.aemet.es/), [Geoportal MITECO](https://sig.mapama.gob.es/geoportal/), [Confederación Hidrográfica del Ebro](https://www.chebro.es/), [Confederación Hidrográfica del Tajo](https://www.chtajo.es/), [IGN](https://www.ign.es/), cartografía autonómica y ayuntamientos. Las competencias dependen de la cuenca y ubicación.
+
+## Ámbito de la búsqueda inicial · 24 de diciembre de 2026
+
+Estas nueve zonas amplían la lista anterior. La prioridad de aquella tabla ordena solo los primeros valles estudiados. Ningún pueblo tiene que contar con una ficha previa para entrar en una búsqueda.
+
+| Prioridad de prospección | Ámbito | Otros puntos de partida |
+| --- | --- | --- |
+| Muy alta | Guadalajara, Soria, Zaragoza | Alcarria, Almazán, Moncayo, Campo de Daroca y ramales de la A-2 |
+| Alta | Madrid, norte de Cuenca, La Rioja, Teruel | Sierra Norte y noreste madrileño, Alcarria conquense, Serranía norte, Cameros, valles riojanos, Jiloca, Albarracín y Gúdar |
+| Exploratoria | Sur de Navarra, Huesca | Ribera y Tudela, Hoya, Somontano y Prepirineo |
+
+Usar la Ribera y la Alcarria conquense / Serranía norte como referencias flexibles, sin cortes arbitrarios por latitud. El mapa incluye también el resto de Navarra y Cuenca para dar contexto. Una buena excepción se documenta. Las prioridades organizan el trabajo y se pueden revisar según los hallazgos.
+
+Preferir el eje Madrid–Zaragoza por la A-2. Comparar el tiempo real de acceso a un enlace, el tramo final y la continuidad hacia Barcelona o Pirineos. Un enlace de cualquier autovía no acredita acceso a la A-2. Priorizar menos de 3 h de Madrid, reservar 3–4 h para opciones excepcionales y conservar el descarte por encima de 4 h documentadas. La provincia y el acceso a la A-2 no suman puntos adicionales al ranking.
