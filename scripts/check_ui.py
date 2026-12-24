@@ -2,6 +2,8 @@
 
 Requires Playwright and its Chromium browser; only a test dependency, never shipped.
 """
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -226,6 +228,76 @@ def check(page, catalog, url, width):
     print(f"UI OK · {width}px", flush=True)
 
 
+def check_statuses(page, catalog, url):
+    """Cover routine and exceptional states without altering real records."""
+    initial=deepcopy(catalog["properties"][0])
+    now=datetime.now(timezone.utc).date()
+    cases=[
+        ("pending","listed",[],[]),
+        ("pending","listed",[],[]),
+        ("alert","listed",["Construcción de recreo","Parcela inferior a 500 m²"],
+         ["Construcción de recreo","Parcela inferior a 500 m²"]),
+        ("pending","unverified",[],["Anuncio no comprobable"]),
+        ("reviewed","listed",[],["Revisión completa"]),
+        ("archived","withdrawn",[],["Anuncio retirado"]),
+        ("rejected","rejected",[],["Descartado"]),
+        ("rejected","withdrawn",[],["Descartado","Anuncio retirado"]),
+        ("alert","stale",["Reforma mayor"],["Reforma mayor","Anuncio sin actualizar"]),
+        ("reviewed","stale",[],["Anuncio sin actualizar"]),
+    ]
+    fixture=deepcopy(catalog)
+    fixture["properties"]=[]
+    for i,(phase,availability,alerts,_) in enumerate(cases,1):
+        p=deepcopy(initial)
+        p.update(id=f"test-{i}",reference=f"PC-{i:03d}",concerns=[])
+        p["status"]="listed" if availability=="stale" else availability
+        date=now-timedelta(days=catalog["policy"]["stale_after_days"]+1) if availability=="stale" else now
+        p["status_history"][-1].update(date=date.isoformat(),status=p["status"])
+        p["last_reviewed"]=now.isoformat()
+        p["evaluation"].update(phase=phase,availability=p["status"],alerts=alerts,blockers=[])
+        fixture["properties"].append(p)
+    page.route("https://**/*",lambda route:route.abort())
+    page.route("**/catalog.json",lambda route:route.fulfill(json=fixture))
+    page.goto(url)
+    cards=page.locator(".property")
+    expect(cards).to_have_count(len(cases))
+    for i,(_,_,_,expected) in enumerate(cases):
+        card=cards.nth(i)
+        expect(card.locator(".tag")).to_have_count(len(expected))
+        assert card.locator(".tag").all_text_contents()==expected
+        expect(card.locator(".statusline")).to_have_count(int(bool(expected)))
+        expect(card.locator(".card-alert")).to_have_count(0)
+        card.locator(".primary").click()
+        expect(page.locator("#detail")).to_be_visible()
+        assert page.locator("#detailBody .tag").all_text_contents()==expected
+        expect(page.locator("#detailBody .statusline")).to_have_count(int(bool(expected)))
+        expect(page.locator("#detailBody .last-reviewed")).to_be_visible()
+        expect(page.get_by_text("Comprobaciones pendientes",exact=True)).to_be_visible()
+        page.click("#closeDetail")
+    # Comparison has no generic rows, and no alert row for two ordinary candidates.
+    cards.nth(0).locator(".compare-toggle").click()
+    cards.nth(1).locator(".compare-toggle").click()
+    page.locator('.view-btn[data-view="compare"]').click()
+    expect(page.get_by_role("rowheader",name="Alertas y estado")).to_have_count(0)
+    expect(page.get_by_role("rowheader",name="Evaluación",exact=True)).to_have_count(0)
+    expect(page.get_by_role("rowheader",name="Anuncio",exact=True)).to_have_count(0)
+    page.locator('.view-btn[data-view="list"]').click()
+    cards.nth(1).locator(".compare-toggle").click()
+    cards.nth(2).locator(".compare-toggle").click()
+    page.locator('.view-btn[data-view="compare"]').click()
+    row=page.locator("#compare tbody tr").filter(has=page.get_by_role("rowheader",name="Alertas y estado"))
+    expect(row).to_have_count(1)
+    assert row.locator(".tag").all_text_contents()==cases[2][3]
+    assert row.locator("td").first.inner_text()=="—"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('.view-btn[data-view="list"]').click()
+    page.click("#filterToggle")
+    page.select_option("#phase","alert")
+    expect(cards).to_have_count(2)
+    assert all("Alerta de encaje" not in tag for tag in cards.locator(".tag").all_text_contents())
+    print("UI OK · exception badges and comparison",flush=True)
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
@@ -244,6 +316,11 @@ def main():
                     raise
                 finally:
                     page.close()
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            try:
+                check_statuses(page,catalog,f"http://127.0.0.1:{server.server_port}/")
+            finally:
+                page.close()
             browser.close()
     finally:
         server.shutdown()

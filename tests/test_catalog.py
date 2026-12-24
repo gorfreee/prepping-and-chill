@@ -31,6 +31,31 @@ class CatalogueTests(unittest.TestCase):
     def test_recreation_gate(self):
         p=copy.deepcopy(self.p);p["facts"]["dwelling"]="recreation_building"
         self.assertEqual(build.score(p,self.policy,self.before)["phase"],"alert")
+    def test_alerts_are_specific_and_follow_existing_gate(self):
+        cases=[
+            ({"dwelling":"recreation_building"},["Construcción de recreo"]),
+            ({"dwelling":"land_only"},["Solo terreno"]),
+            ({"dwelling":"major_renovation"},["Reforma mayor"]),
+            ({"land_m2":499},["Parcela inferior a 500 m²"]),
+            ({"water":"none"},["Sin abastecimiento anunciado"]),
+            ({"dwelling":"major_renovation","land_m2":499,"water":"none"},
+             ["Reforma mayor","Parcela inferior a 500 m²","Sin abastecimiento anunciado"]),
+        ]
+        for changes, expected in cases:
+            with self.subTest(changes=changes):
+                p=copy.deepcopy(self.p);p["facts"].update(changes)
+                e=build.score(p,self.policy,self.before)
+                self.assertEqual(e["phase"],"alert")
+                self.assertEqual(e["alerts"],expected)
+                p["facts"]["price_eur"]=self.policy["max_price_eur"]+1
+                self.assertEqual(build.score(p,self.policy,self.before)["phase"],"rejected")
+        p=copy.deepcopy(self.p);p["facts"].update(land_m2=500,water=None,dwelling=None)
+        e=build.score(p,self.policy,self.before)
+        self.assertEqual(e["phase"],"pending")
+        self.assertEqual(e["alerts"],[])
+    def test_withdrawn_overrides_alert(self):
+        p=copy.deepcopy(self.p);p["facts"]["dwelling"]="major_renovation";p["status"]="withdrawn"
+        self.assertEqual(build.score(p,self.policy,self.before)["phase"],"archived")
     def test_stale(self):
         self.assertEqual(build.score(self.p,self.policy,dt.date(2027,2,1))["availability"],"stale")
     def test_duplicate_listing(self):

@@ -95,14 +95,17 @@ def score(p, policy, today):
     }
     known=sum(w[k] for k,v in factors.items() if v is not None)
     low=sum(w[k]*v for k,v in factors.items() if v is not None)
-    reasons=[]; blockers=[]
+    reasons=[]; blockers=[]; alerts=[]
     if price is not None and price>cap: blockers.append("Precio por encima del techo")
     if travel is not None and travel>policy["max_travel_minutes"]: blockers.append("Viaje por encima de 4 h")
     if f["legal_status"]=="incompatible": blockers.append("Uso residencial incompatible")
     if f["risk"]=="unacceptable": blockers.append("Riesgo inaceptable documentado")
     if p["status"]=="rejected": blockers.append("Descartado en revisión")
     if f["cost_total_eur"] is not None and f["cost_total_eur"]>cap: reasons.append("Coste total supera el techo orientativo")
-    if f["dwelling"] in ("recreation_building","land_only","major_renovation"): reasons.append("No es vivienda lista o necesita reforma mayor")
+    dwelling_alert={"recreation_building":"Construcción de recreo","land_only":"Solo terreno","major_renovation":"Reforma mayor"}.get(f["dwelling"])
+    if dwelling_alert:
+        reasons.append("No es vivienda lista o necesita reforma mayor")
+        alerts.append(dwelling_alert)
     if f["dwelling"] in (None,"renovation_unknown"): reasons.append("Reforma/habitabilidad por determinar")
     if f["legal_status"]!="verified_residential": reasons.append("Legalidad residencial pendiente")
     if f["water_verified"] is not True: reasons.append("Agua fiable/legal pendiente")
@@ -112,8 +115,12 @@ def score(p, policy, today):
     if travel is None: reasons.append("Viaje por comprobar")
     if price is None: reasons.append("Precio por confirmar")
     if land is None: reasons.append("Superficie de terreno por confirmar")
-    if land is not None and land<500: reasons.append("Terreno limitado")
-    if f["water"]=="none": reasons.append("Sin abastecimiento anunciado")
+    if land is not None and land<500:
+        reasons.append("Terreno limitado")
+        alerts.append("Parcela inferior a 500 m²")
+    if f["water"]=="none":
+        reasons.append("Sin abastecimiento anunciado")
+        alerts.append("Sin abastecimiento anunciado")
     if f["services_minutes"] is None: reasons.append("Servicios por comprobar")
     if f["climate"] is None: reasons.append("Clima y exposición por estudiar")
     if f["cultivable_m2"] is None: reasons.append("Superficie cultivable por comprobar")
@@ -121,8 +128,8 @@ def score(p, policy, today):
     stale = (today-latest).days > policy["stale_after_days"]
     # No claim of availability if old or not listed.
     availability="stale" if p["status"]=="listed" and stale else p["status"]
-    phase="rejected" if blockers else "archived" if p["status"]=="withdrawn" else "alert" if f["dwelling"] in ("recreation_building","land_only","major_renovation") or f["water"]=="none" or (land is not None and land<500) else "pending" if reasons or availability!="listed" else "reviewed"
-    return {"minimum":round(low,1),"maximum":round(low+100-known,1),"coverage":known,"factors":{k:None if v is None else round(w[k]*v,1) for k,v in factors.items()},"weights":w,"phase":phase,"availability":availability,"blockers":blockers,"pending":reasons}
+    phase="rejected" if blockers else "archived" if p["status"]=="withdrawn" else "alert" if alerts else "pending" if reasons or availability!="listed" else "reviewed"
+    return {"minimum":round(low,1),"maximum":round(low+100-known,1),"coverage":known,"factors":{k:None if v is None else round(w[k]*v,1) for k,v in factors.items()},"weights":w,"phase":phase,"availability":availability,"blockers":blockers,"pending":reasons,"alerts":alerts}
 
 
 def build_atlas(out):

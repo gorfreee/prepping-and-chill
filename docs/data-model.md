@@ -14,3 +14,5 @@ Fuente canónica: `data/properties/<id>.json` (un inmueble físico por archivo).
 - Al corregir un dato conserva el historial en Git y, para precio/estado, los arrays. No edites scores o índices generados.
 
 Ejecutar `python3 scripts/build.py`. La aplicación recibe un catálogo agregado generado desde los JSON, no hay una segunda base de datos manual.
+
+La evaluación derivada incluye `evaluation.alerts`: motivos concretos que activan la fase de alerta (vivienda de recreo, solo terreno, reforma mayor, parcela inferior a 500 m² o ausencia de abastecimiento anunciado). La interfaz muestra solo alertas y estados excepcionales, no etiquetas repetidas de ficha consultada o revisión pendiente. Se mantienen los estados, el ranking, los filtros, el historial y las comprobaciones pendientes.

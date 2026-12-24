@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("es-ES",{useGrouping:"always"});
 const euro=n=>n==null?"—":fmt.format(n)+" €";
 const num=n=>n==null?"—":fmt.format(n);
-const labels={phase:{pending:"Pendiente de verificar",alert:"Alerta de encaje",reviewed:"Revisión completa",rejected:"Descartado",archived:"Retirado"},availability:{listed:"Ficha localizada",unverified:"No comprobable",withdrawn:"Retirado",rejected:"Descartado",stale:"Revisión caducada"},dwelling:{habitable:"Habitable según anuncio",minor_renovation:"Reforma menor",renovation_unknown:"Reforma sin cuantificar",major_renovation:"Reforma mayor",recreation_building:"Construcción de recreo",land_only:"Solo terreno"},setting:{edge:"Afueras",isolated:"Aislada",town:"Casco urbano"},water:{verified_reliable:"Agua legal y fiable comprobada",claimed_well:"Pozo o manantial anunciado",claimed_network:"Red anunciada",claimed_irrigation:"Regadío anunciado",none:"Sin agua anunciada"},energy:{grid_solar:"Red + solar",solar:"Solar anunciada",grid:"Red eléctrica anunciada",preinstallation:"Preinstalación",none:"Sin energía"},climate:{favorable:"Favorable",moderate:"Moderado",extreme:"Extremo"},legal_status:{verified_residential:"Residencial comprobado",incompatible:"Incompatible"},risk:{acceptable:"Aceptable según comprobación",significant:"Significativo",unacceptable:"Inaceptable"},access:{verified:"Comprobado",claimed:"Anunciado",difficult:"Difícil"}};
+const labels={availability:{listed:"Ficha consultada",unverified:"Anuncio no comprobable",withdrawn:"Anuncio retirado",rejected:"Descartado",stale:"Anuncio sin actualizar"},dwelling:{habitable:"Habitable según anuncio",minor_renovation:"Reforma menor",renovation_unknown:"Reforma sin cuantificar",major_renovation:"Reforma mayor",recreation_building:"Construcción de recreo",land_only:"Solo terreno"},setting:{edge:"Afueras",isolated:"Aislada",town:"Casco urbano"},water:{verified_reliable:"Agua legal y fiable comprobada",claimed_well:"Pozo o manantial anunciado",claimed_network:"Red anunciada",claimed_irrigation:"Regadío anunciado",none:"Sin agua anunciada"},energy:{grid_solar:"Red + solar",solar:"Solar anunciada",grid:"Red eléctrica anunciada",preinstallation:"Preinstalación",none:"Sin energía"},climate:{favorable:"Favorable",moderate:"Moderado",extreme:"Extremo"},legal_status:{verified_residential:"Residencial comprobado",incompatible:"Incompatible"},risk:{acceptable:"Aceptable según comprobación",significant:"Significativo",unacceptable:"Inaceptable"},access:{verified:"Comprobado",claimed:"Anunciado",difficult:"Difícil"}};
 const factorLabels={price:"Precio",travel:"Viaje",land:"Terreno",dwelling:"Vivienda",water:"Agua",setting:"Entorno",energy:"Energía",climate:"Clima"};
 const FILTER_IDS=["area","maxPrice","minLand","phase","water"];
 const storage={get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
@@ -166,6 +166,27 @@ function filters(){
       &&(!water||water==="unknown"&&f.water==null||water==="none"&&f.water==="none"||water==="yes"&&f.water!=null&&f.water!=="none");
   });
 }
+// Only render meaningful exceptions; the full evaluation stays in the catalogue.
+function statusBadges(p){
+  const e=p.evaluation,badges=[];
+  if(e.phase==="rejected"||e.availability==="rejected")badges.push(["rejected","Descartado"]);
+  if(e.phase==="archived"||e.availability==="withdrawn")badges.push(["archived","Anuncio retirado"]);
+  if(e.phase==="alert")for(const reason of e.alerts??[])badges.push(["alert",reason]);
+  if(e.availability==="unverified"||e.availability==="stale")badges.push(["alert",labels.availability[e.availability]]);
+  if(e.phase==="reviewed"&&e.availability==="listed")badges.push(["reviewed","Revisión completa"]);
+  if(!badges.length)return null;
+  const row=el("div","statusline");
+  for(const [kind,label] of badges)row.append(el("span","tag "+kind,label));
+  return row;
+}
+function comparisonAlerts(p){
+  const badges=statusBadges(p),notes=[...new Set([...p.evaluation.blockers,...p.concerns])];
+  if(!badges&&!notes.length)return null;
+  const wrap=el("div","compare-alerts");
+  if(badges)wrap.append(badges);
+  if(notes.length)wrap.append(el("p",null,notes.join(" · ")));
+  return wrap;
+}
 function scoreBar(p){
   const e=p.evaluation,row=el("div","score-row"),text=el("div","score-text"),bar=el("div","score-bar");
   text.append(el("strong",null,"Potencial "+num(e.minimum)+"–"+num(e.maximum)+"/100"),el("span",null,e.coverage+"% de cobertura"));
@@ -202,13 +223,13 @@ function card(p){
   const head=el("div","property-head"),left=el("div"),title=el("h3","property-title");
   title.append(button(p.title,()=>showDetail(p)));const meta=el("div","property-meta");meta.append(el("span","property-ref",p.reference),el("span","location",p.location.municipality+" · "+p.location.province));left.append(meta,title);
   head.append(left,el("div","price",euro(f.price_eur)));article.append(head);
-  const status=el("div","statusline");status.append(el("span","tag "+e.phase,labels.phase[e.phase]),el("span","tag availability",labels.availability[e.availability]));article.append(status);
+  const badges=statusBadges(p);if(badges)article.append(badges);
   const metrics=el("div","metrics");
   for(const [k,v,unknown] of [["Terreno",fact("land_m2",f.land_m2),f.land_m2==null],["Casa",fact("built_m2",f.built_m2),f.built_m2==null],["Agua",fact("water",f.water),f.water==null],["Madrid → municipio",travel(f.travel_minutes_madrid),f.travel_minutes_madrid==null]]){
     const cell=el("div","metric");cell.append(el("span","metric-label",k),el("span","metric-value"+(unknown?" unknown":""),v));metrics.append(cell)
   }
   article.append(metrics,el("p","summary",p.summary));
-  const alert=e.blockers[0]??p.concerns[0]??e.pending[0];
+  const alert=e.blockers[0]??p.concerns[0];
   if(alert)article.append(el("p","card-alert","Atención: "+alert));
   article.append(scoreBar(p));
   const actions=el("div","actions");
@@ -281,11 +302,10 @@ function renderCompare(){
     const h=el("div");h.append(el("span","property-ref",p.reference),button(p.title,()=>showDetail(p),"compare-property-btn"),button("Quitar",()=>{toggleCompare(p.id);$("clearCompare").focus()},"remove-compare"));return h
   }),true);
   rowVals(body,"Municipio",ps.map(p=>p.location.municipality));
-  rowVals(body,"Evaluación",ps.map(p=>labels.phase[p.evaluation.phase]));
-  rowVals(body,"Anuncio",ps.map(p=>labels.availability[p.evaluation.availability]));
   rowVals(body,"Potencial",ps.map(p=>p.evaluation.minimum+"–"+p.evaluation.maximum+"/100"));
   rowVals(body,"Cobertura",ps.map(p=>p.evaluation.coverage+"%"));
-  rowVals(body,"Principales alertas",ps.map(p=>[...p.evaluation.blockers,...p.concerns].join(" · ")||"No constan"));
+  const alerts=ps.map(comparisonAlerts);
+  if(alerts.some(Boolean))rowVals(body,"Alertas y estado",alerts.map(a=>a??"—"));
   for(const [k,label] of Object.entries(data.fields))rowVals(body,label,ps.map(p=>fact(k,p.facts[k])));
   table.append(head,body);scroller.append(table);root.append(scroller);
   environment.sectionFor(root,ps,true);
@@ -301,7 +321,8 @@ function showDetail(p){
   const e=p.evaluation,root=$("detailBody"),title=el("h2",null,p.title);title.id="detailTitle";
   $("detailReference").textContent=p.reference;
   root.replaceChildren(el("p","location",p.location.municipality+" · "+p.location.area+" · Ubicación aproximada"),title,el("p","price",euro(p.facts.price_eur)),el("p",null,p.summary));
-  const status=el("div","statusline");status.append(el("span","tag "+e.phase,labels.phase[e.phase]),el("span","tag availability",labels.availability[e.availability]));root.append(status,el("p","location","Revisado "+dateLabel(p.last_reviewed)+""),scoreBar(p));
+  const badges=statusBadges(p);if(badges)root.append(badges);
+  root.append(el("p","last-reviewed","Última revisión: "+dateLabel(p.last_reviewed)),scoreBar(p));
   section(root,"Alertas y límites",[...e.blockers,...p.concerns],"risk-list");
   section(root,"A favor",p.strengths);
   environment.sectionFor(root,[p],false);
@@ -352,7 +373,12 @@ async function start(){
   try{
     const response=await fetch("./catalog.json",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
     data=await response.json();if(!Array.isArray(data.properties))throw Error("Formato de catálogo inválido");
-    for(const p of data.properties){if(p.status==="listed"&&(Date.now()-Date.parse(p.status_history.at(-1).date))/86400000>data.policy.stale_after_days)p.evaluation.availability="stale"}
+    for(const p of data.properties){
+      if(p.status==="listed"&&Math.floor((Date.now()-Date.parse(p.status_history.at(-1).date))/86400000)>data.policy.stale_after_days){
+        p.evaluation.availability="stale";
+        if(p.evaluation.phase==="reviewed")p.evaluation.phase="pending";
+      }
+    }
     try{const saved=JSON.parse(storage.get("pc-compare")||"[]");if(Array.isArray(saved))compare=new Set(saved.filter(id=>data.properties.some(p=>p.id===id)).slice(0,4))}catch{}
     calcStats();
     [...new Set(data.properties.map(p=>p.location.area))].sort().forEach(area=>{let opt=el("option",null,area);opt.value=area;$("area").append(opt)});

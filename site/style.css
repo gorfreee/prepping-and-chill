@@ -2,7 +2,7 @@
   color-scheme: light;
   --bg:#f4f6f1; --surface:#fff; --subtle:#eef2ec; --text:#192c24; --muted:#52645b;
   --line:#d6ded6; --accent:#235940; --on-accent:#fff; --accent-soft:#e0eee4;
-  --warn:#825012; --warn-soft:#faecd3; --neutral:#53615b; --neutral-soft:#e9ede9;
+  --warn:#825012; --warn-soft:#faecd3; --danger:#982f30; --danger-soft:#f9e4e3; --neutral:#53615b; --neutral-soft:#e9ede9;
   --score-track:#e5ebe4; --score-range:#b5cbb7; --score-min:#377451; --map-bg:#e1e9e1;
   --shadow:0 6px 24px #172b2108; --focus:#29825b; --radius:16px;
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -12,7 +12,7 @@
   color-scheme: dark;
   --bg:#141d19; --surface:#1d2923; --subtle:#25352d; --text:#edf5ee; --muted:#b0c1b4;
   --line:#3a4b41; --accent:#a7d8b7; --on-accent:#173321; --accent-soft:#293e30;
-  --warn:#f5ca85; --warn-soft:#433522; --neutral:#b6c3ba; --neutral-soft:#303d35;
+  --warn:#f5ca85; --warn-soft:#433522; --danger:#ffc2bf; --danger-soft:#4b2d2c; --neutral:#b6c3ba; --neutral-soft:#303d35;
   --score-track:#33433a; --score-range:#567a5d; --score-min:#a3d8b1; --map-bg:#25352d;
   --shadow:0 6px 24px #0002; --focus:#b2e3bf;
 }
@@ -21,7 +21,7 @@
     color-scheme:dark;
     --bg:#141d19; --surface:#1d2923; --subtle:#25352d; --text:#edf5ee; --muted:#b0c1b4;
     --line:#3a4b41; --accent:#a7d8b7; --on-accent:#173321; --accent-soft:#293e30;
-    --warn:#f5ca85; --warn-soft:#433522; --neutral:#b6c3ba; --neutral-soft:#303d35;
+    --warn:#f5ca85; --warn-soft:#433522; --danger:#ffc2bf; --danger-soft:#4b2d2c; --neutral:#b6c3ba; --neutral-soft:#303d35;
     --score-track:#33433a; --score-range:#567a5d; --score-min:#a3d8b1; --map-bg:#25352d;
     --shadow:0 6px 24px #0002; --focus:#b2e3bf;
   }
@@ -119,11 +119,11 @@ h1,h2,h3,p { margin:0 }
 .property-title button { text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--line); text-underline-offset:3px; border:0; background:none; color:var(--text); line-height:inherit; text-align:left; font-weight:700; padding:0; overflow-wrap:anywhere }
 .price { font-size:23px; line-height:1.2; color:var(--text); font-weight:760; letter-spacing:-.8px; white-space:nowrap; font-variant-numeric:tabular-nums }
 .property .price { font-size:21px }
-.statusline { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 }
-.tag { display:inline-flex; align-items:center; border-radius:6px; padding:4px 8px; font-size:12px; line-height:1.3; font-weight:650; color:var(--accent); background:var(--accent-soft) }
+.statusline { display:flex; flex-wrap:wrap; align-items:flex-start; gap:5px; margin:10px 0 0 }
+.tag { display:inline-flex; align-items:center; border-radius:6px; padding:4px 8px; font-size:12px; line-height:1.3; font-weight:650; color:var(--accent); background:var(--accent-soft); max-width:100%; overflow-wrap:anywhere }
 .tag.alert { color:var(--warn); background:var(--warn-soft) }
-.tag.rejected,.tag.archived,.tag.availability { color:var(--neutral); background:var(--neutral-soft) }
-.metrics { display:grid; grid-template-columns:1fr 1fr; gap:1px; overflow:hidden; background:var(--line); border:1px solid var(--line); border-radius:10px; margin:0 0 11px }
+.tag.rejected,.tag.archived { color:var(--danger); background:var(--danger-soft) }
+.metrics { display:grid; grid-template-columns:1fr 1fr; gap:1px; overflow:hidden; background:var(--line); border:1px solid var(--line); border-radius:10px; margin:12px 0 11px }
 .metric { min-width:0; background:var(--subtle); display:flex; flex-direction:column; gap:2px; padding:9px 10px }
 .metric-label { color:var(--muted); font-size:12px }
 .metric-value { font-size:14px; font-weight:700; overflow-wrap:anywhere; line-height:1.3 }
@@ -206,6 +206,9 @@ a:not(.primary)::after { margin-left:5px }
 .comparison .property-ref { display:block; margin-bottom:4px }
 .compare-property-btn { border:0; background:none; text-decoration:underline; text-underline-offset:3px; color:var(--accent); font-weight:700; text-align:left; padding:0; min-height:44px }
 .remove-compare { display:block; background:none; color:var(--muted); border:0; font-size:13px; min-height:44px; text-decoration:underline; padding:4px 0 }
+.compare-alerts { display:grid; gap:8px }
+.compare-alerts .statusline { margin:0 }
+.compare-alerts p { color:var(--muted); line-height:1.45 }
 .compare-note { color:var(--muted); font-size:13px; margin-bottom:10px }
 .compare-note.pair { display:none }
 .guidance { margin-top:20px; border-top:1px solid var(--line); padding:10px 0 }
@@ -224,6 +227,7 @@ dialog::backdrop { background:#0b211bb3 }
 .dialog-body .price { font-size:30px; margin:10px 0 }
 .dialog-body p,.dialog-body li { font-size:14px; line-height:1.6 }
 .dialog-body .price { line-height:1.2 }
+.dialog-body .last-reviewed { color:var(--muted); font-size:12px; margin:8px 0 10px }
 .dialog-body ul { margin:8px 0 0; padding-left:21px }
 .dialog-body li { margin-bottom:6px; overflow-wrap:anywhere }
 .detail-section { border-top:1px solid var(--line); margin-top:18px; padding-top:13px }
