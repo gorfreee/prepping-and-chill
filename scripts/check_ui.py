@@ -32,6 +32,8 @@ def check(page, catalog, url, width):
     page.goto(url)
     cards = page.locator(".property")
     expect(cards).to_have_count(count)
+    assert page.locator(".intro").count() == 0, "Intro should not occupy catalogue space"
+    assert page.locator("#overview").bounding_box()["y"] > cards.first.bounding_box()["y"], "Overview should follow results"
     assert not external, "Initial list must not request third-party resources"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"List overflow at {width}px"
 
@@ -41,6 +43,10 @@ def check(page, catalog, url, width):
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     if width in (320, 390, 1280):
         page.screenshot(path=OUTPUT / f"list-dark-{width}.png")
+    ref=properties[0]["reference"]
+    page.fill("#search", ref.lower())
+    expect(cards).to_have_count(1)
+    expect(cards.first.locator(".property-ref")).to_have_text(ref)
     page.fill("#search", "no-existe-9ff")
     expect(cards).to_have_count(0)
     page.get_by_role("button", name="Restablecer filtros").click()
@@ -56,11 +62,13 @@ def check(page, catalog, url, width):
     page.locator("#activeFilters button").click()
     expect(cards).to_have_count(count)
     page.select_option("#sort", "price")
+    assert set(cards.locator(".property-ref").all_text_contents()) == {p["reference"] for p in properties}
 
     cards.nth(0).locator(".compare-toggle").click()
     cards.nth(1).locator(".compare-toggle").click()
     page.locator('.view-btn[data-view="compare"]').click()
     expect(page.locator("#compare thead th")).to_have_count(3)
+    expect(page.locator("#compare thead .property-ref")).to_have_count(2)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflow at {width}px"
     if width == 390:
         assert page.locator(".compare-scroll").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Two properties should fit at 390px"
@@ -73,11 +81,25 @@ def check(page, catalog, url, width):
     cards.first.locator(".primary").click()
     expect(page.locator("#detail")).to_be_visible()
     expect(page.locator("#closeDetail")).to_be_in_viewport()
+    expect(page.locator("#detailReference")).to_have_text(cards.first.locator(".property-ref").inner_text())
+    close_button=page.locator("#closeDetail")
+    close_box=close_button.bounding_box()
+    assert close_box["width"] >= 44 and close_box["height"] >= 44
+    assert close_box["y"] < page.locator("#detailBody").bounding_box()["y"]
+    assert close_box["x"] > page.locator("#detailReference").bounding_box()["x"]
     expect(page.locator("#detailActions .primary")).to_be_in_viewport()
     expect(page.locator(".detail-fact")).to_have_count(len(catalog["fields"]))
     if width == 390:
         page.screenshot(path=OUTPUT / "detail-dark-390.png")
+    page.locator("#detailBody").evaluate("(el) => { el.scrollTop = el.scrollHeight }")
+    assert page.locator("#detailBody").evaluate("(el) => el.scrollTop") > 0
+    expect(close_button).to_be_in_viewport()
+    assert close_button.bounding_box() == close_box, "Close should remain fixed while scrolling details"
     page.click("#closeDetail")
+    expect(page.locator("#detail")).to_be_hidden()
+    cards.first.locator(".primary").click()
+    assert page.locator("#detailBody").evaluate("(el) => el.scrollTop") == 0
+    page.keyboard.press("Escape")
     expect(page.locator("#detail")).to_be_hidden()
 
     page.locator('.view-btn[data-view="compare"]').click()

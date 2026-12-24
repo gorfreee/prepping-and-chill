@@ -27,6 +27,8 @@ python3 -m http.server 8000 --directory dist
 
 Abre http://localhost:8000. No hay servidor de aplicación ni base de datos externa. `dist/` es un artefacto generado, no debe editarse ni subirse. CI valida y construye el catálogo; el workflow de Pages publica cuando está habilitado (Settings → Pages → Source: GitHub Actions).
 
+Cada inmueble tiene una referencia pública permanente (p. ej. `PC-001`), visible y buscable en la web. El ID técnico original y los identificadores de los portales se conservan.
+
 La web abre el listado por defecto, con vistas de mapa y comparación. El mapa se carga solo cuando se solicita; el tema y las propiedades seleccionadas se conservan localmente en el navegador (sin modificar los datos del repositorio).
 
 Las pruebas de interfaz en Chromium se ejecutan en CI cuando cambia la web. Para repetirlas localmente después de construir el catálogo:

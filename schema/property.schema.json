@@ -7,6 +7,10 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]+$"
     },
+    "reference": {
+      "type": "string",
+      "pattern": "^PC-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+    },
     "title": {
       "type": "string",
       "minLength": 1
@@ -470,6 +474,7 @@
   },
   "required": [
     "id",
+    "reference",
     "title",
     "first_seen",
     "last_reviewed",

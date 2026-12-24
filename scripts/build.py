@@ -25,7 +25,7 @@ SCHEMA = ROOT / "schema/property.schema.json"
 
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
 
-def validate(p, path, today, seen_ids, seen_urls, seen_external):
+def validate(p, path, today, seen_ids, seen_urls, seen_external, seen_refs):
     errors = sorted(Draft202012Validator(load(SCHEMA), format_checker=FormatChecker()).iter_errors(p), key=lambda x: str(list(x.path)))
     if errors:
         raise ValueError(f"{path}: " + "; ".join(f"{e.json_path}: {e.message}" for e in errors))
@@ -33,6 +33,8 @@ def validate(p, path, today, seen_ids, seen_urls, seen_external):
         if not ok: raise ValueError(f"{path}: {message}")
     require(path.stem == p["id"] and p["id"] not in seen_ids, "ID mismatch/duplicate")
     seen_ids.add(p["id"])
+    require(p["reference"] not in seen_refs, "duplicate property reference")
+    seen_refs.add(p["reference"])
     sources = {}
     for s in p["sources"]:
         require(s["id"] not in sources, "duplicate source ID")
@@ -123,9 +125,9 @@ def build(out, today):
     policy=load(ROOT/"data/policy.json")
     if sum(policy["weights"].values())!=100 or any(v<0 for v in policy["weights"].values()) or not 0<policy["preferred_price_eur"]<policy["max_price_eur"] or not 0<policy["ideal_travel_minutes"]<=policy["max_travel_minutes"] or not 0<policy["preferred_land_min_m2"]<=policy["preferred_land_max_m2"] or policy["stale_after_days"]<0:
         raise ValueError("Invalid policy thresholds / weights")
-    ids=set(); urls=set(); external=set(); properties=[]
+    ids=set(); urls=set(); external=set(); refs=set(); properties=[]
     for path in sorted((ROOT/"data/properties").glob("*.json")):
-        p=load(path); validate(p,path,today,ids,urls,external)
+        p=load(path); validate(p,path,today,ids,urls,external,refs)
         properties.append({**p,"evaluation":score(p,policy,today)})
     order={"reviewed":0,"pending":1,"alert":2,"archived":3,"rejected":4}
     properties.sort(key=lambda p:(order[p["evaluation"]["phase"]],-p["evaluation"]["minimum"],-p["evaluation"]["coverage"],p["facts"]["price_eur"] if p["facts"]["price_eur"] is not None else float("inf"),p["id"]))

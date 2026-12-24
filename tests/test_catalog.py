@@ -17,6 +17,9 @@ class CatalogueTests(unittest.TestCase):
             build.build(Path(d),max(self.before,dt.date.today()))
             catalog=build.load(Path(d)/"catalog.json")
             self.assertTrue(catalog["properties"])
+            refs=[p["reference"] for p in catalog["properties"]]
+            self.assertEqual(len(set(refs)),len(refs))
+            self.assertEqual(next(p["reference"] for p in catalog["properties"] if p["id"]=="idealista-109068117"),"PC-001")
             self.assertEqual(len([p for p in catalog["properties"] if p["id"]=="idealista-110599216"]),1)
     def test_missing_data_range(self):
         p=copy.deepcopy(self.p);p["facts"]={k:None for k in p["facts"]}
@@ -32,15 +35,27 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(build.score(self.p,self.policy,dt.date(2027,2,1))["availability"],"stale")
     def test_duplicate_listing(self):
         ids=set();urls=set();external=set();path=Path(self.p["id"]+".json")
-        build.validate(self.p,path,self.before,ids,urls,external)
-        p=copy.deepcopy(self.p);p["id"]="new-listing"
+        refs=set()
+        build.validate(self.p,path,self.before,ids,urls,external,refs)
+        p=copy.deepcopy(self.p);p["id"]="new-listing";p["reference"]="PC-999999"
         with self.assertRaisesRegex(ValueError,"duplicate listing"):
-            build.validate(p,Path("new-listing.json"),self.before,ids,urls,external)
+            build.validate(p,Path("new-listing.json"),self.before,ids,urls,external,refs)
+    def test_duplicate_reference(self):
+        p=copy.deepcopy(self.p);p["id"]="new-listing"
+        with self.assertRaisesRegex(ValueError,"duplicate property reference"):
+            build.validate(p,Path("new-listing.json"),self.before,set(),set(),set(),{p["reference"]})
+    def test_reference_required_and_valid(self):
+        for invalid in (None, "PC-000", "PC-1", "idealista-1"):
+            p=copy.deepcopy(self.p)
+            if invalid is None: del p["reference"]
+            else: p["reference"]=invalid
+            with self.assertRaisesRegex(ValueError,"reference"):
+                build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
     def test_unknown_evidence_not_allowed(self):
         p=copy.deepcopy(self.p);p["facts"]["price_eur"]=None
         with self.assertRaisesRegex(ValueError,"evidence keys"):
-            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set())
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
     def test_legal_requires_document(self):
         p=copy.deepcopy(self.p);p["facts"]["legal_status"]="verified_residential";p["evidence"]["legal_status"]={"source":"listing","note":"advertiser"}
         with self.assertRaisesRegex(ValueError,"documentary evidence"):
-            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set())
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
