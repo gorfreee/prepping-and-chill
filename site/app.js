@@ -74,6 +74,7 @@ async function ensureMap(){
       // The map and tiles are deliberately not requested until the map view is opened.
       const assets=await Promise.allSettled([
         loadAsset("script",{src:"./map.js"}),
+        loadAsset("script",{src:"./territory.js"}),
         loadAsset("link",{rel:"stylesheet",href:"./vendor/leaflet/leaflet.css",integrity:"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",crossOrigin:"anonymous"}),
         loadAsset("script",{src:"./vendor/leaflet/leaflet.js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",crossOrigin:"anonymous"})
       ]);
@@ -83,7 +84,7 @@ async function ensureMap(){
       }
       if(!window.L)throw Error("Leaflet no disponible");
       $("mapFallback").hidden=true;
-      map=L.map("map",{scrollWheelZoom:false}).setView([41.05,-2.3],7);
+      map=L.map("map",{scrollWheelZoom:false,zoomSnap:.25}).setView([41.05,-2.3],7);
       window.atlas=initAtlas(map);
       markers=L.layerGroup().addTo(map);mapReady=true;$("fit").disabled=false;
       map.on("zoomend",()=>{if(view==="map")renderMap(false)});
@@ -103,7 +104,7 @@ function renderMap(fit=false){
 
   const points=located.map(p=>[p.location.lat,p.location.lon]);
   $("fit").disabled=!points.length;
-  if(fit&&points.length)map.fitBounds(points,{padding:[40,40],maxZoom:11,animate:false});
+  if(fit&&points.length&&!window.atlas.exploring)map.fitBounds(points,{padding:[40,40],maxZoom:11,animate:false});
   markers.clearLayers();currentGroup=null;
   const groups=[];
   for(const p of located){
@@ -135,7 +136,7 @@ function highlight(id){highlighted=id;for(const x of $("results").children)x.cla
 async function locate(p){
   if(p.location.lat==null)return;
   highlight(p.id);
-  if(await setView("map")&&view==="map"){window.atlas.selectLocation(p.location);map.setView([p.location.lat,p.location.lon],Math.max(map.getZoom(),11),{animate:false});currentGroup?.openPopup()}
+  if(await setView("map")&&view==="map"){if(window.atlas.exploring)window.atlas.candidates();window.atlas.selectLocation(p.location);map.setView([p.location.lat,p.location.lon],Math.max(map.getZoom(),11),{animate:false});currentGroup?.openPopup()}
 }
 async function setView(next,scroll=true){
   if(next!=="map")window.atlas?.dismiss();
@@ -331,7 +332,7 @@ function initControls(){
   $("filterToggle").addEventListener("click",()=>setFiltersOpen($("filterPanel").hidden));
   $("applyFilters").addEventListener("click",()=>{setFiltersOpen(false);$("filterToggle").focus()});
   $("reset").addEventListener("click",resetFilters);
-  $("fit").addEventListener("click",()=>renderMap(true));
+  $("fit").addEventListener("click",()=>window.atlas.exploring?window.atlas.candidates():renderMap(true));
   $("clearCompare").addEventListener("click",()=>{compare.clear();storage.set("pc-compare","[]");syncCompareButtons();renderCompare()});
   $("closeDetail").addEventListener("click",()=>$("detail").close());
   $("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close()});

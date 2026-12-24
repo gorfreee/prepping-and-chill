@@ -1,5 +1,6 @@
 """Contract checks for the optional static map data, without GIS packages or HTTP."""
 import datetime
+import gzip
 import json
 from pathlib import Path
 import unittest
@@ -50,7 +51,9 @@ class Geography(unittest.TestCase):
                         self.assertTrue(all(-15<lon<8 and 32<lat<48 for lon,lat in ring))
 
     def test_services(self):
-        points = json.loads((GEO/"points.json").read_text())
+        atlas = GEO.parents[1]/"data"/"atlas"
+        points = [p for key in ("points","towns")
+                  for p in json.loads(gzip.decompress((atlas/(key+".json.gz")).read_bytes()))]
         self.assertTrue(points)
         for kind,lat,lon,name,*metadata in points:
             self.assertTrue(35<lat<45 and -11<lon<5)

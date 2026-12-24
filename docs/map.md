@@ -4,6 +4,16 @@ El mapa comparte los filtros del listado. El botón de las cuatro esquinas ampl�
 
 En **Capas** puedes cambiar el fondo, combinar capas, ajustar su opacidad, seleccionar el origen de los trayectos y elegir un indicador para comparar municipios. Pulsa sobre un valor de la leyenda para acercarte si los rótulos no caben. **Limpiar** desactiva las capas y conserva el fondo. Para comparar los trayectos en detalle, abre **Comparar entornos** bajo la tabla de propiedades.
 
+## Explorar antes de buscar una casa
+
+Pulsa la brújula **Explorar**. El mapa encuadra las nueve provincias, conserva los filtros del listado y oculta los inmuebles hasta que marques «Mostrar inmuebles al explorar». Pulsa una provincia o busca un pueblo por su nombre. Al acercarte verás poblaciones con cualquier nivel de servicios. El punto gris verdoso indica información insuficiente para asignar N1. Usa **Capas** para subir el nivel mínimo o activar servicios concretos. Los pequeños aparecen al acercarse, con aviso de escala.
+
+Elige un indicador en **Clima y conectividad**. Al pulsar una zona coloreada se abre el resumen del punto. Las fichas de población incluyen servicios documentados a 3 km y datos territoriales. Los tiempos se ofrecen cuando hay un origen estudiado compatible. En **Candidatos** vuelves a los inmuebles filtrados. También puedes pulsar la diana. El indicador territorial se puede quitar desde la leyenda.
+
+Guarda un núcleo con la estrella o escribe un nombre para el centro del mapa. La selección permanece en el almacenamiento local de ese navegador. **Exportar selección** genera un JSON de nombres y códigos municipales para facilitarlo en una búsqueda. Las coordenadas de la marca no se exportan. Los nombres se exportan tal como se escribieron. La web no envía favoritos al repositorio.
+
+El fondo inicial es IGN Base. OSM, ortofoto y topográfico se eligen en **Capas**. Si un proveedor no responde, los archivos locales siguen siendo consultables.
+
 ## Qué se ha medido
 
 La edición del 24/12/2026 cubre Madrid, Guadalajara, Soria, Teruel, Zaragoza, Huesca, La Rioja, Navarra y Cuenca completas. La búsqueda de anuncios prioriza el sur de Navarra y el norte de Cuenca. El atlas distingue la cobertura regional del análisis de cada origen. El punto de referencia es el que consta en el catálogo, con precisión municipal o de zona. Las métricas se vinculan por municipio y coordenadas públicas. No se asignan las del vecino a un núcleo nuevo. Los datos del anuncio y el ranking no se modifican.
@@ -40,7 +50,7 @@ La compilación normal y CI leen archivos locales. El listado no descarga Leafle
 
 ### Nuevos candidatos
 
-Con Python 3.12, comprobar los pendientes y generar solo los orígenes nuevos. El proceso reutiliza los archivos territoriales y la caché. Los orígenes sin coordenadas no se envían a proveedores. Usar solo puntos públicos. Revisar la respuesta y versionar los archivos de site/geo con los anuncios. En caso de fallo reintentar con la misma caché y documentar los pendientes. Reservar `--all` para renovaciones manuales de la edición.
+Con Python 3.12, comprobar los pendientes y generar solo los orígenes nuevos. El proceso reutiliza los archivos territoriales y la caché. Los orígenes sin coordenadas no se envían a proveedores. Usar solo puntos públicos. Revisar la respuesta y versionar los archivos de site/geo con los anuncios. Si una alta llega sin entorno, el flujo de Pages intenta calcularlo con caché antes de construir el sitio. El proceso de despliegue tiene acceso de lectura al repositorio. Los resultados calculados solo en Pages deben incorporarse al repo en la siguiente revisión. En caso de fallo reintentar con la misma caché y documentar los pendientes. Reservar `--all` para renovaciones manuales de la edición.
 
 ```sh
 python scripts/pending_geo.py

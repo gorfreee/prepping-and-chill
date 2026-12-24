@@ -12,12 +12,13 @@ function initAtlas(map){
   const osm="© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>";
   const wmts=(service,name)=>"https://www.ign.es/wmts/"+service+"?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER="+name+"&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg";
   const bases={
-    street:["Mapa","https://tile.openstreetmap.org/{z}/{x}/{y}.png",osm,19],
+    street:["Mapa",wmts("ign-base","IGNBaseTodo").replace("image/jpeg","image/png"),ign,19],
+    osm:["OSM","https://tile.openstreetmap.org/{z}/{x}/{y}.png",osm,19],
     photo:["Ortofoto",wmts("pnoa-ma","OI.OrthoimageCoverage"),"PNOA · "+ign,19],
     topo:["Relieve",wmts("mapa-raster","MTN"),ign,17]
   };
   const names={
-    town:"Poblaciones con servicios",hospital:"Hospitales",urgent:"Atención continuada",health:"Centros de salud",clinic:"Consultorios y clínicas",pharmacy:"Farmacias",
+    town:"Poblaciones",hospital:"Hospitales",urgent:"Atención continuada",health:"Centros de salud",clinic:"Consultorios y clínicas",pharmacy:"Farmacias",
     market:"Supermercados",chain:"Cadenas seleccionadas",food:"Tiendas de alimentación",fuel:"Gasolineras",tools:"Ferreterías y suministros",vet:"Veterinarios",garage:"Talleres",
     rail:"Estaciones y apeaderos",junction:"Enlaces de autovía",peak:"Cumbres",spring:"Manantiales",hike:"Postes de rutas",industry:"Áreas industriales"
   };
@@ -51,7 +52,7 @@ function initAtlas(map){
     trails:["Rutas de senderismo",9,"https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png",null,"Waymarked Trails · "+osm,16]
   };
   const groups=[
-    ["Poblaciones y salud","town hospital urgent health clinic pharmacy","Atención continuada según la red aragonesa. Consulta los horarios antes de desplazarte."],
+    ["Poblaciones y salud","town hospital urgent health clinic pharmacy","Sanidad y OSM. Algunos centros se sitúan en el núcleo aproximado. Comprueba los horarios."],
     ["Compras y servicios","chain market food fuel vet tools garage","Cadenas seleccionadas según enseña. El tamaño de cada tienda puede variar."],
     ["Carreteras y tren","roads junction rail trains"],
     ["Agua y naturaleza","river lake spring peak parks natura trails hike","La cartografía no confirma caudal, potabilidad ni acceso motorizado."],
@@ -66,10 +67,14 @@ function initAtlas(map){
     "Riesgos":["flood fires","balance"]
   };
   function warn(){
-    const low=[...active].filter(k=>map.getZoom()<(layers[k]?.[1]||0));
+    const low=[...active].filter(k=>map.getZoom()<(layers[k]?.[1]||(names[k]?territory.minZoom(k):0)));
     const msg=[];
+    if([...active].some(k=>names[k])||territory.select.value){
+      const coverage=territory.coverage();
+      if(coverage)msg.push(coverage);
+    }
     if(errors.size)msg.push("Sin cargar: "+[...errors].join(", "));
-    if(low.length)msg.push("Acércate para ver "+low.map(k=>layers[k][0].toLowerCase()).join(", "));
+    if(low.length)msg.push("Acércate para ver "+low.map(k=>(layers[k]?.[0]||names[k]).toLowerCase()).join(", "));
     status.textContent=msg.join(" · ");status.hidden=!msg.length;
   }
   function watch(layer,label){
@@ -84,7 +89,7 @@ function initAtlas(map){
   function baseMap(k){
     if(base)base.remove();
     const [label,url,attribution,maxNativeZoom]=bases[k];
-    $("map").classList.toggle("photo",k!=="street");
+    $("map").classList.toggle("photo",k!=="street"&&k!=="osm");
     base=watch(L.tileLayer(url,{...defaults,maxNativeZoom,attribution}),label).addTo(map);
     for(const [id,b] of Object.entries(baseButtons))b.setAttribute("aria-pressed",id===k);
   }
@@ -153,7 +158,7 @@ function initAtlas(map){
     }
   }
   function legend(){
-    key.replaceChildren();
+    key.replaceChildren();territory.legend(key);
     const t=[...active].find(k=>terrain[k]);
     if(t)key.append(el("span",null,terrain[t][1]+(t==="higher"&&origin?" · "+origin.name:"")));
     if(metric){
@@ -185,21 +190,23 @@ function initAtlas(map){
     const wanted=[...active].filter(k=>names[k]);
     errors.delete("servicios");
     if(wanted.length!==0&&!pointSource){
-      map.attributionControl.addAttribution(osm+" · Aragón Open Data · CartoCiudad");
+      map.attributionControl.addAttribution(osm+" · Sanidad · Aragón Open Data · CartoCiudad");
       pointSource=true;
     }
     if(!wanted.length){
-      if(pointSource)map.attributionControl.removeAttribution(osm+" · Aragón Open Data · CartoCiudad");
+      if(pointSource)map.attributionControl.removeAttribution(osm+" · Sanidad · Aragón Open Data · CartoCiudad");
       pointSource=false;warn();return;
     }
-    let points;
-    try{points=await environment.read("points.json")}catch{if(generation===token){errors.add("servicios");warn()}return}
-    if(token!==generation||view!=="map")return;
     const bounds=map.getBounds().pad(.1),zoom=map.getZoom(),cells=new Map();
+    let result;
+    try{result=await territory.points(wanted,bounds,zoom)}catch{if(generation===token){errors.add("servicios");warn()}return}
+    if(token!==generation||view!=="map")return;
+    if(result.partial)errors.add("servicios");
+    const points=result.rows;
     const step=zoom>=16?22:zoom>=13?37:56;
     for(const p of points){
       const [k,a,b,,level]=p;
-      if(!active.has(k)||!bounds.contains([a,b])||(k==="town"&&(!level||level<Number(minimum.value))))continue;
+      if(!active.has(k)||zoom<territory.minZoom(k)||!bounds.contains([a,b])||(k==="town"&&level<Number(minimum.value)))continue;
       if(k==="chain"&&active.has("market"))continue;
       const pt=map.project([a,b]),id=Math.floor(pt.x/step)+"/"+Math.floor(pt.y/step);
       if(!cells.has(id))cells.set(id,[]);
@@ -207,19 +214,26 @@ function initAtlas(map){
     }
     for(const group of cells.values()){
       const [k,a,b,title,level]=group[0],count=group.length;
-      const dot=el("span","poi-dot",count>1?String(count):k==="town"?"N"+level:"");
-      dot.style.background=count>1?"#374851":colors[k];
+      const center=count===1?[a,b]:[1,2].map(i=>group.reduce((sum,p)=>sum+p[i],0)/count);
+      const dot=el("span","poi-dot",count>1?String(count):k==="town"?(level?"N"+level:"·"):"");
+      dot.style.background=count>1?"#374851":k==="town"&&!level?"#65786f":colors[k];
       const desc=count>1?count+" puntos cercanos":names[k]+(title?" · "+title:"");
-      const marker=L.marker([a,b],{icon:L.divIcon({className:"poi-icon",html:dot,iconSize:[26,26]}),title:desc,zIndexOffset:-500}).addTo(poi);
+      const marker=L.marker(center,{icon:L.divIcon({className:"poi-icon",html:dot,iconSize:[26,26]}),title:desc,zIndexOffset:-500}).addTo(poi);
       if(count>1&&zoom<17){
-        marker.on("click",()=>map.setView([a,b],Math.min(17,zoom+2)));continue;
+        marker.on("click",()=>map.setView(center,Math.min(17,zoom+2)));continue;
+      }
+      if(count===1&&k==="town"){
+        marker.on("click",()=>territory.visit(territory.townEntry(group[0])));continue;
       }
       const pop=el("div","map-popup");
-      for(const [type,lat,lon,name,tier,seen] of group){
+      for(const p of group){
+        const [type,lat,lon,name]=p;
+        if(type==="town"){
+          pop.append(button(name,()=>territory.visit(territory.townEntry(p))));continue;
+        }
         pop.append(el("strong",null,name||names[type]));
-        if(tier)pop.append(el("small",null,tiers[tier]+" · 3 km"),el("span",null,seen.map(s=>names[s]).join(" · ")));
-        else if(name)pop.append(el("small",null,names[type]));
-        if(type==="urgent")pop.append(link("Atención continuada en Aragón","https://www.saludinforma.es/portalsi/-/donde-acudir-para-atencion-urgente"));
+        if(name)pop.append(el("small",null,names[type]));
+        if(type==="urgent")pop.append(link("Directorio de Sanidad","https://www.sanidad.gob.es/ciudadanos/centrosCA.do"));
         pop.append(link("Abrir punto en el mapa","https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=17/"+lat+"/"+lon));
       }
       marker.bindPopup(pop,{maxWidth:215,maxHeight:175});
@@ -255,9 +269,9 @@ function initAtlas(map){
     }
     for(const [label,b] of Object.entries(modes)){
       const [items,m]=presets[label];
-      b.setAttribute("aria-pressed",m===metric&&items.split(" ").length===active.size&&items.split(" ").every(k=>active.has(k)));
+      b.setAttribute("aria-pressed",(m===metric||(territory.exploring&&m===territory.select.value&&!metric))&&items.split(" ").length===active.size&&items.split(" ").every(k=>active.has(k)));
     }
-    const count=active.size+Number(!!metric);
+    const count=active.size+Number(!!metric)+Number(!!territory.select.value);
     $("layerCount").hidden=!count;$("layerCount").textContent=count;
     legends.replaceChildren();
     for(const k of active){
@@ -269,7 +283,7 @@ function initAtlas(map){
     showDrive();showFacts();drawPoints();legend();warn();
   }
   function drawer(target){
-    for(const [k,id] of [["layers","layerPanel"],["mapFilters","mapFilterPanel"]]){
+    for(const [k,id] of [["layers","layerPanel"],["mapFilters","mapFilterPanel"],["explore","territoryPanel"]]){
       const open=target===k;
       $(id).hidden=!open;$(k).setAttribute("aria-expanded",open);
       if(open){
@@ -279,7 +293,7 @@ function initAtlas(map){
     }
   }
   function dismiss(){
-    const prev=!panel.hidden?"layers":!$("mapFilterPanel").hidden?"mapFilters":null;
+    const prev=!panel.hidden?"layers":!$("mapFilterPanel").hidden?"mapFilters":!$("territoryPanel").hidden?"explore":null;
     drawer(null);
     if(prev==="mapFilters")setFiltersOpen(false);
     if(prev)$(prev).focus({preventScroll:true});
@@ -316,7 +330,7 @@ function initAtlas(map){
   wide.oncancel=e=>{e.preventDefault();toggleWide()};
   document.addEventListener("keydown",e=>{
     if(e.key!=="Escape"||$("detail").open||view!=="map")return;
-    if(!panel.hidden||!$("mapFilterPanel").hidden){e.preventDefault();dismiss()}
+    if(!panel.hidden||!$("mapFilterPanel").hidden||!$("territoryPanel").hidden){e.preventDefault();dismiss()}
     else if(map.getContainer().querySelector(".leaflet-popup")){e.preventDefault();map.closePopup()}
   },true);
   map.on("click",dismiss);
@@ -324,7 +338,7 @@ function initAtlas(map){
   new ResizeObserver(()=>{if(view==="map")map.invalidateSize({animate:false})}).observe($("map"));
   const modes={},metricSelect=el("select"),place=el("select"),minimum=el("select");
   function reset(){
-    active.clear();metric="";minimum.value="1";apply();
+    active.clear();metric="";minimum.value="1";territory.select.value="";territory.redraw();apply();
   }
   const header=el("div","drawer-title");
   header.append(el("strong",null,"Capas del mapa"),button("Limpiar",reset),button("Listo",dismiss,"primary"));
@@ -337,7 +351,11 @@ function initAtlas(map){
     const b=button(label,()=>{
       if(b.getAttribute("aria-pressed")==="true"){reset();return}
       active.clear();for(const k of items.split(" "))active.add(k);
-      metric=value;apply();
+      if(territory.exploring&&value&&value!=="madrid"){
+        metric="";territory.select.value=value;territory.redraw();
+      }else{
+        metric=value;apply();
+      }
     });modes[label]=b;modeRow.append(b);
   }
   panel.append(baseRow,el("h3",null,"Vistas rápidas"),modeRow);
@@ -367,8 +385,10 @@ function initAtlas(map){
   for(const [id,[label]] of Object.entries(metrics))metricSelect.append(new Option(label,id));
   metricSelect.onchange=()=>{metric=metricSelect.value;apply()};
   panel.append(el("h3",null,"Comparar municipios"),metricSelect,el("p","geo-note","Viaje desde Madrid, cobertura, clima, agua y energía. Los valores se muestran junto a las propiedades."));
+  minimum.append(new Option("Todos los núcleos","0"));
   minimum.setAttribute("aria-label","Nivel mínimo de servicios");
   for(const [i,t] of tiers.entries())if(i)minimum.append(new Option(i+" · "+t+" o superior",String(i)));
+  minimum.value="1";
   minimum.onchange=drawPoints;
   for(const [title,items,note] of groups){
     const group=el("details"),summary=el("summary",null,title);
@@ -384,9 +404,28 @@ function initAtlas(map){
   panel.append(legends);
   const slider=el("input"),opacity=el("label","atlas-row","Opacidad");
   Object.assign(slider,{type:"range",min:10,max:100,value:64});
-  slider.oninput=()=>{alpha=Number(slider.value)/100;for(const layer of shown.values())layer.setOpacity(alpha)};
+  slider.oninput=()=>{alpha=Number(slider.value)/100;territory.setOpacity(alpha);for(const layer of shown.values())layer.setOpacity(alpha)};
   opacity.append(slider);
-  panel.append(opacity,el("p","geo-note","Servicios registrados en Aragón y Navarra hasta 35 km de las zonas estudiadas. Cobertura parcial."),link("Fuentes, niveles y fechas",source));
+  panel.append(opacity,el("p","geo-note","Servicios en nueve provincias y entorno limítrofe. La cobertura es parcial. Elige Explorar para ver el clima y la conectividad regionales."),link("Fuentes, niveles y fechas",source));
+  let implicitTown=false,previousMinimum="1";
+  const territory=createTerritory(map,names,tiers,{
+    dismiss,drawer,drive,opacity:()=>alpha,legend:apply,
+    error:(name,failed)=>{if(failed)errors.add(name);else errors.delete(name);warn()},
+    discover(){
+      previousMinimum=minimum.value;implicitTown=!active.has("town");
+      active.add("town");active.delete("drive");active.delete("higher");
+      metric="";minimum.value="0";apply();
+    },
+    candidates(){
+      if(implicitTown)active.delete("town");
+      minimum.value=previousMinimum;apply();
+    }
+  });
+  const regionShortcut=button("Clima y conectividad regional",()=>{
+    if(!territory.exploring)territory.setMode(true);
+    drawer("explore");territory.select.focus();
+  },"secondary region-link");
+  modeRow.after(regionShortcut);
   baseMap("street");
   let lastSync=0;
   function refreshOrigin(){
@@ -400,7 +439,7 @@ function initAtlas(map){
     try{
       const data=await environment.read("places.json");
       if(token!==lastSync)return;
-      locations=[...new Set(located.map(p=>environment.find(data.places,p.location)).filter(Boolean))].sort((a,b)=>a.name.localeCompare(b.name));
+      locations=territory.exploring?[...data.places]:[...new Set(located.map(p=>environment.find(data.places,p.location)).filter(Boolean))].sort((a,b)=>a.name.localeCompare(b.name));
       if(!locations.includes(origin)){
         active.delete("drive");origin=locations[0]||null;refreshOrigin();
       }
@@ -421,5 +460,5 @@ function initAtlas(map){
     origin=q;place.value=q.name;refreshOrigin();active.add("drive");renderedDrive=null;apply();
   }
   refreshOrigin();
-  return {sync,drive,dismiss,selectLocation};
+  return {sync,drive,dismiss,selectLocation,get exploring(){return territory.exploring},candidates:()=>territory.setMode(false)};
 }

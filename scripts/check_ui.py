@@ -6,6 +6,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
+import os
 from pathlib import Path
 from threading import Thread
 
@@ -134,7 +135,7 @@ def check(page, catalog, url, width):
     page.locator('.view-btn[data-view="map"]').click()
     expect(page.locator("#layers")).to_be_enabled()
     expect(page.locator(".custom-icon").first).to_be_visible()
-    assert any("tile.openstreetmap.org" in u for u in external)
+    assert any("www.ign.es/wmts/ign-base" in u for u in external)
     page.click("#expand")
     expect(page.locator("#wideMap")).to_be_visible()
     assert page.locator("#map").bounding_box()["height"] > 590
@@ -154,6 +155,44 @@ def check(page, catalog, url, width):
     page.screenshot(path=OUTPUT / f"map-{width}.png")
     page.click(".iso-key button")
     expect(page.locator(".leaflet-overlay-pane path")).to_have_count(0)
+    # Regional search and favourites work even with no visible listings.
+    page.click("#explore")
+    expect(page.locator("#territoryPanel")).to_be_visible()
+    expect(page.locator(".custom-icon")).to_have_count(0)
+    assert page.evaluate("document.querySelector('.atlas-top').scrollWidth<=document.querySelector('.atlas-top').clientWidth")
+    page.get_by_label("Indicador territorial").select_option("rain")
+    expect(page.locator(".region-grid")).to_have_count(1)
+    expect(page.locator(".region-key")).to_contain_text("Precipitación")
+    page.screenshot(path=OUTPUT / f"explore-{width}.png")
+    query=page.get_by_placeholder("Buscar pueblo o municipio")
+    query.fill("siguenza")
+    page.get_by_role("button",name="Sigüenza · Guadalajara",exact=True).first.click()
+    expect(page.locator(".town-details")).to_contain_text("Fibra FTTH")
+    expect(page.locator(".town-details")).to_contain_text("AEMET")
+    page.locator(".town-card button").first.click()
+    expect(page.locator(".saved-pin")).to_have_count(1)
+    page.screenshot(path=OUTPUT / f"town-{width}.png")
+    page.click("#explore")
+    page.get_by_placeholder("Nombre de la zona (opcional)").fill("Valle de prueba")
+    page.get_by_role("button",name="Guardar centro del mapa").click()
+    expect(page.locator(".saved-row")).to_have_count(2)
+    with page.expect_download() as downloaded:
+        page.get_by_role("button",name="Exportar selección").click()
+    exported=json.loads(downloaded.value.path().read_text())
+    assert len(exported)==2 and all(set(x)=={"zona","codigoMunicipio"} for x in exported)
+    page.get_by_role("button",name="Quitar Valle de prueba").click()
+    expect(page.locator(".saved-row")).to_have_count(1)
+    page.get_by_label("Indicador territorial").select_option("fiber")
+    expect(page.locator(".region-key")).to_contain_text("Fibra")
+    page.locator(".region-title button").click()
+    expect(page.locator(".region-grid")).to_have_count(1)
+    page.click("#explore")
+    page.locator(".scope button").first.click()
+    expect(page.locator(".custom-icon").first).to_be_attached()
+    page.click("#layers")
+    page.locator(".drawer-title button:first-of-type").click()
+    page.locator(".drawer-title .primary").click()
+    expect(page.locator(".region-grid")).to_have_count(0)
     page.click("#mapFilters")
     page.fill("#search","PC-999999")
     expect(page.locator("#mapCount")).to_contain_text("0 de 0")
@@ -170,6 +209,13 @@ def check(page, catalog, url, width):
     page.click("#closeDetail")
     assert not errors, errors
     # A missing local asset must leave the catalogue usable.
+    page.reload()
+    page.locator('.view-btn[data-view="map"]').click()
+    page.click("#explore")
+    expect(page.locator(".saved-row")).to_contain_text("Sigüenza")
+    page.get_by_role("button",name="Quitar Sigüenza · Guadalajara").click()
+    expect(page.locator(".saved-row")).to_have_count(0)
+    assert not errors, errors
     page.route("**/vendor/leaflet/leaflet.js",lambda route:route.abort())
     page.reload()
     page.locator('.view-btn[data-view="map"]').click()
@@ -187,7 +233,7 @@ def main():
     Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
+            browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
             for width in (320, 390, 768, 1280):
                 page = browser.new_page(viewport={"width": width, "height": 844}, color_scheme="light",
                                         is_mobile=width <= 700, has_touch=width <= 700)

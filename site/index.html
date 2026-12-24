@@ -78,12 +78,14 @@
       <div class="panel-top atlas-top">
         <h2 class="sr-only">Mapa de búsqueda</h2>
         <button type="button" class="secondary" id="layers" aria-expanded="false" aria-controls="layerPanel" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Capas<span id="layerCount" class="count-pill" hidden></span></button>
+        <button type="button" class="secondary" id="explore" aria-label="Explorar territorio" title="Explorar territorio" aria-expanded="false" aria-controls="territoryPanel" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.7 5.3L8 16l2.7-5.3Z"/></svg><span>Explorar</span></button>
         <button type="button" id="mapFilters" class="secondary" aria-expanded="false" aria-controls="mapFilterPanel" hidden>Filtros</button>
         <button type="button" class="secondary" id="fit" title="Centrar las propiedades" aria-label="Centrar las propiedades" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button>
         <button type="button" class="secondary" id="expand" title="Pantalla completa" aria-label="Pantalla completa" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
       </div>
       <div class="atlas-stage">
         <section id="layerPanel" class="atlas-drawer" aria-label="Capas del mapa" hidden></section>
+        <section id="territoryPanel" class="atlas-drawer" aria-label="Explorar territorio" hidden></section>
         <div id="mapFilterPanel" class="atlas-drawer" hidden></div>
         <div id="mapStatus" role="status" hidden></div>
         <div id="mapKey" hidden></div>

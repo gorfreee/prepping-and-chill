@@ -36,6 +36,8 @@ Cada inmueble tiene una referencia pública permanente (p. ej. `PC-001`), visibl
 
 La web abre el listado por defecto, con vistas de mapa y comparación. El mapa se carga solo cuando se solicita; el tema y las propiedades seleccionadas se conservan localmente en el navegador (sin modificar los datos del repositorio).
 
+En el mapa, abre la brújula **Explorar** para buscar pueblos, consultar indicadores de clima y conectividad, guardar zonas o exportar una selección. Consulta [cobertura y mantenimiento](docs/map.md).
+
 Las pruebas de interfaz en Chromium se ejecutan en CI cuando cambia la web. Para repetirlas localmente después de construir el catálogo:
 
 ```sh
