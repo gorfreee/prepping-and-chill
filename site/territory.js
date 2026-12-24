@@ -264,7 +264,6 @@ function createTerritory(map,names,tiers,actions){
     }
     exploring=next;
     $("mapPanel").classList.toggle("discovering",next);
-    toggle.classList.toggle("exploring",next);
     for(const b of scope.children)b.setAttribute("aria-pressed",b.dataset.mode===String(next));
     showProperties();syncPins();provinceLabels();
     if(next){

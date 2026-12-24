@@ -197,9 +197,34 @@ def check(page, catalog, url, width):
     page.screenshot(path=OUTPUT / f"map-{width}.png")
     page.click(".iso-key button")
     expect(page.locator(".leaflet-overlay-pane path")).to_have_count(0)
+    # Drawer highlighting follows visibility, not the persistent territory mode.
+    explore = page.locator("#explore")
+    def press_explore():
+        if width <= 700:
+            explore.tap()
+        else:
+            explore.click()
+            page.mouse.move(0, 0)
+    def check_explore(opened):
+        expect(explore).to_have_attribute("aria-expanded", str(opened).lower())
+        if opened:
+            expect(page.locator("#territoryPanel")).to_be_visible()
+        else:
+            expect(page.locator("#territoryPanel")).to_be_hidden()
+        idle_bg = page.locator("#fit").evaluate("(el) => getComputedStyle(el).backgroundColor")
+        if opened:
+            assert explore.evaluate("(el) => getComputedStyle(el).backgroundColor") != idle_bg
+        else:
+            expect(explore).to_have_css("background-color", idle_bg)
+            expect(explore).to_have_css("border-top-color", page.locator("#fit").evaluate("(el) => getComputedStyle(el).borderTopColor"))
+
     # Regional search and favourites work even with no visible listings.
-    page.click("#explore")
-    expect(page.locator("#territoryPanel")).to_be_visible()
+    press_explore()
+    check_explore(True)
+    press_explore()
+    check_explore(False)
+    press_explore()
+    check_explore(True)
     expect(page.locator(".custom-icon")).to_have_count(0)
     assert page.evaluate("document.querySelector('.atlas-top').scrollWidth<=document.querySelector('.atlas-top').clientWidth")
     page.get_by_label("Indicador territorial").select_option("rain")
@@ -227,9 +252,19 @@ def check(page, catalog, url, width):
     page.get_by_label("Indicador territorial").select_option("fiber")
     expect(page.locator(".region-key")).to_contain_text("Fibra")
     page.locator(".region-title button").click()
+    check_explore(False)
     expect(page.locator(".region-grid")).to_have_count(1)
-    page.click("#explore")
+    press_explore()
+    expect(page.locator(".scope button").last).to_have_attribute("aria-pressed", "true")
+    page.click("#layers")
+    check_explore(False)
+    expect(page.locator("#layerPanel")).to_be_visible()
+    press_explore()
+    page.keyboard.press("Escape")
+    check_explore(False)
+    press_explore()
     page.locator(".scope button").first.click()
+    check_explore(False)
     expect(page.locator(".custom-icon").first).to_be_attached()
     page.click("#layers")
     page.locator(".drawer-title button:first-of-type").click()
@@ -249,6 +284,12 @@ def check(page, catalog, url, width):
     page.click("#detail .surroundings summary")
     expect(page.locator("#detail .surroundings .geo-note").first).to_be_visible()
     page.click("#closeDetail")
+    press_explore()
+    page.locator('.view-btn[data-view="list"]').click()
+    page.locator('.view-btn[data-view="map"]').click()
+    if width > 700:
+        page.mouse.move(0, 0)
+    check_explore(False)
     assert not errors, errors
     # A missing local asset must leave the catalogue usable.
     page.reload()
