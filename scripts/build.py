@@ -2,6 +2,9 @@
 """Validate the canonical files and build a deterministic, static Pages catalogue."""
 from __future__ import annotations
 import argparse
+import gzip
+import math
+from collections import defaultdict
 import datetime as dt
 import json
 import re
@@ -121,6 +124,37 @@ def score(p, policy, today):
     phase="rejected" if blockers else "archived" if p["status"]=="withdrawn" else "alert" if f["dwelling"] in ("recreation_building","land_only","major_renovation") or f["water"]=="none" or (land is not None and land<500) else "pending" if reasons or availability!="listed" else "reviewed"
     return {"minimum":round(low,1),"maximum":round(low+100-known,1),"coverage":known,"factors":{k:None if v is None else round(w[k]*v,1) for k,v in factors.items()},"weights":w,"phase":phase,"availability":availability,"blockers":blockers,"pending":reasons}
 
+
+def build_atlas(out):
+    """Expand only web assets. The routing hydrography stays off the client."""
+    dest = out/'geo'/'atlas'
+    dest.mkdir(parents=True,exist_ok=True)
+
+    def read(key):
+        return json.loads(gzip.decompress((ROOT/'data'/'atlas'/(key+'.json.gz')).read_bytes()))
+
+    def write(key,value):
+        (dest/(key+'.json')).write_text(json.dumps(value,ensure_ascii=False,separators=(',',':')))
+
+    for name in ('towns','climate','municipal'):
+        write(name,read(name))
+    mask = read('mask')
+    from itertools import groupby
+    mask['runs'] = [[value,len(list(group))] for value,group in groupby(mask.pop('codes'))]
+    write('mask',mask)
+    groups = {'care':'clinic health hospital urgent pharmacy','shops':'market chain food fuel tools garage vet',
+              'outdoors':'spring peak hike','transport':'rail junction industry'}
+    lookup = {kind:group for group,kinds in groups.items() for kind in kinds.split()}
+    chunks = defaultdict(list)
+    totals = defaultdict(int)
+    for p in read('points'):
+        group = lookup[p[0]]
+        totals[p[0]] += 1
+        chunks[f'{group}-{math.floor(p[1])}-{math.floor(p[2])}'].append(p)
+    for name,points in chunks.items():
+        write(name,points)
+    write('index',dict(groups=lookup,files=sorted(chunks),counts=totals))
+
 def build(out, today):
     policy=load(ROOT/"data/policy.json")
     if sum(policy["weights"].values())!=100 or any(v<0 for v in policy["weights"].values()) or not 0<policy["preferred_price_eur"]<policy["max_price_eur"] or not 0<policy["ideal_travel_minutes"]<=policy["max_travel_minutes"] or not 0<policy["preferred_land_min_m2"]<=policy["preferred_land_max_m2"] or policy["stale_after_days"]<0:
@@ -133,6 +167,7 @@ def build(out, today):
     properties.sort(key=lambda p:(order[p["evaluation"]["phase"]],-p["evaluation"]["minimum"],-p["evaluation"]["coverage"],p["facts"]["price_eur"] if p["facts"]["price_eur"] is not None else float("inf"),p["id"]))
     out.mkdir(parents=True,exist_ok=True)
     shutil.copytree(ROOT/"site",out,dirs_exist_ok=True)
+    build_atlas(out)
     (out/"catalog.json").write_text(json.dumps({"schema_version":1,"generated_at":today.isoformat(),"policy":policy,"properties":properties,"fields":FIELDS},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {len(properties)} properties and built {out}")
 

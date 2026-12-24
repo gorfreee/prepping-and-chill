@@ -1,4 +1,4 @@
-"""Optional, offline-first refresh of map data. See docs/map.md for sources and coverage."""
+"""Incremental, per-public-origin refresh. See docs/map.md for sources and coverage."""
 from pathlib import Path
 import datetime as dt
 import io
@@ -9,7 +9,7 @@ import sys
 import time
 
 import numpy as np
-import osmium
+import gzip
 import requests
 from PIL import Image
 from shapely.geometry import shape, Point
@@ -17,7 +17,7 @@ from shapely import set_precision, to_geojson
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'site/geo'
-CACHE = Path(sys.argv[1])
+CACHE = Path(sys.argv[1]) if len(sys.argv)>1 else Path.home()/".cache/prepping-chill"
 CACHE.mkdir(exist_ok=True, parents=True)
 OUT.mkdir(exist_ok=True)
 HEADERS = {'User-Agent': 'PreppingAndChill/1.0 (https://github.com/gorfreee/prepping-and-chill)'}
@@ -39,7 +39,7 @@ def get(cache_key, url, params=None):
     target = CACHE / cache_key
     if not target.exists():
         time.sleep(1.1)
-        r = requests.get(url, params=params, timeout=70, headers=HEADERS,
+        r = requests.get(url, params=params, timeout=100, headers=HEADERS,
                          verify=os.getenv('SSL_CERT_FILE', True))
         r.raise_for_status()
         target.write_bytes(r.content)
@@ -101,13 +101,6 @@ def terrain(lat, lon):
                 relief=round(np.ptp(local)))
 
 
-if __name__ == '__main__' and '--environment' in sys.argv:
-    for (lat,lon), town in locations.items():
-        for func in (contours, terrain, climate):
-            print(town,func.__name__,flush=True)
-            print(func(lat,lon),flush=True)
-    sys.exit(0)
-
 # Deliberately omit individual names, contact details, private entrances and addresses.
 TAGS = {
     'amenity': {'pharmacy':'pharmacy','veterinary':'vet','fuel':'fuel','clinic':'clinic',
@@ -125,48 +118,6 @@ TAGS = {
 
 def km(a,b):
     return math.hypot((a[0]-b[0])*111.2, (a[1]-b[1])*111.2*math.cos(math.radians((a[0]+b[0])/2)))
-
-
-def nearby(p):
-    return min(km(p,q) for q in locations) <= 35
-
-
-def osm(paths):
-    points = {}
-    for path in paths:
-        f = osmium.FileProcessor(path).with_locations().with_filter(
-            osmium.filter.TagFilter(*[(k,t) for k,d in TAGS.items() for t in d]))
-        print(path, f.header.get('osmosis_replication_timestamp'),flush=True)
-        for obj in f:
-            if obj.is_relation() or obj.tags.get('access') in ('private','no'):
-                continue
-            if obj.is_node():
-                a,b = obj.location.lat,obj.location.lon
-            else:
-                coords = [(v.lat,v.lon) for v in obj.nodes if v.location.valid()]
-                if not coords:
-                    continue
-                a,b = np.mean(coords,axis=0)
-            p = (round(float(a),5),round(float(b),5))
-            if not nearby(p):
-                continue
-            t = obj.tags
-            typ = next(d[t[k]] for k,d in TAGS.items() if t.get(k) in d)
-            name = t.get('name','') if typ in ('town','peak','rail','hospital','market','spring') else ''
-            if typ == 'junction':
-                name = t.get('ref','')
-            if typ == 'town' and (not name or obj.is_way()):
-                continue
-            if typ == 'hospital' and ('Cruz Roja' in name or not name):
-                continue
-            if typ == 'hike' and t.get('hiking') == 'no':
-                continue
-            if name in ('Centro Salud Valtierra','Decathlon Tudela','Metalistas Perez','Aceite Artajo'):
-                continue
-            if typ=='market' and name.lower() in ('mercadona','lidl','aldi','carrefour','maxi dia'):
-                points['chain'+str(obj.id)] = ['chain',*p,name]
-            points[obj.type_str()+str(obj.id)] = [typ,*p,name]
-    return list(points.values())
 
 
 def classify(points):
@@ -215,82 +166,78 @@ def connections(origin,points):
     return best
 
 
-def water_distances(paths):
+def archive(key):
+    return json.loads(gzip.decompress((ROOT/'data'/'atlas'/(key+'.json.gz')).read_bytes()))
+
+
+def water_distances(origins):
     from shapely.geometry import LineString
+    from shapely import transform
     from pyproj import Transformer
     project = Transformer.from_crs(4326,25830,always_xy=True).transform
-    origins = {p:Point(*project(p[1],p[0])) for p in locations}
-    results = {p:{} for p in locations}
-    for path in paths:
-        ways = osmium.FileProcessor(path).with_locations().with_filter(
-            osmium.filter.TagFilter(('waterway','river'),('water','reservoir'),('landuse','reservoir')))
-        for w in ways:
-            if not w.is_way() or w.tags.get('intermittent')=='yes':
-                continue
-            coords = [project(v.lon,v.lat) for v in w.nodes if v.location.valid()]
-            if len(coords)<2:
-                continue
-            kind = 'river' if w.tags.get('waterway')=='river' else 'reservoir'
-            line = LineString(coords)
-            for p,origin in origins.items():
-                distance = round(origin.distance(line)/1000,1)
-                if distance<=35 and distance<results[p].get(kind,[36])[0]:
-                    results[p][kind] = [distance,w.tags.get('name','')]
+    refs = {p:Point(*project(p[1],p[0])) for p in origins}
+    results = {p:{} for p in origins}
+    for kind,name,coords in archive('water0')+archive('water1'):
+        geom = LineString(coords)
+        x,y,X,Y = geom.bounds
+        line = None
+        for p,origin in refs.items():
+            if not (x-.5<p[1]<X+.5 and y-.33<p[0]<Y+.33): continue
+            if line is None: line = transform(geom,project,interleaved=False)
+            d = round(origin.distance(line)/1000,1)
+            if d<=35 and d<results[p].get(kind,[36])[0]:
+                results[p][kind]=[d,name]
     return results
 
 
-def broadband():
-    import openpyxl
-    book = openpyxl.load_workbook(io.BytesIO(get('net.xlsx','https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/areas_interes/banda-ancha/cobertura/documents/Cobertura_BA_Espa%C3%B1a_2021-2025_MUN_PROV_CCAA_Nacional_datosgob_DEF.xlsx')), read_only=True, data_only=True)
-    records = book['Municipio_%hogar'].values
-    header = next(records)
-    fields = {'fiber':13,'four':30,'five':33}
-    assert all('2025' in header[i] for i in fields.values())
-    return {(r[1],r[3]):{k:round(r[i]*100,1) for k,i in fields.items() if isinstance(r[i],(float,int))}
-            for r in records if r[3] in locations.values()}
+def published():
+    return json.loads((OUT/'places.json').read_text())['places']
 
 
-def reference_data():
-    net = broadband()
-    from pyproj import Transformer
-    transform = Transformer.from_crs(25830,4326,always_xy=True).transform
-    points = osm(sys.argv[2:])
-    for resource,kind in [(286,'health'),(287,'hospital')]:
-        url = f'https://opendata.aragon.es/GA_OD_Core/download?resource_id={resource}&formato=json'
-        for f in json.loads(get(f'{resource}.json',url))['features']:
-            lon,lat = transform(*f['geometry']['coordinates'])
-            p = [round(lat,5),round(lon,5)]
-            if not nearby(p):
-                continue
-            name = f['properties']['nombre'].title().replace('C.S.', 'Centro de salud')
-            if kind=='hospital' and 'Ernest Lluch' not in name:
-                continue
-            points = [v for v in points if not (
-                v[0] in ({'hospital'} if kind=='hospital' else {'health','clinic'}) and km(p,v[1:3])<.25)]
-            points.append([kind,*p,name])
-            if kind=='health' or 'Ernest Lluch' in name:
-                points.append(['urgent',*p,name])
-    # Public storefronts cross-checked with CartoCiudad. Sources in docs/map.md.
-    extra = [['vet',41.35003,-1.64268,''],['vet',41.90676,-1.72210,''],
-             ['pharmacy',41.90655,-1.72299,''],['tools',41.34976,-1.64036,''],
-             ['tools',41.90373,-1.72644,'']]
-    points.extend(v for v in extra if nearby(v[1:3]))
-    points.sort()
-    classify(points)
-    print('Services',[(v[3],v[4]) for v in points if v[0]=='town' and v[4]],flush=True)
-    print('Hospitals',[v for v in points if v[0]=='hospital'],flush=True)
-    (OUT/'points.json').write_text(compact(points))
-    water = water_distances(sys.argv[2:])
-    madrid = list(routes(MADRID, list(locations)))
-    summaries = []
-    for (p,name),trip in zip(locations.items(),madrid,strict=True):
-        print(name,trip,flush=True)
-        best = connections(p,points)
-        print(best,flush=True)
-        summaries.append(dict(name=name,lat=p[0],lon=p[1],iso=contours(*p),madrid=trip,
-                              trips=best,**net.get((provinces[p],name),{}),**water[p],**terrain(*p),**climate(*p)))
-    (OUT/'places.json').write_text(compact(dict(updated=str(dt.date.today()),places=summaries)))
+def missing(old):
+    done = {(q['lat'],q['lon'],q['name']) for q in old if (OUT/q['iso']).is_file()}
+    return {p:n for p,n in locations.items() if (*p,n) not in done}
 
 
-if __name__ == '__main__':
-    reference_data()
+def refresh():
+    old = published()
+    pending = locations if '--all' in sys.argv else missing(old)
+    if not pending:
+        print('No hay orígenes nuevos.')
+        return
+    towns,points = archive('towns'),archive('points')
+    net = archive('municipal')
+    water = water_distances(pending)
+    for p,name in pending.items():
+        try:
+            print('Actualizando',name,p,flush=True)
+            match = min(towns,key=lambda t:km(p,t[1:3]))
+            if km(p,match[1:3])>10:
+                raise ValueError('Fuera de la cobertura regional o punto sin identificar')
+            metrics = {}
+            import unicodedata
+            def norm(v):
+                return ''.join(x for x in unicodedata.normalize('NFD',v).casefold() if x.isalnum())
+            muni = net[match[6]]
+            if norm(muni[0])==norm(name):
+                metrics = dict(zip(('fiber','four','five'),muni[1:],strict=True))
+                metrics = {k:v for k,v in metrics.items() if v is not None}
+            trip = next(routes(MADRID,[p]))
+            if not trip: raise ValueError('Madrid sin ruta')
+            summary = dict(name=name,lat=p[0],lon=p[1],iso=contours(*p),madrid=trip,
+                           trips=connections(p,points+towns),**metrics,**water[p],**terrain(*p),**climate(*p))
+            old = [q for q in old if (q['lat'],q['lon'],q['name'])!=(*p,name)]
+            old.append(summary)
+            target = OUT/'places.json'
+            tmp = target.with_suffix('.tmp')
+            tmp.write_text(compact(dict(updated=str(dt.date.today()),places=old)))
+            tmp.replace(target)
+        except Exception as e:
+            print('Pendiente',name,str(e)[:180],flush=True)
+    if missing(old):
+        print('Entornos pendientes:',list(missing(old).values()))
+        sys.exit(1)
+
+
+if __name__=='__main__':
+    refresh()

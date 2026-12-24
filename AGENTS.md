@@ -22,3 +22,5 @@ Este repositorio es la fuente de verdad. Lee primero README.md y sigue sus enlac
 Para desarrollo de la web, conserva accesibilidad, filtros funcionales, trazabilidad y las advertencias de calidad. La falta de datos debe ser visible.
 
 Si añades un municipio o cambias su punto público, consulta [docs/map.md](docs/map.md) y comprueba la cobertura de entorno. Reutiliza los datos disponibles cuando coincidan municipio y coordenadas. Si falta cobertura y no puedes validarla, registra el pendiente en la búsqueda sin bloquear el alta de la propiedad ni extrapolar datos de otro núcleo.
+
+En cada alta ejecuta `python3 scripts/pending_geo.py`. Si devuelve un número positivo, instala las dependencias de actualización de [docs/map.md](docs/map.md) y ejecuta `python3 scripts/refresh_geography.py /tmp/pc-geo` antes de validar y publicar. Incluye los nuevos entornos e isócronas validados. Si el proveedor falla, conserva el último resultado correcto y registra el pendiente. No regeneres los extractos regionales para incorporar una vivienda.

@@ -9,10 +9,10 @@
     "municipality": "Mandayona",
     "province": "Guadalajara",
     "area": "Sierra Norte / Sigüenza",
-    "lat": null,
-    "lon": null,
-    "precision": null,
-    "source": null
+    "lat": 40.9705495,
+    "lon": -2.7119505,
+    "precision": "area",
+    "source": "aragosa"
   },
   "facts": {
     "price_eur": 195000,
@@ -83,6 +83,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 14 min. Sin tramo final a finca ni tráfico real."
+    },
+    {
+      "id": "aragosa",
+      "provider": "OpenStreetMap",
+      "external_id": null,
+      "url": "https://www.openstreetmap.org/node/6303314142",
+      "checked_at": "2026-12-24",
+      "kind": "other",
+      "method": "other",
+      "note": "Núcleo público de Aragosa, término de Mandayona. Nodo place en el extracto de Castilla-La Mancha del 23/12/2026. Posición aproximada de zona."
     }
   ],
   "price_history": [
