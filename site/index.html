@@ -14,6 +14,8 @@
   </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="environment.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -73,9 +75,21 @@
       <div id="results"></div>
     </div>
     <div class="map-panel" id="mapPanel" hidden>
-      <div class="panel-top"><div><h2>Mapa de búsqueda</h2><p id="mapCount" aria-live="polite">Ubicaciones aproximadas</p></div><button class="secondary" id="fit" type="button" disabled>Ver todos</button></div>
+      <div class="panel-top atlas-top">
+        <h2 class="sr-only">Mapa de búsqueda</h2>
+        <button type="button" class="secondary" id="layers" aria-expanded="false" aria-controls="layerPanel" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Capas<span id="layerCount" class="count-pill" hidden></span></button>
+        <button type="button" id="mapFilters" class="secondary" aria-expanded="false" aria-controls="mapFilterPanel" hidden>Filtros</button>
+        <button type="button" class="secondary" id="fit" title="Centrar las propiedades" aria-label="Centrar las propiedades" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button>
+        <button type="button" class="secondary" id="expand" title="Pantalla completa" aria-label="Pantalla completa" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      </div>
+      <div class="atlas-stage">
+        <section id="layerPanel" class="atlas-drawer" aria-label="Capas del mapa" hidden></section>
+        <div id="mapFilterPanel" class="atlas-drawer" hidden></div>
+        <div id="mapStatus" role="status" hidden></div>
+        <div id="mapKey" hidden></div>
       <div id="map" role="region" aria-label="Mapa de inmuebles"><p id="mapFallback" role="status">Abriendo mapa…</p></div>
-      <div class="map-foot"><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span><p>Ubicaciones aproximadas por municipio o zona.</p></div>
+      </div>
+      <div class="map-foot"><p id="mapCount" aria-live="polite"></p><span><i class="swatch green"></i>Candidato</span><span><i class="swatch amber"></i>Alerta</span><span><i class="swatch grey"></i>Otros</span></div>
     </div>
   </section>
   <section class="comparison" id="compareSection" aria-labelledby="compareTitle" hidden>
@@ -98,6 +112,7 @@
   </details>
   <noscript><p>Activa JavaScript para consultar el catálogo interactivo o abre los datos en el <a href="https://github.com/gorfreee/prepping-and-chill/tree/main/data/properties">repositorio</a>.</p></noscript>
 </main>
+<dialog id="wideMap" aria-label="Mapa a pantalla completa"></dialog>
 <dialog id="detail" aria-labelledby="detailTitle">
   <div class="dialog-shell">
     <header class="dialog-top"><span class="property-ref" id="detailReference"></span><button class="dialog-close" id="closeDetail" type="button" aria-label="Cerrar ficha" title="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>

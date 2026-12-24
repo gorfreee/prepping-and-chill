@@ -73,8 +73,9 @@ async function ensureMap(){
     try{
       // The map and tiles are deliberately not requested until the map view is opened.
       const assets=await Promise.allSettled([
-        loadAsset("link",{rel:"stylesheet",href:"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",integrity:"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",crossOrigin:"anonymous"}),
-        loadAsset("script",{src:"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",crossOrigin:"anonymous"})
+        loadAsset("script",{src:"./map.js"}),
+        loadAsset("link",{rel:"stylesheet",href:"./vendor/leaflet/leaflet.css",integrity:"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",crossOrigin:"anonymous"}),
+        loadAsset("script",{src:"./vendor/leaflet/leaflet.js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",crossOrigin:"anonymous"})
       ]);
       if(assets.some(a=>a.status==="rejected")){
         assets.forEach(a=>{if(a.status==="fulfilled")a.value.remove()});
@@ -83,14 +84,12 @@ async function ensureMap(){
       if(!window.L)throw Error("Leaflet no disponible");
       $("mapFallback").hidden=true;
       map=L.map("map",{scrollWheelZoom:false}).setView([41.05,-2.3],7);
-      const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-      let tileWarning;
-      tiles.on("tileerror",()=>{if(!tileWarning){tileWarning=el("p","map-tile-warning","No se han podido cargar algunas teselas. Los marcadores siguen disponibles.");$("mapPanel").append(tileWarning)}});
-      tiles.on("tileload",()=>{tileWarning?.remove();tileWarning=null});
+      window.atlas=initAtlas(map);
       markers=L.layerGroup().addTo(map);mapReady=true;$("fit").disabled=false;
+      map.on("zoomend",()=>{if(view==="map")renderMap(false)});
       return true;
     }catch(error){
-      console.warn(error);$("mapFallback").hidden=false;
+      console.warn(error);map?.remove();map=null;$("mapFallback").hidden=false;
       $("mapFallback").replaceChildren(el("p",null,"Mapa no disponible. Las fichas y los enlaces siguen funcionando."),button("Reintentar",()=>{mapPromise=null;setView("map",false)},"secondary"),button("Volver al listado",()=>setView("list"),"secondary"));
       return false;
     }
@@ -101,32 +100,45 @@ function renderMap(fit=false){
   const located=visible.filter(p=>p.location.lat!=null&&p.location.lon!=null);
   $("mapCount").textContent=located.length+" de "+visible.length+" propiedades con ubicación aproximada";
   if(!mapReady||view!=="map")return;
+
+  const points=located.map(p=>[p.location.lat,p.location.lon]);
+  $("fit").disabled=!points.length;
+  if(fit&&points.length)map.fitBounds(points,{padding:[40,40],maxZoom:11,animate:false});
   markers.clearLayers();currentGroup=null;
-  const groups=new Map();
+  const groups=[];
   for(const p of located){
-    const {lat,lon}=p.location,k=lat+","+lon;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);
+    const {lat,lon}=p.location,pt=map.project([lat,lon]);
+    const group=groups.find(g=>g.pt.distanceTo(pt)<40);
+    if(group)group.ps.push(p);else groups.push({pt,ps:[p]});
   }
-  const points=[];
-  groups.forEach(ps=>{
-    const loc=ps[0].location;points.push([loc.lat,loc.lon]);
+  window.atlas.sync(located);
+  for(const {ps} of groups){
+    const loc=ps[0].location,towns=[...new Set(ps.map(p=>p.location.municipality))];
+    const title=towns.join(" · ");
     const cls=ps.some(p=>["pending","reviewed"].includes(p.evaluation.phase))?"":ps.some(p=>p.evaluation.phase==="alert")?"alert":"other";
     const icon=L.divIcon({className:"custom-icon",html:'<span class="pin '+cls+(ps.some(x=>x.id===highlighted)?" selected":"")+'">'+ps.length+"</span>",iconSize:[34,34],iconAnchor:[17,17]});
-    const marker=L.marker([loc.lat,loc.lon],{icon,title:loc.municipality+" · "+ps.length+(ps.length===1?" propiedad":" propiedades"),alt:loc.municipality}).addTo(markers);
-    const pop=el("div","map-popup");pop.append(el("strong",null,loc.municipality),el("small",null,"Ubicación aproximada"));
-    for(const p of ps)pop.append(button(p.reference+" · "+p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
-    marker.bindPopup(pop);
+    const marker=L.marker([loc.lat,loc.lon],{icon,title:title+" · "+ps.length+(ps.length===1?" propiedad":" propiedades"),alt:title,zIndexOffset:1000}).addTo(markers);
+    const pop=el("div","map-popup");
+    pop.append(el("strong",null,title),el("small",null,"Ubicación aproximada"));
+    if(towns.length>1)pop.append(button("Separar municipios",()=>map.fitBounds(ps.map(p=>[p.location.lat,p.location.lon]),{padding:[65,65],maxZoom:15})));
+    for(const town of towns){
+      const local=ps.filter(p=>p.location.municipality===town);
+      if(towns.length>1)pop.append(el("strong",null,town));
+      pop.append(button("Ver tiempos en coche",()=>window.atlas.drive(local[0].location),"drive-link"));
+      for(const p of local)pop.append(button(p.reference+" · "+p.title+" · "+euro(p.facts.price_eur),()=>{highlight(p.id);showDetail(p)}));
+    }
+    marker.bindPopup(pop,{maxHeight:Math.max(145,map.getSize().y-125),maxWidth:Math.min(295,map.getSize().x-70),autoPanPaddingTopLeft:[14,30]});
     if(ps.some(p=>p.id===highlighted))currentGroup=marker;
-  });
-  $("fit").disabled=!points.length;
-  if(fit&&points.length)map.fitBounds(points,{padding:[40,40],maxZoom:11});
+  }
 }
 function highlight(id){highlighted=id;for(const x of $("results").children)x.classList.toggle("highlight",x.dataset.id===id)}
 async function locate(p){
   if(p.location.lat==null)return;
   highlight(p.id);
-  if(await setView("map")&&view==="map"){map.setView([p.location.lat,p.location.lon],Math.max(map.getZoom(),10));currentGroup?.openPopup()}
+  if(await setView("map")&&view==="map"){window.atlas.selectLocation(p.location);map.setView([p.location.lat,p.location.lon],Math.max(map.getZoom(),11),{animate:false});currentGroup?.openPopup()}
 }
 async function setView(next,scroll=true){
+  if(next!=="map")window.atlas?.dismiss();
   if(next!==view)scrollPositions[view]=window.scrollY;
   const previous=view;view=next;
   document.querySelectorAll(".view-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
@@ -148,7 +160,7 @@ function filters(){
   const min=$("minLand").value===""?0:Math.max(0,Number($("minLand").value));
   return data.properties.filter(p=>{
     const f=p.facts;const searchable=normalize([p.reference,p.id,p.title,p.location.municipality,p.location.province,p.location.area,p.summary,...p.strengths,...p.concerns,...Object.entries(f).map(([k,v])=>fact(k,v))].join(" "));
-    return terms.every(q=>searchable.includes(q))&&(!area||p.location.area===area)&&(!phase||p.evaluation.phase===phase)
+    return terms.every(q=>/^pc-[0-9]{3,}$/.test(q)?normalize(p.reference)===q:searchable.includes(q))&&(!area||p.location.area===area)&&(!phase||p.evaluation.phase===phase)
       &&(max===Infinity||f.price_eur!=null&&f.price_eur<=max)&&(min===0||f.land_m2!=null&&f.land_m2>=min)
       &&(!water||water==="unknown"&&f.water==null||water==="none"&&f.water==="none"||water==="yes"&&f.water!=null&&f.water!=="none");
   });
@@ -275,6 +287,7 @@ function renderCompare(){
   rowVals(body,"Principales alertas",ps.map(p=>[...p.evaluation.blockers,...p.concerns].join(" · ")||"No constan"));
   for(const [k,label] of Object.entries(data.fields))rowVals(body,label,ps.map(p=>fact(k,p.facts[k])));
   table.append(head,body);scroller.append(table);root.append(scroller);
+  environment.sectionFor(root,ps,true);
 }
 function section(root,title,items,cls){
   const wrap=el("section","detail-section");wrap.append(el("h3",null,title));
@@ -290,6 +303,7 @@ function showDetail(p){
   const status=el("div","statusline");status.append(el("span","tag "+e.phase,labels.phase[e.phase]),el("span","tag availability",labels.availability[e.availability]));root.append(status,el("p","location","Revisado "+dateLabel(p.last_reviewed)+""),scoreBar(p));
   section(root,"Alertas y límites",[...e.blockers,...p.concerns],"risk-list");
   section(root,"A favor",p.strengths);
+  environment.sectionFor(root,[p],false);
   const facts=detailDisclosure(root,"Características y evidencias",true),grid=el("div","detail-grid");
   for(const [k,label] of Object.entries(data.fields)){
     const cell=el("div","detail-fact");cell.append(el("strong",null,label),el("div",null,fact(k,p.facts[k])));

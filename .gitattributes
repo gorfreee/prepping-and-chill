@@ -1,0 +1,2 @@
+# Keep the original distributed bytes for Subresource Integrity checks.
+site/vendor/leaflet/* -text whitespace=cr-at-eol

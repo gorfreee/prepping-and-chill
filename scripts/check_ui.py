@@ -5,6 +5,7 @@ Requires Playwright and its Chromium browser; only a test dependency, never ship
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 from threading import Thread
 
@@ -123,14 +124,56 @@ def check(page, catalog, url, width):
     expect(page.locator("#detail")).to_be_hidden()
 
     page.locator('.view-btn[data-view="compare"]').click()
+    page.click("#compare .surroundings summary")
+    expect(page.locator("#compare .surroundings .geo-note").first).to_be_visible()
     page.click("#clearCompare")
     expect(page.locator("#compareCount")).to_have_text("0")
     page.get_by_role("button", name="Ir al listado").click()
     expect(cards).to_have_count(count)
 
     page.locator('.view-btn[data-view="map"]').click()
+    expect(page.locator("#layers")).to_be_enabled()
+    expect(page.locator(".custom-icon").first).to_be_visible()
+    assert any("tile.openstreetmap.org" in u for u in external)
+    page.click("#expand")
+    expect(page.locator("#wideMap")).to_be_visible()
+    assert page.locator("#map").bounding_box()["height"] > 590
+    page.click("#layers")
+    expect(page.locator("#layerPanel")).to_be_visible()
+    page.get_by_role("button", name="Ortofoto", exact=True).click()
+    expect(page.locator("#map")).to_have_class(re.compile(r"\bphoto\b"))
+    page.get_by_role("button", name="Vida cotidiana").click()
+    expect(page.locator(".poi-icon").first).to_be_attached()
+    expect(page.locator("#mapKey")).to_contain_text("Madrid")
+    page.click(".drawer-title button:first-of-type")
+    expect(page.locator("#layerCount")).to_be_hidden()
+    page.check('input[value="drive"]')
+    page.click(".drawer-title .primary")
+    expect(page.locator(".leaflet-overlay-pane path")).to_have_count(4)
+    expect(page.locator(".iso-key")).to_contain_text("60")
+    page.screenshot(path=OUTPUT / f"map-{width}.png")
+    page.click(".iso-key button")
+    expect(page.locator(".leaflet-overlay-pane path")).to_have_count(0)
+    page.click("#mapFilters")
+    page.fill("#search","PC-999999")
+    expect(page.locator("#mapCount")).to_contain_text("0 de 0")
+    page.fill("#search","")
+    page.click("#applyFilters")
+    expect(page.locator("#mapFilterPanel")).to_be_hidden()
+    page.keyboard.press("Escape")
+    expect(page.locator("#wideMap")).to_be_hidden()
+    expect(page.locator("#catalogTools")).to_be_visible()
+    page.locator(".custom-icon").first.click()
+    page.locator(".map-popup button").filter(has_text="PC-").first.click()
+    page.click("#detail .surroundings summary")
+    expect(page.locator("#detail .surroundings .geo-note").first).to_be_visible()
+    page.click("#closeDetail")
+    assert not errors, errors
+    # A missing local asset must leave the catalogue usable.
+    page.route("**/vendor/leaflet/leaflet.js",lambda route:route.abort())
+    page.reload()
+    page.locator('.view-btn[data-view="map"]').click()
     expect(page.get_by_role("button", name="Volver al listado")).to_be_visible(timeout=16000)
-    assert any("unpkg.com" in url for url in external), "Map was not requested on demand"
     page.get_by_role("button", name="Volver al listado").click()
     expect(cards).to_have_count(count)
     assert not errors, errors

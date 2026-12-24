@@ -20,3 +20,5 @@ Este repositorio es la fuente de verdad. Lee primero README.md y sigue sus enlac
 8. Publica el resultado validado mediante un commit directo en main. Describe altas, cambios, descartes y verificaciones. No cambies criterios sin autorización. Si no hay cambios relevantes, informa sin crear ruido.
 
 Para desarrollo de la web, conserva accesibilidad, filtros funcionales, trazabilidad y las advertencias de calidad. La falta de datos debe ser visible.
+
+Si añades un municipio o cambias su punto público, consulta [docs/map.md](docs/map.md) y comprueba la cobertura de entorno. Reutiliza los datos disponibles cuando coincidan municipio y coordenadas. Si falta cobertura y no puedes validarla, registra el pendiente en la búsqueda sin bloquear el alta de la propiedad ni extrapolar datos de otro núcleo.

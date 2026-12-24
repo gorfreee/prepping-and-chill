@@ -5,6 +5,7 @@ Proyecto de segunda residencia rural, tranquila y progresivamente autosuficiente
 - [Visión del proyecto](docs/vision.md)
 - [Requisitos y preferencias](docs/requirements.md)
 - [Zonas de búsqueda](docs/areas.md)
+- [Mapa, fuentes y actualización de los datos de entorno](docs/map.md)
 - [Método de evaluación y ranking](docs/scoring.md)
 - [Procedimiento de búsqueda para agentes](docs/discovery.md)
 - [Comprobaciones antes de comprar](docs/due-diligence.md)
