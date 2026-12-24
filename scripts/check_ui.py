@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+OUTPUT = ROOT / "ui-test-output"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -25,7 +26,7 @@ def check(page, catalog, url, width):
     count = len(properties)
     errors, external = [], []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
-    page.on("request", lambda req: external.append(req.url()) if req.url.startswith("https://") else None)
+    page.on("request", lambda req: external.append(req.url) if req.url.startswith("https://") else None)
     # No dependency on live CDNs during CI; map failure must not break browsing.
     page.route("https://**/*", lambda route: route.abort())
     page.goto(url)
@@ -34,8 +35,12 @@ def check(page, catalog, url, width):
     assert not external, "Initial list must not request third-party resources"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"List overflow at {width}px"
 
+    if width in (390, 1280):
+        page.screenshot(path=OUTPUT / f"list-light-{width}.png")
     page.select_option("#theme", "dark")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    if width in (390, 1280):
+        page.screenshot(path=OUTPUT / f"list-dark-{width}.png")
     page.fill("#search", "no-existe-9ff")
     expect(cards).to_have_count(0)
     page.get_by_role("button", name="Restablecer filtros").click()
@@ -57,6 +62,8 @@ def check(page, catalog, url, width):
     page.locator('.view-btn[data-view="compare"]').click()
     expect(page.locator("#compare thead th")).to_have_count(3)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflow at {width}px"
+    if width == 390:
+        page.screenshot(path=OUTPUT / "compare-dark-390.png")
     page.reload()
     expect(cards).to_have_count(count)
     expect(page.locator("#compareCount")).to_have_text("2")
@@ -67,6 +74,8 @@ def check(page, catalog, url, width):
     expect(page.locator("#closeDetail")).to_be_in_viewport()
     expect(page.locator("#detailActions .primary")).to_be_in_viewport()
     expect(page.locator(".detail-fact")).to_have_count(len(catalog["fields"]))
+    if width == 390:
+        page.screenshot(path=OUTPUT / "detail-dark-390.png")
     page.click("#closeDetail")
     expect(page.locator("#detail")).to_be_hidden()
 
@@ -86,6 +95,7 @@ def check(page, catalog, url, width):
 
 
 def main():
+    OUTPUT.mkdir(exist_ok=True)
     catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=DIST))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -98,9 +108,7 @@ def main():
                 try:
                     check(page, catalog, f"http://127.0.0.1:{server.server_port}/", width)
                 except Exception:
-                    output = ROOT / "ui-test-output"
-                    output.mkdir(exist_ok=True)
-                    page.screenshot(path=output / f"failure-{width}.png", full_page=True)
+                    page.screenshot(path=OUTPUT / f"failure-{width}.png", full_page=True)
                     raise
                 finally:
                     page.close()
