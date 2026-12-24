@@ -1,0 +1,114 @@
+"""Browser smoke test for the *built* catalogue. Run after scripts/build.py.
+
+Requires Playwright and its Chromium browser; only a test dependency, never shipped.
+"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def check(page, catalog, url, width):
+    properties = catalog["properties"]
+    assert len(properties) >= 2, "Smoke test needs at least two records"
+    count = len(properties)
+    errors, external = [], []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("request", lambda req: external.append(req.url()) if req.url.startswith("https://") else None)
+    # No dependency on live CDNs during CI; map failure must not break browsing.
+    page.route("https://**/*", lambda route: route.abort())
+    page.goto(url)
+    cards = page.locator(".property")
+    expect(cards).to_have_count(count)
+    assert not external, "Initial list must not request third-party resources"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"List overflow at {width}px"
+
+    page.select_option("#theme", "dark")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    page.fill("#search", "no-existe-9ff")
+    expect(cards).to_have_count(0)
+    page.get_by_role("button", name="Restablecer filtros").click()
+    expect(cards).to_have_count(count)
+
+    cheapest = min(p["facts"]["price_eur"] for p in properties if p["facts"]["price_eur"] is not None)
+    expected = sum(p["facts"]["price_eur"] is not None and p["facts"]["price_eur"] <= cheapest for p in properties)
+    page.click("#filterToggle")
+    page.fill("#maxPrice", str(cheapest))
+    expect(cards).to_have_count(expected)
+    page.click("#applyFilters")
+    expect(page.locator("#filterPanel")).to_be_hidden()
+    page.locator("#activeFilters button").click()
+    expect(cards).to_have_count(count)
+    page.select_option("#sort", "price")
+
+    cards.nth(0).locator(".compare-toggle").click()
+    cards.nth(1).locator(".compare-toggle").click()
+    page.locator('.view-btn[data-view="compare"]').click()
+    expect(page.locator("#compare thead th")).to_have_count(3)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflow at {width}px"
+    page.reload()
+    expect(cards).to_have_count(count)
+    expect(page.locator("#compareCount")).to_have_text("2")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+
+    cards.first.locator(".primary").click()
+    expect(page.locator("#detail")).to_be_visible()
+    expect(page.locator("#closeDetail")).to_be_in_viewport()
+    expect(page.locator("#detailActions .primary")).to_be_in_viewport()
+    expect(page.locator(".detail-fact")).to_have_count(len(catalog["fields"]))
+    page.click("#closeDetail")
+    expect(page.locator("#detail")).to_be_hidden()
+
+    page.locator('.view-btn[data-view="compare"]').click()
+    page.click("#clearCompare")
+    expect(page.locator("#compareCount")).to_have_text("0")
+    page.get_by_role("button", name="Ir al listado").click()
+    expect(cards).to_have_count(count)
+
+    page.locator('.view-btn[data-view="map"]').click()
+    expect(page.get_by_role("button", name="Volver al listado")).to_be_visible(timeout=16000)
+    assert any("unpkg.com" in url for url in external), "Map was not requested on demand"
+    page.get_by_role("button", name="Volver al listado").click()
+    expect(cards).to_have_count(count)
+    assert not errors, errors
+    print(f"UI OK · {width}px", flush=True)
+
+
+def main():
+    catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=DIST))
+    Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for width in (320, 390, 768, 1280):
+                page = browser.new_page(viewport={"width": width, "height": 844}, color_scheme="light",
+                                        is_mobile=width <= 700, has_touch=width <= 700)
+                try:
+                    check(page, catalog, f"http://127.0.0.1:{server.server_port}/", width)
+                except Exception:
+                    output = ROOT / "ui-test-output"
+                    output.mkdir(exist_ok=True)
+                    page.screenshot(path=output / f"failure-{width}.png", full_page=True)
+                    raise
+                finally:
+                    page.close()
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

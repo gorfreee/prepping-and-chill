@@ -27,4 +27,14 @@ python3 -m http.server 8000 --directory dist
 
 Abre http://localhost:8000. No hay servidor de aplicación ni base de datos externa. `dist/` es un artefacto generado, no debe editarse ni subirse. CI valida y construye el catálogo; el workflow de Pages publica cuando está habilitado (Settings → Pages → Source: GitHub Actions).
 
+La web abre el listado por defecto, con vistas de mapa y comparación. El mapa se carga solo cuando se solicita; el tema y las propiedades seleccionadas se conservan localmente en el navegador (sin modificar los datos del repositorio).
+
+Las pruebas de interfaz en Chromium se ejecutan en CI cuando cambia la web. Para repetirlas localmente después de construir el catálogo:
+
+```sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 scripts/check_ui.py
+```
+
 **Privacidad:** el repositorio y la web pueden ser públicos. No publicar datos personales, contactos, documentos de titularidad, coordenadas privadas ni comentarios sensibles. Los marcadores iniciales son centros de municipios, no fincas exactas. No se garantiza disponibilidad, legalidad ni habitabilidad; los anuncios son pistas para investigar.
