@@ -130,11 +130,89 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
-      "count": null,
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 19,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_120042.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_120042-920x420.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_122642.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_122642-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0013.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0013-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_120041.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_120041-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_121713.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_121713-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_121725.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_121725-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0016.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0016-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_115907.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260921_115907-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0021.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0021-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0018.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0018-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0017.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0017-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0020.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0020-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0029.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0029-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0027.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG-20260929-WA0027-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_083100.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_083100-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_083113.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_083113-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082534.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082534-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082614.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082614-685x310.jpg"
+        },
+        {
+          "url": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082840.jpg",
+          "thumbnail": "https://pisosycasas.biz/wp-content/uploads/2026/09/IMG_20260922_082840-685x310.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Pisos y Casas comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

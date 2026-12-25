@@ -219,8 +219,8 @@
     },
     {
       "source": "habitaclia",
-      "checked_at": "2026-12-24",
-      "status": "external",
+      "checked_at": "2026-12-25",
+      "status": "unverified",
       "count": 19,
       "count_kind": "photos",
       "images": []

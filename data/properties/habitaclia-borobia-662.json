@@ -3,7 +3,7 @@
   "reference": "PC-026",
   "title": "Casa rústica con jardín en Borobia",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-25",
   "status": "listed",
   "location": {
     "municipality": "Borobia",
@@ -89,6 +89,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid a Borobia: 2 h 56 min."
+    },
+    {
+      "id": "fotocasa",
+      "provider": "Fotocasa",
+      "external_id": "186560628",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/borobia/jardin-amueblado/186560628/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Anuncio del mismo inmueble: coincide referencia de agencia OL-03307-AM, municipio, precio, superficie, habitaciones y descripción con Habitaclia. Ficha individual abierta para incorporar las fotos; disponibilidad sin confirmar."
     }
   ],
   "price_history": [
@@ -127,11 +137,86 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
+      "checked_at": "2026-12-25",
+      "status": "unverified",
       "count": null,
       "count_kind": "photos",
       "images": []
+    },
+    {
+      "source": "fotocasa",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 20,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/df04d3fc-2b68-4d87-b554-7b78d8018ed9?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/df04d3fc-2b68-4d87-b554-7b78d8018ed9?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7bab68ab-5a1e-46ef-8dcc-5bb26f3aa8ea?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/7bab68ab-5a1e-46ef-8dcc-5bb26f3aa8ea?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/509afcdc-0abb-4de1-8074-128b6ad4aaa9?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/509afcdc-0abb-4de1-8074-128b6ad4aaa9?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c1f40d89-61d3-4560-b56b-6dde8b5400f6?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/c1f40d89-61d3-4560-b56b-6dde8b5400f6?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/dadb43c2-1fb3-4962-9b17-9dda9f9a406a?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/dadb43c2-1fb3-4962-9b17-9dda9f9a406a?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/efeb8fcd-0427-423c-9fd7-bce7fb0dfb50?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b5b73516-550b-4676-92a8-8a4d6c117c2f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3d42d6ff-429e-43e9-aaf3-43d71cd04e7e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a11a85c4-4391-459f-8844-05143ce782e5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/30591071-53d3-4cad-bddc-674a95ff0ec2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7e2a29c6-5b50-4944-b01c-7fe5517810ad?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/23635df9-a894-4aaf-a409-e06bc30de5f5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cfb5fde8-e040-4794-a039-94fbde2aca1d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fc96f579-e207-4181-a388-5be02da410ad?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4590b3c4-5bd9-485f-bb6d-8fa496cd1396?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fa241072-a48f-46b7-97c1-08bd4eb289b0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/36d0a52b-ded1-4bc2-86e0-b30c146189c3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/55a89d62-1a87-4d9b-a79e-17ab5f94d1bc?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e8e3edf6-0d2c-4df7-a8b0-e8598cff786f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8e37ac0f-e475-46ef-a8aa-5dbde1e5c5ab?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

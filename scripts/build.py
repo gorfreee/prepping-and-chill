@@ -79,6 +79,8 @@ def validate(p, path, today, seen_ids, seen_urls, seen_external, seen_refs):
                 except ValueError:
                     valid = False
                 require(valid, "photo URL must be a public HTTPS image link")
+    individual_listings = {s["id"] for s in sources.values() if s["kind"] == "listing" and s["method"] != "index"}
+    require(gallery_sources == individual_listings, "every individual listing requires an explicit photo gallery status")
     f = p["facts"]; evidence = p["evidence"]
     require(set(evidence) == {k for k,v in f.items() if v is not None}, "evidence keys must exactly match known facts")
     for field, e in evidence.items():
@@ -204,6 +206,11 @@ def build(out, today):
     build_atlas(out)
     (out/"catalog.json").write_text(json.dumps({"schema_version":1,"generated_at":today.isoformat(),"policy":policy,"properties":properties,"fields":FIELDS},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {len(properties)} properties and built {out}")
+    missing = [p["reference"] for p in properties if not any(g["status"] == "embedded" for g in p.get("photo_galleries", []))]
+    total_photos = sum(len(g["images"]) for p in properties for g in p.get("photo_galleries", []))
+    print(f"Photo coverage: {len(properties)-len(missing)}/{len(properties)} properties, {total_photos} direct image URLs")
+    if missing:
+        print("Photo galleries pending: " + ", ".join(missing))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

@@ -126,11 +126,56 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
-      "count": null,
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 14,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/FACAHADA.jpg",
+          "thumbnail": "https://campoborja.net/wp-content/uploads/bb-plugin/cache/FACAHADA-square-b0eb6101c538071adda7a4c9c5269812-jcwt4lm1up2r.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/ENTRADA.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/GARAJE.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/JARDIN.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/SALON.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/COCINA.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/ASEO.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/BANO-1.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/BANO-2.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/DORMITORIO-1.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/DORMITORIO-1-2.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/DORMITORIO-2.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/DORMITORIO-3.jpg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/08/DORMITORIO-4.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Campo Borja Asesores Inmobiliarios comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

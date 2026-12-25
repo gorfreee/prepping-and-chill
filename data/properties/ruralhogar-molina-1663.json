@@ -136,11 +136,174 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
-      "count": null,
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 52,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/1-597.jpg",
+          "thumbnail": "https://ruralhogar.es/wp-content/uploads/2025/10/1-597-1170x660.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/2-597.jpg",
+          "thumbnail": "https://ruralhogar.es/wp-content/uploads/2025/10/2-597-835x467.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/3-597.jpg",
+          "thumbnail": "https://ruralhogar.es/wp-content/uploads/2025/10/3-597-835x467.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/4-597.jpg",
+          "thumbnail": "https://ruralhogar.es/wp-content/uploads/2025/10/4-597-835x467.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/5-597.jpg",
+          "thumbnail": "https://ruralhogar.es/wp-content/uploads/2025/10/5-597-835x467.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/6-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/7-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/8-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/9-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/10-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/11-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/12-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/13-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/14-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/15-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/16-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/17-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/18-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/19-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/20-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/21-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/22-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/23-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/24-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/25-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/26-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/27-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/28-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/29-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/30-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/31-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/32-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/33-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/34-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/35-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/36-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/37-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/38-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/39-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/40-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/41-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/42-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/43-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/44-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/45-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/46-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/47-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/48-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/49-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/50-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/51-597.jpg"
+        },
+        {
+          "url": "https://ruralhogar.es/wp-content/uploads/2025/10/52-597.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de RuralHogar comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

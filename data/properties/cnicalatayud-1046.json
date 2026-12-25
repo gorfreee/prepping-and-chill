@@ -134,11 +134,229 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
-      "count": null,
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 54,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762861.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762861-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762866.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762866-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762863.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762863-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762859.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762859-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762885.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762885-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762833.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762833-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762836.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762836-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762831.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762831-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762839.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762839-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762874.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762874-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762870.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762870-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762888.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762888-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762878.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762878-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762879.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762879-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762790.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762790-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762829.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762829-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762827.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762827-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762847.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762847-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762849.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762849-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762856.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762856-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762842.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762842-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762774.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762774-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762775.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762775-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762815.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762815-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762816.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762816-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762813.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762813-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762796.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762796-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762805.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762805-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762784.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762784-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762823.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762823-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762824.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762824-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762800.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762800-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762808.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762808-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762830.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762830-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762785.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762785-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762787.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762787-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762788.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762788-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762789.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762789-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762811.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762811-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762820.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762820-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762882.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762882-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762821.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762821-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762778.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762778-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762777.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762777-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762786.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762786-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762818.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762818-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762817.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762817-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762783.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762783-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762883.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762883-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762826.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762826-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762880.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762880-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762825.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762825-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762814.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762814-thumb.jpg"
+        },
+        {
+          "url": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762886.jpg",
+          "thumbnail": "https://media.mobiliagestion.es/Portals/inmocnicalatayud/Images/1046/25762886-thumb.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de CNI Calatayud comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

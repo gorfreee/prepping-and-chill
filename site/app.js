@@ -20,7 +20,7 @@ function fact(key,v){
   if(typeof v==="boolean")return v?"Sí":"No";
   return labels[key]?.[v]??(typeof v==="number"?num(v):String(v));
 }
-function sourceListing(p){return p.sources.find(s=>s.kind==="listing")}
+function sourceListing(p){return gallery.galleries(p)[0]?.listing||p.sources.find(s=>s.kind==="listing")}
 function normalize(s){return s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"")}
 function travel(v){return v==null?"Por comprobar":(Math.floor(v/60)+" h "+(v%60?num(v%60)+" min":"")).trim()}
 function dateLabel(date){return date.split("-").reverse().join("/")}

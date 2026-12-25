@@ -104,11 +104,11 @@ window.gallery=(()=>{
     if(variant==="card"&&visual&&g.images.length)return carousel(p,g);
     if(variant==="compare"&&g.images.length){
       const cover=el("div","gallery-compare-cover"),b=button("Ver "+g.images.length+" fotos",()=>open(p,g,position(p,g)),"gallery-cover-button","photos",true);
-      const img=image(g.images[position(p,g)],{thumb:true,alt:p.title});img.addEventListener("error",()=>{img.hidden=true;cover.classList.add("gallery-compare-unavailable")},{once:true});cover.append(img,b);return cover;
+      const photo=g.images[position(p,g)],img=image(photo,{thumb:true,alt:p.title});img.addEventListener("error",()=>{if(photo.thumbnail&&img.src!==photo.url){img.src=photo.url;return}img.hidden=true;cover.classList.add("gallery-compare-unavailable")});cover.append(img,b);return cover;
     }
     return compact(p,{variant});
   }
-  let active=null,origin=null,collection=[],galleryIndex=0,slide=0,zoomed=false;
+  let active=null,origin=null,collection=[],galleryIndex=0,slide=0,zoomed=false,stripKey=null;
   function current(){return galleries(active)[galleryIndex]}
   function open(p,g,i=0){
     const dialog=byId("photoViewer");
@@ -136,18 +136,30 @@ window.gallery=(()=>{
     stage.classList.toggle("zoomed",zoomed);
     if(n){renderImage(stage,active,g,slide,{immediate:true});if(zoomed)stage.scrollTo({top:0,left:0})}
     else {dispose(stage);const empty=el("div","gallery-failed");empty.append(icon("photos"),el("span",null,"Galería en el portal"),external(g,"gallery-failure-link",sourceLabel(g)));stage.replaceChildren(empty)}
-    dispose(thumbs);thumbs.replaceChildren();thumbs.hidden=n<2;
-    // Keep thumbnail bandwidth bounded even for very long galleries.
-    const start=Math.max(0,Math.min(slide-3,n-7)),end=Math.min(n,start+7);
+    thumbs.hidden=n<2;
+    // Keep existing thumbnail elements while sliding the seven-item window.
+    // Recreating them on each arrow press can refetch remote no-cache images.
+    const nextStripKey=key(active,g);
+    if(stripKey!==nextStripKey){dispose(thumbs);thumbs.replaceChildren();stripKey=nextStripKey}
+    const start=Math.max(0,Math.min(slide-3,n-7)),end=n<2?0:Math.min(n,start+7);
+    for(const b of Array.from(thumbs.children)){
+      const i=Number(b.dataset.index);
+      if(i<start||i>=end){dispose(b);b.remove()}
+    }
+    const existing=new Map(Array.from(thumbs.children,b=>[Number(b.dataset.index),b]));
     for(let i=start;i<end;i++){
-      const b=button("Foto "+(i+1),()=>{slide=i;zoomed=false;paintViewer();byId("photoThumbs").querySelector('[aria-current="true"]')?.focus()},"gallery-thumb");
-      b.textContent=String(i+1);b.setAttribute("aria-current",String(i===slide));
-      // Only request real thumbnails; never load several large originals just to draw a strip.
-      if(g.images[i].thumbnail){
-        b.textContent="";const img=image(g.images[i],{thumb:true,alt:""});
-        img.addEventListener("error",()=>{img.hidden=true;b.textContent=i+1},{once:true});b.append(img);
+      let b=existing.get(i);
+      if(!b){
+        b=button("Foto "+(i+1),()=>{slide=i;zoomed=false;paintViewer();byId("photoThumbs").querySelector('[aria-current="true"]')?.focus()},"gallery-thumb");
+        b.dataset.index=String(i);b.textContent=String(i+1);
+        // Only request real thumbnails; never load large originals for a strip.
+        if(g.images[i].thumbnail&&g.images[i].thumbnail!==g.images[i].url){
+          b.textContent="";const img=image(g.images[i],{thumb:true,alt:""});
+          img.addEventListener("error",()=>{img.hidden=true;b.textContent=i+1},{once:true});b.append(img);
+        }
       }
-      thumbs.append(b);
+      b.setAttribute("aria-current",String(i===slide));
+      if(thumbs.children[i-start]!==b)thumbs.insertBefore(b,thumbs.children[i-start]||null);
     }
     const idx=collection.findIndex(p=>p.id===active.id);byId("photoPropertyPrev").disabled=idx<=0;byId("photoPropertyNext").disabled=idx>=collection.length-1;
     byId("photoPropertyPosition").textContent=(idx+1)+" de "+collection.length;
@@ -163,7 +175,7 @@ window.gallery=(()=>{
     dialog.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}});
     stage.addEventListener("click",e=>{if(e.target.tagName==="IMG")byId("photoZoom").click()});
     attachSwipe(stage,delta=>{if(!zoomed)step(delta)});
-    dialog.addEventListener("close",()=>{dispose(stage);dispose(byId("photoThumbs"));stage.replaceChildren();byId("photoThumbs").replaceChildren();active=null;if(origin?.isConnected)origin.focus();origin=null});
+    dialog.addEventListener("close",()=>{dispose(stage);dispose(byId("photoThumbs"));stage.replaceChildren();byId("photoThumbs").replaceChildren();stripKey=null;active=null;if(origin?.isConnected)origin.focus();origin=null});
   }
   return {create,compact,init,dispose,galleries};
 })();

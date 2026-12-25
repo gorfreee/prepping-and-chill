@@ -49,6 +49,23 @@ def check(page, catalog, url, width):
     assert page.locator(".intro").count() == 0, "Intro should not occupy catalogue space"
     assert page.locator("#overview").bounding_box()["y"] > cards.first.bounding_box()["y"], "Overview should follow results"
     assert set(external) <= covers, "Initial list must only request cover images"
+    # Every linked gallery, regardless of provider, uses the same visual component.
+    expected = {}
+    for prop in properties:
+        galleries = {g["source"]: g for g in prop.get("photo_galleries", [])}
+        embedded = [galleries[s["id"]] for s in prop["sources"]
+                    if s["id"] in galleries and galleries[s["id"]]["status"] == "embedded"]
+        if embedded:
+            # The first embedded listing is the card source, in canonical source order.
+            expected[prop["id"]] = f'1 / {len(embedded[0]["images"])}'
+    actual = page.locator(".property:has(.gallery-card)").evaluate_all(
+        'cards => Object.fromEntries(cards.map(card => [card.dataset.id, card.querySelector(".gallery-counter").textContent]))')
+    assert actual == expected, "Every property with authorised images needs a card carousel"
+    for prop in properties:
+        if prop["id"] == "habitaclia-borobia-662" and any(s["id"]=="fotocasa" for s in prop["sources"]):
+            expect(page.locator(f'.property[data-id="{prop["id"]}"] .card-source')).to_have_attribute(
+                "href", next(s["url"] for s in prop["sources"] if s["id"]=="fotocasa"))
+
     if covers:
         assert len(set(external)) < len(covers), "Initial list loaded every cover"
         visual = cards.filter(has=page.locator(".gallery-card")).first
@@ -60,8 +77,11 @@ def check(page, catalog, url, width):
         visual.locator(".gallery-expand").click()
         expect(page.locator("#photoViewer")).to_be_visible()
         expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^2 / \d+$"))
+        # Advancing within the same window retains its thumbnail DOM (and requests).
+        thumb = page.locator("#photoThumbs button").first.element_handle()
         page.keyboard.press("ArrowRight")
         expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^3 / \d+$"))
+        assert thumb.evaluate("(node) => node.isConnected"), "Thumbnail strip recreated on slide change"
         assert page.locator("#photoThumbs button").count() <= 7
         page.click("#photoZoom")
         expect(page.locator("#photoStage")).to_have_class(re.compile("zoomed"))

@@ -133,11 +133,47 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-24",
-      "status": "external",
-      "count": null,
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 11,
       "count_kind": "photos",
-      "images": []
+      "images": [
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/FACHADA.jpeg",
+          "thumbnail": "https://campoborja.net/wp-content/uploads/bb-plugin/cache/FACHADA-768x1024-square-133b79b3a218abb04e07ff4432b88c7a-jcwt4lm1up2r.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/COCINA-2.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/COCINA-1.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/HABITACION-1.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/SALON-1.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/HABITACION-2.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/HABITACION-3-1.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/HABITACION-4.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/HOGAR.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/PATIO-.jpeg"
+        },
+        {
+          "url": "https://campoborja.net/wp-content/uploads/2026/11/BANO-2_edited-1.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Campo Borja Asesores Inmobiliarios comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

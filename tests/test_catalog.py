@@ -14,7 +14,7 @@ class CatalogueTests(unittest.TestCase):
         self.p=build.load(build.ROOT/"data/properties/idealista-32686907.json")
     def test_build(self):
         with TemporaryDirectory() as d:
-            build.build(Path(d),max(self.before,dt.date.today()))
+            build.build(Path(d),max(dt.date(2026,12,25),dt.date.today()))
             catalog=build.load(Path(d)/"catalog.json")
             self.assertTrue(catalog["properties"])
             refs=[p["reference"] for p in catalog["properties"]]
@@ -84,6 +84,17 @@ class CatalogueTests(unittest.TestCase):
         p=copy.deepcopy(self.p);p["facts"]["legal_status"]="verified_residential";p["evidence"]["legal_status"]={"source":"listing","note":"advertiser"}
         with self.assertRaisesRegex(ValueError,"documentary evidence"):
             build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
+
+    def test_gallery_status_required_even_when_unavailable(self):
+        p=copy.deepcopy(self.p)
+        p["photo_galleries"]=[]
+        def validate():
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
+        with self.assertRaisesRegex(ValueError,"explicit photo gallery status"):
+            validate()
+        p["photo_galleries"]=[{"source":"listing","checked_at":"2026-12-24",
+            "status":"unverified","count":None,"count_kind":"photos","images":[]}]
+        validate()
 
     def test_gallery_validation(self):
         p=copy.deepcopy(self.p)
