@@ -1,0 +1,297 @@
+{
+  "id": "fotocasa-191572212",
+  "reference": "PC-031",
+  "title": "Molino con más de 3.500 m² en Luzón",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Luzón",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": 41.02676472,
+    "lon": -2.277112418,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 198000,
+    "land_m2": 3500,
+    "built_m2": 280,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 100,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "isolated",
+    "water": null,
+    "energy": "solar",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 198.000 €. Prácticamente en el techo de 200.000 €."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica 3.500 m². El texto habla de más de 3.500 m² en dos parcelas de 2.300 y 1.100 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 280 m². El texto reparte 180 m² útiles de vivienda, 40 m² bajo cubierta y 70 m² de almacén."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 dormitorios y 1 baño."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 1 h 40 min en coche de Madrid a Luzón."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien. El texto afirma viabilidad habitacional inmediata y cubierta renovada, y a la vez habla de potencial de adaptación interior. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El texto describe privacidad, ausencia de vecindario colindante y entorno rural. No se publica ubicación exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma instalación solar fotovoltaica con baterías en funcionamiento; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191572212",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/luzon/jardin-trastero-piscina-amueblado/191572212/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "0a71fd16-4be1-49e3-856c-d716e13f6975",
+      "url": "https://www.habitaclia.com/comprar/vivienda/luzon/0a71fd16-4be1-49e3-856c-d716e13f6975/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca identificada por municipio, precio, superficies y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "800002324",
+      "url": "https://api-features.ign.es/collections/nuc/items/800002324?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Luzón, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Luz%C3%B3n",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 40 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 198000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Fichas individuales abiertas en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Molino anunciado en Luzón con más de 3.500 m², estado Muy bien y solar con baterías. El precio está casi en el techo. El saneamiento actual no está acreditado: el texto habla de instalar fosa séptica. La habitabilidad de estancia larga queda en alerta fuerte.",
+  "strengths": [
+    "Terreno anunciado en el rango orientativo 1.500–5.000 m²",
+    "Estado anunciado Muy bien y cubierta renovada",
+    "Solar con baterías anunciada",
+    "Viaje estimado inferior a 2 h"
+  ],
+  "concerns": [
+    "Precio de 198.000 €, con poco margen para impuestos y obra",
+    "El texto propone instalar fosa séptica; el saneamiento actual no está acreditado",
+    "Potencial de adaptación interior: la habitabilidad inmediata es contradictoria",
+    "Calefacción central no declarada",
+    "Un solo baño",
+    "Concesión de agua anunciada, no verificada"
+  ],
+  "next_checks": [
+    "Aclarar saneamiento actual y si la casa sirve ahora sin obra",
+    "Cuantificar adaptación interior pendiente",
+    "Verificar concesión de agua, acceso invernal y coste total"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 43,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/10320b7a-b1ff-4b45-b9f5-a01b7b169188?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/10320b7a-b1ff-4b45-b9f5-a01b7b169188?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cfb9f813-ab7b-4653-80db-f577aca70667?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f21d81e4-dce9-4cd8-9952-3ce7eebb99af?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7b80a864-e97c-451b-9faa-84b37b2d4115?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/79f5506b-a434-4013-aac5-8c8b4e071d95?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5da6b845-f9b9-41f0-9d93-e32de64f4a28?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a02ed1c5-40da-4fe2-a0eb-34eabdee1555?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/843b45f9-4a31-4949-9e0d-ca4056555d28?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a47cdc91-ad26-45d1-a5f1-628619b21fe2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fa3d5f56-d6d6-49e9-a74f-3c3e299645e1?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/66b2a921-008a-453f-bee2-031fa256fe52?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8384e55d-e796-4e8d-80f2-683a2cf1be48?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/568fa546-57be-4525-a75a-9d0e9b834f70?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bbe71fa7-101c-431d-8b7e-0503ef4ffbd9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ec86aa58-ab2f-449b-aac7-25171f3ea1fc?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4bacb687-b10c-4afc-ac4b-eb470979e44a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7b96bf95-1b9f-4bba-a64b-e20f42de2071?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6048af9b-7b78-4154-8702-b0991ef8c394?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/603c577a-1e1c-4785-9bf0-cb42f0ff7abb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ae45d7ed-a0f3-444f-9219-e56105ddf449?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d726220e-91a0-49cf-b994-be345d210ff4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6041eba8-145d-4078-8577-f65a490d9b6a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/121a1234-f82d-4359-a787-f76ada8a7145?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/dbe87791-280b-4fe5-99ed-b984c4f5eeb2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/115f17a5-9e38-4402-b278-aa317eac0c97?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5b301aaf-8fd5-445c-836e-ef3edf77c259?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4eb60b21-cd15-470e-ac90-05af63d88ea4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cbc0d214-f570-4403-8387-de4db16305a3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7b30ff71-0d32-43d1-a62c-2df63777e517?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6f5c3287-89ce-4503-9c76-b604565fd05a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ee16922d-1828-48dc-8a49-bd719e88abcb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2929dbaf-0591-47b3-b2ea-21683c8a4d93?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/16a3b5de-bb81-4b68-85cd-b80272adb1ea?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/87840970-1d58-421c-a5fe-18691e2f06f0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/14b11049-fa1c-47ad-a074-dfa2fef1f49d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6e3e19b3-575e-4b17-aadb-4d671d71abf8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7234b878-9507-451a-bdc0-61a0382110b4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cc7d7c2f-be25-448c-9ac4-98c7c1848a31?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d03aad63-096d-4f7e-a81f-2d4c8defc1ba?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2ca126ce-1dbf-4edf-8fd1-a080824e143f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/1e0eb7c8-44cf-4913-9887-48aaef0f3485?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c5286964-5297-4a85-9cfa-0da294734d7f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fc092571-91e0-4848-be63-cef1a334a588?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "habitaclia",
+      "checked_at": "2026-12-25",
+      "status": "unverified",
+      "count": null,
+      "count_kind": "photos",
+      "images": []
+    }
+  ]
+}

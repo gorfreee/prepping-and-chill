@@ -1,0 +1,197 @@
+{
+  "id": "fotocasa-191346810",
+  "reference": "PC-034",
+  "title": "Casa independiente en Blocona, Medinaceli",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Medinaceli",
+    "province": "Soria",
+    "area": "Alto Jalón",
+    "lat": 41.17224,
+    "lon": -2.43476,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 85000,
+    "land_m2": null,
+    "built_m2": 140,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 98,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 85.000 €. Dentro del rango preferido."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "El texto indica 140 m² construidos y 139 m² útiles."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Fotocasa indica 4 dormitorios y 2 baños."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 1 h 38 min en coche de Madrid a Medinaceli. Blocona es pedanía; no se usa una cifra propia no medida en esta alta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Bien, amueblada, cocina equipada. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa independiente anunciada en un pueblo. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191346810",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/medinaceli/amueblado/191346810/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/82982",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio de Medinaceli, no de la pedanía ni de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Medinaceli",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Medinaceli: 1 h 38 min. Sin tramo final a Blocona."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 85000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa independiente anunciada en Blocona, pedanía de Medinaceli, en buen estado, amueblada, 140 m² y precio preferido. El terreno es contradictorio: 149 m² en la ficha y 993 m² en el texto, así que queda desconocido.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Estado Bien y amueblada",
+    "2 baños y 4 dormitorios anunciados",
+    "Viaje estimado al municipio inferior a 2 h"
+  ],
+  "concerns": [
+    "Terreno contradictorio: 149 m² en ficha y 993 m² en el texto; no se elige una cifra",
+    "Calefacción no figura en la ficha",
+    "Casa de pueblo; el terreno usable no está acreditado",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Aclarar superficie real de parcela",
+    "Confirmar calefacción",
+    "Comprobar agua, acceso y uso residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 19,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/099e6602-cc35-4d2d-8804-10fb2dacb912?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/099e6602-cc35-4d2d-8804-10fb2dacb912?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fd0ee0ae-ed07-4b65-9d9e-964f90fa1221?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e425a64a-dc05-4677-8e16-a3d1bc38517e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ab4c16af-1387-49e6-81eb-9feba613543d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8955bfb2-1465-4e9e-8c44-fde3c7d13174?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/80d212e2-b9b1-4546-8e1e-c324d05afbf8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/eba7a828-ce96-4b69-9079-acb79b02a97f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bac8af72-ed87-4651-855d-65a320b65e44?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/731bdb24-6806-4012-8669-c1f46b32ab7d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3815dabd-d8f2-4239-a0b2-c3400094b144?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ad0cd194-a580-4219-9972-6dc78063c4a2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d70815e8-16cf-4ca3-ab3e-18abab7a7e94?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/702b328c-cc41-4afd-956e-0161c2972f12?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a074a0c1-cdac-440e-9690-4d545b8701e7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/aa2e783e-7fa3-4a07-9df5-759044762305?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/993aa425-2e16-4339-877d-67b3102955ea?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/916e3869-a5ab-40d1-8fa7-c69f5fe70f89?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bcab548b-5fb4-4df8-958b-ab717a7ea533?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a2eec57f-b09f-4a19-bf06-8a45390a16bd?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "fotocasa-186044958",
+  "reference": "PC-037",
+  "title": "Casa lista para entrar en Santa Cruz de Moncayo",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Santa Cruz de Moncayo",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.88190171,
+    "lon": -1.756234558,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 86000,
+    "land_m2": 177,
+    "built_m2": 180,
+    "bedrooms": 5,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 199,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 86.000 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica terreno de 177 m². El texto habla de patio o jardín de unos 50 m². Por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 180 m². El texto dice 177 m² en 3 plantas más bodega."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 5 habitaciones y 2 baños."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 3 h 19 min en coche de Madrid a Santa Cruz de Moncayo."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien. El texto dice lista para entrar a vivir, amueblada, calefacción de gasóleo. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en una calle céntrica del municipio, según el texto. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Ficha y texto indican calefacción de gasóleo y splits; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "186044958",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/santa-cruz-de-moncayo/aire-acondicionado-calefaccion-terraza-trastero-patio-amueblado/186044958/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003207",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003207?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Santa Cruz de Moncayo, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Santa-Cruz-de-Moncayo",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 3 h 19 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 86000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada lista para entrar en Santa Cruz de Moncayo, amueblada, con calefacción de gasóleo. Terreno de 177 m². Viaje entre 3 y 4 h. Alerta de terreno visible.",
+  "strengths": [
+    "Uso actual anunciado: lista para entrar",
+    "Calefacción de gasóleo en toda la casa",
+    "Precio anunciado dentro del rango preferido",
+    "5 habitaciones y 2 baños"
+  ],
+  "concerns": [
+    "Terreno de 177 m², por debajo de 500 m²",
+    "Superficies contradictorias entre ficha y texto",
+    "Viaje estimado de 199 min, entre 3 y 4 h",
+    "Casa de pueblo, no finca",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Valorar si el terreno limitado encaja",
+    "Aclarar superficies",
+    "Comprobar agua y acceso"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 48,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/ac84bce6-7436-4890-892a-18bc767eda56?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/ac84bce6-7436-4890-892a-18bc767eda56?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b0723e8e-6b3d-498d-a46c-cff20a7e63f8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/af425747-f007-442f-93b9-10958d734622?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c59695f3-389d-4c05-9eca-4de8f4d0132e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e8e3722f-54aa-4416-9e0f-bebf9fb2f0b6?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ea5274c8-ffd6-407e-87c2-ec5539b50d7b?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/70ae0f07-a812-49d1-a0e6-82192ceccfcb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d087587e-8c6f-4361-b7ed-ad8dbd5ad0a9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a1e35226-9123-4ad9-bcc2-c63bda5cd0b8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/84e9238f-9a3c-4196-a447-0f32ec19324d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/735624ac-4f2e-460a-a965-4b8df1974e38?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8468258d-88f4-44f6-b5df-ea81866fcf5d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/de02b9b9-d939-43bd-a17d-45cea258778a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5b4812d9-0c55-4d78-bdf0-a66c71c7fdc8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5d2dbefc-68bc-4c86-b30b-546c26702e0d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a05b6ebd-ca7a-42ff-a0c9-1f0240ff0a9e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b8256412-a216-4763-a2a8-ca5be5c77b54?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9c33130e-4b45-4c4f-8ece-0d86fc0c4f39?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0d1bf243-fdb2-4c0b-8468-9db287aff15f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5fdb264a-2479-407d-8727-eb3c3b47cc1d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/de292dec-4e2b-453a-bf91-e894f143e7b5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c8bf3257-c1d4-4092-aa40-80b52c81e8a3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/57104e53-b36a-4e6b-95c6-dcc3585ad78b?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e09550b0-d75d-448a-8b14-e4bc3b09eeba?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cec610b3-c799-4761-a383-4ab940597c20?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/43aa6c8f-1d5e-406e-8249-8d94cf4cc615?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/aa504fd4-e320-4620-81f8-f1d1fd38d686?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0e87b625-6ef1-4e21-8682-ca04887405ff?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/098cc8b2-0ae3-449c-9af5-4e13e2183fcb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0161a797-b1b2-415f-b3b1-9829883be33d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5d3094d3-475f-4960-b836-e3d3b1735a66?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f685bccc-5df4-41fa-b32b-9eae30d80381?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ac26bac1-aec4-41fb-b879-3978825cbdba?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6e47450b-83a3-4fe0-8bba-9028a6dde11c?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/63f6e08d-05e7-4015-b512-93a0c6a579d8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f39d6f46-50b7-4732-83c7-28958d70d2f2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3ad2f509-d495-477d-a373-47f54737afab?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/43b931d7-5129-4745-976d-779cad3c51fe?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/04e651ca-f5fa-4d60-bb86-a32ec4c3db51?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/abaf2978-7d6f-4a43-b815-3c6ef413f216?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e7e302e2-c106-4968-b0c3-0e77dcca11f9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/46694a86-76cb-4d2e-b378-e91468511b92?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0b0d296a-28ab-4d8f-b08a-a9990bfb46b7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/415485d7-56ef-4129-b5f0-dbf1d65a3aed?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d5028053-09c9-4544-b2a3-aea32a4a8689?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/14214542-6cd2-4d3b-953b-4d0328b6b3e3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ed0230cd-77e8-49de-a916-8bffa1718095?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/38f39b24-b8b1-4b95-bea6-204bb038e9d2?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

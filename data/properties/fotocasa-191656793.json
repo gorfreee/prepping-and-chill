@@ -1,0 +1,407 @@
+{
+  "id": "fotocasa-191656793",
+  "reference": "PC-030",
+  "title": "Finca rústica con vivienda y jardín en Aguilar de Anguita",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Anguita",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": 41.0256305,
+    "lon": -2.36926989,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 99000,
+    "land_m2": 1336,
+    "built_m2": 500,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 92,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 99.000 €. Pisos.com muestra el mismo precio."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha y texto indican parcela de 1.336 m². El texto habla de más de 700 m² libres arbolados."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Fotocasa indica 500 m²; el texto y Pisos.com hablan de 497 m². Se conserva la cifra de la ficha principal."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones y 1 baño. El texto sitúa la vivienda habitable en una planta de 119 m²."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 1 h 32 min en coche de Madrid a Anguita. Aguilar de Anguita es pedanía; no hay cifra propia."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Bien. El texto dice que se puede disfrutar desde el primer día, con cocina equipada y calefacción de gasóleo. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Finca rústica en la pedanía de Aguilar de Anguita, con acceso asfaltado anunciado hasta la puerta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma calefacción central de gasóleo; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191656793",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/anguita/calefaccion-parking-jardin-amueblado/191656793/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "pisos",
+      "provider": "Pisos.com",
+      "external_id": "70082254518_106400",
+      "url": "https://www.pisos.com/comprar/chalet-aguilar_de_anguita-70082254518_106400/",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma finca identificada por municipio, precio, parcela, habitaciones y descripción coincidentes."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "800002612",
+      "url": "https://api-features.ign.es/collections/nuc/items/800002612?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Anguita, no de la pedanía ni de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Anguita",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Anguita: 1 h 32 min. Sin tramo final a la pedanía."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 99000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa y Pisos.com; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Finca rústica anunciada en Aguilar de Anguita, pedanía de Anguita, con 1.336 m², uso desde el primer día y calefacción de gasóleo. Precio preferido. Un solo baño; bajo cubierta y bodega no están acondicionados como vivienda.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Parcela de 1.336 m², cerca del rango orientativo",
+    "Uso actual anunciado y calefacción de gasóleo",
+    "Viaje estimado al municipio inferior a 2 h"
+  ],
+  "concerns": [
+    "Un solo baño",
+    "Bajo cubierta de 164 m² y bodega de 119 m² no acondicionados como vivienda",
+    "Construcción auxiliar sin cubierta",
+    "Uso residencial catastral es afirmación del anunciante; finca rústica pendiente de comprobar",
+    "Algunas fotos pueden ser recreaciones virtuales, según el anuncio"
+  ],
+  "next_checks": [
+    "Confirmar que la planta de 119 m² sirve ahora para un fin de semana",
+    "Comprobar régimen de finca rústica y uso residencial",
+    "Aclarar agua, acceso invernal y estado real"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 39,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/a2fcc054-cee7-483e-85d0-162c18f852b9?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/a2fcc054-cee7-483e-85d0-162c18f852b9?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/be2fe623-b97b-4329-a05d-f020305430a0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6b640209-cecd-4a98-9316-31c60f6a3b23?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b736170a-f2b0-4351-8966-22a8bb16ddc6?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b5b1fbd4-1c42-4a23-ba16-432e2a764d45?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/87446665-1ca4-4358-9bba-7847f70c8359?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/28edcd7d-f7d0-4773-b1ee-8749849daf57?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/983a2b36-4c83-46f9-8ac3-a8b1b94d91f5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/98548f45-877d-421e-ad6d-de07aa4b327d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8b525f18-eb9d-4eff-ba7b-6a914ff343a3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a74ea09a-4950-4b25-88e5-8f5230e027fd?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bbfdec70-d542-41e2-8070-4ba70fbbbf85?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/77a84d85-e8b6-4fae-97cf-411ce68a2a4c?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e7224111-47e2-4b23-9eb6-4df5b4bcc39d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e83179b5-22c0-4e11-bf4c-a197d93ca494?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/1b4a6ab8-e9aa-49ea-8cad-b7fb36ee12e4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/31befb86-c10a-4d62-ba22-439661323abe?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/df1b46fe-3a44-4786-8a41-e635391efaba?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/61dd4cb8-9148-48a1-bd6b-6687c500a403?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/68e333b3-7918-4732-8eca-f56a69898b2b?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/67675fee-9c85-42ad-a336-dd736985a49f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/23cd3dee-8547-4fd9-a9e9-2d376c795472?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a0d9ed43-5dff-4994-8522-820d68264132?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7a816399-d4ed-4ca1-8cdb-bc89a530bbfe?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5e0ce89b-2551-471a-9926-340c04845fdf?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/22123e4f-9949-44a9-8afb-566492c4823d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c011d0dd-d754-4f07-8da3-6be4a74d6060?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/222a89b0-f8c2-4acf-98a2-15a084bd09ca?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/914618b1-3ec1-4e44-9dea-3a72f0cb7da6?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6f194ee6-5b60-4c04-9f50-299c958bc643?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bbba67b2-a6e0-47b4-8c91-c3fdcb66e316?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/28c9ce19-c2fe-4f87-9277-ea6c4c15d8b5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/878bbadc-8e49-4341-b32e-e90a7e6202fe?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3a5da04a-fae5-4103-8826-d0b97c47b7d9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d92bdbea-0ce6-4196-b217-181b81490b02?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f7eae997-c189-4424-be78-ec59d00f8a14?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/acddb5ef-d0f7-49a8-ac30-2c47c9a496c2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4bc7ab34-dd87-403c-a5f9-df6326dd495d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/57789324-046b-43e0-8ee0-b9db718be4c9?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "pisos",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 40,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://fotos.imghs.net/xl-wp/1064/3230323631323233/304fb8ac-55fe-4263-874f-55f16202f666.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/appswm-wp/1064/3230323631323233/4157da8f-5284-4fc1-9eab-daecbbb34785.jpg",
+          "thumbnail": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/4157da8f-5284-4fc1-9eab-daecbbb34785.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/da5a7499-849a-496b-9d00-be77e3430ead.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/90d3dc66-bd0b-4168-b867-a9f4ab90bcf9.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/2ae5451f-a935-4025-a4e5-9507ede9c91e.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/467b2d57-60dc-4588-af53-adf14a047e34.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/5d55f015-0152-41fe-aee8-17ed8fa155f5.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/fda8b0ed-f53c-48fd-89bc-3d61c37332a4.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/2cd11dc2-9553-477c-8b01-1a708b3e65d2.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/81251aa5-3d22-4e82-92ac-fa247ad24435.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/c2a9de94-e620-43d1-a011-3b1a8a9fc587.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/719f327b-de36-4350-864f-e0d95c9776cc.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/b70a4685-a24b-4d83-b76d-f9f427f1eaf5.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/0f545352-5e66-4877-96d8-e06c5828cc82.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/c37684aa-c244-4443-a97c-bd7d49b3da70.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/9e8dbb11-8d33-49b2-8fb2-a1190ad3d660.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/774b2a2a-ab58-4ee4-a2b4-6b3e2dc3c710.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/bd937f81-96ce-4604-8d06-5377bdebd97a.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/f762c63f-aa93-48b4-a5cb-d7c80063004f.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/859cb252-7ab9-4750-aa2d-e6838e184ed4.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/22defda2-ee75-429d-8160-ff342a467a35.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/b14a8706-5ef6-459d-94a4-bb5703919dc0.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/8bea9a00-68d4-460a-b6f1-8ea2d1be2004.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/cefed1d6-c919-4b2e-9daa-8d06db71e176.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/43d4b33d-817a-4b4b-bf0e-9e9a2d40e595.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/f5b7f4ff-6822-47d0-9164-a629e454f94b.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/222cbe9b-f90b-49aa-8ede-3e4f82f1547f.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/27192f60-0bfe-406d-aa11-99cd77a3db44.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/520108d5-2a91-4331-b7fc-63a1386d501b.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/7af09f11-c045-4bc8-88c5-979af643b60e.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/2d93ddb6-549b-4854-8251-96872fbd6a07.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/99976a6c-6dfb-4fdf-8e39-2e60baf56509.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/2e43422d-91d9-4f5a-8370-fa6ed6342401.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/4d4fd63b-ff85-444e-86a5-79d7da147892.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/6127d10b-20c3-4a29-9b90-c32fe7974e7e.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/1ff7630c-4232-4bfb-96e1-c7a96f9bd71a.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/01b3e98e-af3a-42be-9008-c8be1820c9d9.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/47d3cb2b-0232-4a2b-85e9-f56b0d73faf6.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/ea996efa-d5b8-4b1a-acc0-0b31463bc8d8.jpg"
+        },
+        {
+          "url": "https://fotos.imghs.net/fchm-wp/1064/3230323631323233/c9c6dcfd-c18e-4687-8015-b5c0ca9aa046.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Pisos.com comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

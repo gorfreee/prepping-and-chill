@@ -1,0 +1,251 @@
+{
+  "id": "fotocasa-191673651",
+  "reference": "PC-032",
+  "title": "Casa en una planta con parcela de 955 m² en Cariñena",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Cariñena",
+    "province": "Zaragoza",
+    "area": "Campo de Cariñena",
+    "lat": 41.33746469,
+    "lon": -1.224472191,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 162000,
+    "land_m2": 955,
+    "built_m2": 174,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 175,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 162.000 €. Por encima del rango preferido y bajo el techo."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "El texto indica parcela de 955 m². La ficha estructurada no publica superficie de terreno."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 174 m². El texto dice casa de 100 m² más garaje de 30 m², total 130 m². Se conserva la cifra de ficha y se anota la contradicción."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha y texto indican 3 dormitorios y 1 baño."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 2 h 55 min en coche de Madrid a Cariñena."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien, amueblada, calefacción de gasóleo. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa con parcela anunciada en Cariñena. No se publica la vía exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "Ficha indica calefacción de gasóleo; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191673651",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/carinena/calefaccion-parking-jardin-trastero-amueblado/191673651/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003461",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003461?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Cariñena, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cari%C3%B1ena",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 55 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 162000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa en una planta anunciada en Cariñena, en muy buen estado, con parcela de 955 m² y calefacción de gasóleo. Precio por encima del rango preferido. Superficie construida contradictoria y un solo baño.",
+  "strengths": [
+    "Estado anunciado Muy bien y amueblada",
+    "Parcela de 955 m², usable para huerto según el texto",
+    "Calefacción de gasóleo",
+    "Casa en una planta"
+  ],
+  "concerns": [
+    "Precio por encima del rango preferido de 130.000 €",
+    "Superficie construida contradictoria: 174 m² en ficha y 130 m² en el texto",
+    "Un solo baño",
+    "Parcela por debajo de 1.500 m²",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Aclarar superficie construida real",
+    "Confirmar uso actual y estado de la parcela",
+    "Comprobar agua, acceso y coste total"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 34,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/b0e86afa-6c9f-4442-b134-748b066edefa?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/b0e86afa-6c9f-4442-b134-748b066edefa?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/216affb1-e605-43a4-bb9c-c657e1bfcd61?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/1de32c31-9ff9-4bd1-9ebc-0871037a79a7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8ab8e9b3-758f-4d83-88ef-ffb2825c5191?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cab7275e-2340-4e63-a0bd-b5b4d2c5c82f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0e09f5fc-0e43-4df7-add9-c290cfc01707?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/26678cc4-0b56-482b-9c0e-6cd18fdaa2a3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c5eb9a32-9ca0-4923-8e8a-5a052b630570?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9dcfd68e-8df6-4880-807e-f3520583fd6d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e1d4c715-0c5f-41a1-a848-040495a124e5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bab40e0a-8c56-4876-a2c9-18653638520e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/dc6ab6cd-df3a-4e9b-b2b9-8c9310839417?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b1dd027d-544c-4b2e-baa6-790645507d5a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/731151c0-3719-4d78-8a35-1007de19c3c1?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6d7fcc85-11c7-474d-b819-2430576324f0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f43a767e-4afe-4d74-949e-03214af59d18?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7cbe07e3-3f1f-4bc7-b574-b1631636a991?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/374499bf-0c4f-46d7-b0e3-7dda6f1e81ce?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ca35b1f4-c40c-4e42-9bc3-dd2a0591b656?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f5c57e09-bf60-4a77-955b-d42f784ad3cf?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d250df5f-c935-4991-b811-933f046941aa?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/50daca44-49c9-46c6-bac9-9ee093debc7f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/85469fad-4459-4fe5-a6c1-9627e811d602?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f933df1b-c072-40d0-818c-6107561263a4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/599b5f61-b061-43ba-9d8b-a0861dc7c907?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e95b3573-8d2e-4798-bdf0-29ac3cdd4517?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5a07421b-0fdc-400b-b09d-ee769dfdbf69?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/dcd32a2a-dcab-4f3f-bdb8-344e6c46c631?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c1b1f086-972b-42ec-8c4c-b746e21e8190?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fb9da63b-ca98-4c0d-a8a0-523584411090?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2b6d5c3c-e8f8-4ac8-bfd6-60c84143c4bf?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b4190f52-bd6c-4922-b7ab-037eba165b19?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9eb4ba72-0049-4b1a-981d-9b8ec163134f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/15b5f327-768b-4e49-baa4-4d568bc21274?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

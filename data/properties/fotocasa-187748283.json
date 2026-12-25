@@ -1,0 +1,197 @@
+{
+  "id": "fotocasa-187748283",
+  "reference": "PC-036",
+  "title": "Casa para entrar a vivir en Vera de Moncayo",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Vera de Moncayo",
+    "province": "Zaragoza",
+    "area": "Somontano del Moncayo",
+    "lat": 41.82447673,
+    "lon": -1.687697636,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 65000,
+    "land_m2": 200,
+    "built_m2": 230,
+    "bedrooms": 5,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 204,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 65.000 €. El anexo opcional de 30.000 € no se suma al precio de la casa."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica terreno de 200 m². Por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 230 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 5 dormitorios y 2 baños. El texto menciona un baño; se conserva la cifra de ficha y se anota la diferencia."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 3 h 24 min en coche de Madrid a Vera de Moncayo."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien. El texto dice para entrar a vivir, tejado reformado y calefacción de gasoil. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa de pueblo con patio y terraza. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma calefacción de gasoil; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "187748283",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/vera-de-moncayo/calefaccion-terraza-patio/187748283/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003431",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003431?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Vera de Moncayo, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Vera-de-Moncayo",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 3 h 24 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 65000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada para entrar a vivir en Vera de Moncayo, con calefacción de gasoil, 230 m² y precio preferido. Terreno de 200 m². Viaje entre 3 y 4 h. Alerta de terreno visible.",
+  "strengths": [
+    "Uso actual anunciado: entrar a vivir",
+    "Calefacción de gasoil y tejado reformado",
+    "Precio anunciado dentro del rango preferido",
+    "230 m² y 5 dormitorios"
+  ],
+  "concerns": [
+    "Terreno de 200 m², por debajo de 500 m² y sin parcela de cultivo",
+    "Viaje estimado de 204 min, entre 3 y 4 h",
+    "Baños: ficha 2, texto menciona un baño",
+    "Casa de pueblo, no finca",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Valorar si el terreno limitado encaja",
+    "Aclarar número de baños",
+    "Comprobar agua, acceso y confort de invierno"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 16,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/f99b509e-dcbe-4460-89c4-4df0f6c31cb6?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/f99b509e-dcbe-4460-89c4-4df0f6c31cb6?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/16ceb09a-f0aa-4a25-a6c4-42da687dc99b?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c8b5e053-251c-4eb7-9692-85e0250f1162?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9a393f86-6ee4-4eec-91d9-993cf0aaca1e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9720bd0e-c104-478e-9928-fc910f9162ca?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/529590fb-ba8d-4bc9-933f-3fc214ba60d0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/502b2994-ea29-45a7-9de6-11f2edbadf9b?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a777e27b-af89-4ac5-8b38-0806f631019f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b4f6bffe-b5d0-4741-b487-1a75a1db3252?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/eb727564-c37a-4daa-9cb3-b67b3259b603?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4403ce90-19d3-43c2-a313-dbb4b956aeec?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/66d31687-d0e5-4151-8763-74921ec3fabe?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/651ea8e5-54b6-466e-a36e-306a92258084?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ad8776ac-b2fd-4f8a-be49-fb21adc370b4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7ce929ce-3fcf-43c6-a7be-a0f1be14fdad?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f50b5ac4-5218-4ff8-8ead-334cff4e9242?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

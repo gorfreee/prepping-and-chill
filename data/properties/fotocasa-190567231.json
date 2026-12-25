@@ -1,0 +1,175 @@
+{
+  "id": "fotocasa-190567231",
+  "reference": "PC-038",
+  "title": "Casa independiente con calefacción en Fuendejalón",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Fuendejalón",
+    "province": "Zaragoza",
+    "area": "Campo de Borja",
+    "lat": 41.76093642,
+    "lon": -1.472556813,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 78000,
+    "land_m2": 124,
+    "built_m2": 243,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 187,
+    "services_minutes": null,
+    "dwelling": "minor_renovation",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha de Fotocasa muestra 78.000 €. Idealista muestra el mismo precio."
+    },
+    "land_m2": {
+      "source": "idealista",
+      "note": "Idealista indica parcela de 124 m². Fotocasa no publica terreno. Por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 243 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 dormitorios y 2 baños."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Se reutiliza el tiempo del catálogo a Fuendejalón: 187 min."
+    },
+    "dwelling": {
+      "source": "idealista",
+      "note": "Idealista indica buen estado y calefacción de gasóleo. Fotocasa y el texto describen buhardilla sin arreglar. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en una calle principal del pueblo, según el texto. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma calefacción a gasóleo; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "190567231",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/fuendejalon/calefaccion-parking-terraza-trastero/190567231/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "idealista",
+      "provider": "Idealista",
+      "external_id": "113252778",
+      "url": "https://www.idealista.com/inmueble/113252778/",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Misma casa identificada por municipio, precio, 243 m², 4 habitaciones, 2 baños y calefacción de gasóleo."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003459",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003459?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Fuendejalón, no de la propiedad. Reutilizadas del catálogo."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Fuendejal%C3%B3n",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Fuendejalón, reutilizado del catálogo: 187 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 78000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Fichas individuales abiertas en Fotocasa e Idealista; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa independiente anunciada en Fuendejalón, distinta de PC-025, con 243 m², calefacción de gasóleo y precio preferido. Idealista indica buen estado y parcela de 124 m². La buhardilla está sin arreglar. Alerta de terreno visible.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Calefacción de gasóleo",
+    "4 dormitorios y 2 baños",
+    "Buen estado anunciado en Idealista"
+  ],
+  "concerns": [
+    "Parcela de 124 m², por debajo de 500 m²",
+    "Buhardilla sin arreglar; Idealista dice 60 m² y Fotocasa unos 90 m²",
+    "Fotocasa no declara estado estructurado",
+    "Viaje estimado de 187 min",
+    "Casa de pueblo, no finca"
+  ],
+  "next_checks": [
+    "Confirmar que las plantas habitables sirven ahora",
+    "Aclarar superficie de buhardilla y parcela",
+    "Comprobar agua y acceso"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 1,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/anuncio/2026/08/27/190567231/4994734031.jpg?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/anuncio/2026/08/27/190567231/4994734031.jpg?rule=web_948x542_ar"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "idealista",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": null,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-M-L/0/id.pro.es.image.master/a8/41/34/1498594607.jpg"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

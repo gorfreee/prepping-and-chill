@@ -1,0 +1,190 @@
+{
+  "id": "fotocasa-183914080",
+  "reference": "PC-033",
+  "title": "Casa de pueblo con solar de 734 m² en Candilichera",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Candilichera",
+    "province": "Soria",
+    "area": "Campo de Gómara / Soria",
+    "lat": 41.70409477,
+    "lon": -2.301198748,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 121000,
+    "land_m2": 734,
+    "built_m2": 252,
+    "bedrooms": 7,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 162,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 121.000 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica solar de 734 m². El texto añade patio-jardín de 432 m², que no se suma aparte."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 252 m². El texto reparte 126 m² en planta baja, 126 m² en primera y 94 m² de buhardilla."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 7 habitaciones y 1 baño."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 2 h 42 min en coche de Madrid a Candilichera."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Bien y amueblada. El texto describe una casa de pueblo en tres plantas. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa de pueblo con solar y patio-jardín. No se publica dirección exacta."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "183914080",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/candilichera/parking-amueblado/183914080/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "700003546",
+      "url": "https://api-features.ign.es/collections/nuc/items/700003546?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Candilichera, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Candilichera",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 42 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 121000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada en Candilichera, en buen estado y amueblada, con solar de 734 m² y patio-jardín. Precio preferido. Calefacción de vivienda no detallada y un solo baño.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Solar de 734 m² y patio-jardín anunciado",
+    "Estado Bien y amueblada",
+    "Casa amplia, 7 habitaciones"
+  ],
+  "concerns": [
+    "Calefacción de la vivienda no detallada",
+    "Un solo baño",
+    "Terreno por debajo de 1.500 m²",
+    "Tipología de ficha: casa de pueblo / countryhouse",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Confirmar calefacción y confort de invierno",
+    "Medir patio y solar usables",
+    "Comprobar agua, acceso y uso residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 15,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/1ddefa10-a8b4-43f1-b2d2-1179660fa2b8?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/1ddefa10-a8b4-43f1-b2d2-1179660fa2b8?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/79e7993d-d5e3-4983-8650-26961b329979?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4f820785-28dc-4bef-95a5-8847b8b1fa77?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ba032798-987a-4de4-976c-7850723f3ffb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d5e4200c-5e34-4faf-953c-e91f258a1d05?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f4b837f6-cee7-4882-9269-df95127cb8ee?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/536dd30e-dae6-49f1-bb55-816569b8a841?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/658a0fe4-25cb-4e89-9459-9edb7156fe79?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7611a9c1-dd0d-49db-ab0d-0559226b5a10?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/823b7740-975b-4b96-84fd-f8a90b2d5074?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/84fb57b1-2f4c-4ec6-b15a-427d2e0b6f63?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8334b3d9-939a-4795-a8d5-c8064f9090ca?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b3871210-d35c-49ef-b8d2-34391dd8a3a5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/148a94a9-4eed-4fe1-8622-5b14846e8f70?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b3371ac6-66d3-4edd-a313-dba51fbc4b06?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

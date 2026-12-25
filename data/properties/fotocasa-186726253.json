@@ -1,0 +1,160 @@
+{
+  "id": "fotocasa-186726253",
+  "reference": "PC-039",
+  "title": "Casa de pueblo reformada en Taroda",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Taroda",
+    "province": "Soria",
+    "area": "Alto Jalón",
+    "lat": 41.34764269,
+    "lon": -2.43392677,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 125000,
+    "land_m2": null,
+    "built_m2": 390,
+    "bedrooms": 6,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 115,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 125.000 €. Dentro del rango preferido."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 390 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 6 habitaciones y 2 baños. El texto dice 1 baño completo y un aseo."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 1 h 55 min en coche de Madrid a Taroda."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "El texto dice reformada, calefacción central y para entrar a vivir. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa de pueblo con patio interior. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma calefacción central; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "186726253",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/taroda/patio/186726253/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "700002096",
+      "url": "https://api-features.ign.es/collections/nuc/items/700002096?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Taroda, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Taroda",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 1 h 55 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 125000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada reformada en Taroda, con calefacción central, 390 m² y precio preferido. El terreno no está cuantificado. El anuncio admite también un proyecto de casa rural. Alerta de terreno visible.",
+  "strengths": [
+    "Uso actual anunciado: para entrar a vivir",
+    "Reformada y con calefacción central",
+    "Precio anunciado dentro del rango preferido",
+    "Viaje estimado inferior a 2 h",
+    "Casa amplia, 390 m²"
+  ],
+  "concerns": [
+    "Terreno no cuantificado; solo se menciona patio interior",
+    "Casa de pueblo, no finca",
+    "Posible uso como casa rural, no verificado como vivienda habitual",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Aclarar si hay parcela propia usable",
+    "Valorar si el patio encaja con el uso buscado",
+    "Comprobar agua, acceso y uso residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 5,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/9e07fa98-4091-498a-984c-9aeb34b23197?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/9e07fa98-4091-498a-984c-9aeb34b23197?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/dcfb4744-0342-4de8-9f17-9ef68911a82e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6e3ad4d9-af92-4ecc-a624-dea5084b4728?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5a7b2039-4e64-42b6-a0fe-c5878cd3fbd5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3b0165d9-1549-4ac6-a9cc-67f4d14969ad?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

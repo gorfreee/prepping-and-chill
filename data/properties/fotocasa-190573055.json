@@ -1,0 +1,259 @@
+{
+  "id": "fotocasa-190573055",
+  "reference": "PC-029",
+  "title": "Casa con parcela de unos 1.920 m² en Torrijo de la Cañada",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Torrijo de la Cañada",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.47329683,
+    "lon": -1.875955017,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 95000,
+    "land_m2": 1920,
+    "built_m2": 111,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 156,
+    "services_minutes": null,
+    "dwelling": "renovation_unknown",
+    "setting": "edge",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 95.000 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica terreno de 1.920 m²; el texto habla de unos 1.920 m². No se ha medido la parte cultivable."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 111 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha y texto indican 2 dormitorios y 1 baño."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio publica 2 h 36 min en coche de Madrid a Torrijo de la Cañada. No es tiempo puerta a puerta."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "La ficha no declara Estado. El texto describe salón, cocina, baño, dos dormitorios, aire acondicionado, bomba de calor y estufa de pellets. No acredita habitabilidad legal."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en el centro del terreno, anunciada en una zona alta del municipio. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma aire acondicionado, bomba de calor y estufa de pellets; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "190573055",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/torrijo-de-la-canada/parking-jardin-terraza-trastero/190573055/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "IGN API Features",
+      "external_id": "200003231",
+      "url": "https://api-features.ign.es/collections/nuc/items/200003231?f=html",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del núcleo de Torrijo de la Cañada, no de la propiedad."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Torrijo-de-la-Ca%C3%B1ada",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 36 min."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 95000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de 111 m² anunciada en el centro de un terreno de unos 1.920 m² en Torrijo de la Cañada, con calefacción descrita y precio preferido. El estado de conservación no figura en la ficha y la casa es pequeña para estancias largas.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Parcela anunciada cercana a 2.000 m²",
+    "Calefacción y cocina descritas",
+    "Viaje estimado inferior a 3 h"
+  ],
+  "concerns": [
+    "Estado de conservación no declarado en la ficha",
+    "Solo 2 dormitorios y 1 baño",
+    "La parte cultivable del terreno no está cuantificada",
+    "Agua, legalidad y acceso no comprobados"
+  ],
+  "next_checks": [
+    "Confirmar estado real y si sirve ahora para un fin de semana",
+    "Medir terreno usable para huerto",
+    "Comprobar agua, acceso y uso residencial"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 37,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/01041fb7-7f72-425d-95b4-4cec7663e95b?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/01041fb7-7f72-425d-95b4-4cec7663e95b?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e1cf03c2-fb26-4897-8bb1-83739462ba5a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b0c161d0-5c0b-4102-96f4-ee7c5f249c1c?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4d73d888-c370-402a-a20a-db680cdf9922?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c7d137bf-4ade-4442-aab5-93639e47703f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4d21d69d-c713-4caf-b66b-cc58975cd2b4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7eba1d52-aec1-466b-aa39-ff52e776c6bd?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/556dc42f-8d44-4117-b204-e5d5dac205a4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/14eae08c-5fa6-4d81-810b-339cf54a96f2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/42bcf9ae-9916-432c-b5d2-ecc57142323f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/df808133-73df-4a4e-b3c6-db6d471f70b8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6cb16dd1-1fea-403e-a735-b29282911dbb?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/377f1059-2dd5-4f23-9bd7-59f80b2eb14a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/520035dd-a8e5-4acd-b1e7-d58acbf4ede4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/104bc8c5-b2d3-484e-86c6-91c14ec0319a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/863851f7-6960-4302-82dd-a8ef6848db06?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/fcde09ef-6885-4c21-9bc1-e5a8d403145e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d5f5746a-35ca-45b3-81e0-432d8fdfc5ac?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/af9b2840-8582-44ad-978c-ee7fe26b5b0a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9b858b0a-10bd-4b8f-9fc8-4363594a4876?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6ca2c019-bc4a-44fe-8e19-4c16951a2f02?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/874cfc73-e30b-47aa-8f6b-6b602ad19845?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9196325a-5ad3-4059-9be1-f068b9584e28?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/8168292b-1fab-4c64-afb2-11a4b6cbf2e1?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/95ec14c4-7751-4974-a5d9-7873555fff68?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/35a50165-aceb-4c08-b3fe-cb929b817438?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/25d34469-3da3-461e-b205-f2c6c1b6a301?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b71c8349-c599-4f9d-ac95-26a904bb04b2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a1897279-ebb0-4f52-bad0-2cd8ae27d0ab?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/14a2c4af-1763-4a04-9ed6-647b60d4238a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/77a0ad02-862f-4b36-86b0-c598c78e6557?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d6752fa8-4eff-4f1b-af0a-993deadb2186?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/74c49ba1-b6fc-468c-8432-19f0c0e5e54a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/925158ad-985d-42c4-9def-01d675123fa9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/2d96a728-4a78-4b70-ae66-be2daa030273?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/638b5a30-b953-4b93-89ec-c48791ca3da3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d4dd27b4-2481-48bf-848c-a5399740915f?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}

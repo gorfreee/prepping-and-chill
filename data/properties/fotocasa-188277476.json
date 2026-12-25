@@ -1,0 +1,259 @@
+{
+  "id": "fotocasa-188277476",
+  "reference": "PC-035",
+  "title": "Casa para entrar a vivir en Huérmeda, Calatayud",
+  "first_seen": "2026-12-25",
+  "last_reviewed": "2026-12-25",
+  "status": "listed",
+  "location": {
+    "municipality": "Calatayud",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.354153,
+    "lon": -1.6433506,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 64250,
+    "land_m2": 125,
+    "built_m2": 173,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 140,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "town",
+    "water": null,
+    "energy": "grid",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Ficha individual muestra 64.250 €. Dentro del rango preferido."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Ficha indica terreno de 125 m². Muy por debajo de 500 m²."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "Ficha indica 173 m² construidos."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha indica 4 habitaciones y 1 baño."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Se reutiliza el tiempo del catálogo a Calatayud: 140 min. Huérmeda es pedanía; no hay cifra propia."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado Muy bien. El texto dice casa para entrar a vivir, con calefacción de gasóleo y splits. No acredita legalidad."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "Casa en la pedanía de Huérmeda. No se publica dirección exacta."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El texto afirma calefacción de gasóleo y splits de aire; no verificado."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "188277476",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/calatayud/aire-acondicionado-calefaccion-terraza-no-amueblado/188277476/d",
+      "checked_at": "2026-12-25",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/84829",
+      "checked_at": "2026-12-25",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio de Calatayud, no de la pedanía ni de la propiedad. Reutilizadas del catálogo."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/s/Madrid/Calatayud",
+      "checked_at": "2026-12-25",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid a Calatayud, reutilizado del catálogo: 140 min. Sin tramo final a Huérmeda."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-25",
+      "price_eur": 64250,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-25",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    }
+  ],
+  "summary": "Casa de pueblo anunciada para entrar a vivir en Huérmeda, pedanía de Calatayud, con calefacción de gasóleo y precio preferido. Parcela de 125 m², insuficiente para cultivo. Alerta de terreno visible.",
+  "strengths": [
+    "Uso actual anunciado: entrar a vivir",
+    "Calefacción de gasóleo y splits",
+    "Precio anunciado dentro del rango preferido",
+    "173 m² y 4 habitaciones"
+  ],
+  "concerns": [
+    "Parcela de 125 m², muy por debajo de 500 m² y sin terreno de cultivo",
+    "Un solo baño",
+    "Casa de pueblo, no finca",
+    "Agua y legalidad no comprobados"
+  ],
+  "next_checks": [
+    "Valorar si el terreno limitado encaja con el uso buscado",
+    "Confirmar estado real",
+    "Comprobar agua y acceso"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-25",
+      "status": "embedded",
+      "count": 37,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/204ba693-ef34-42ab-b6f6-ca2bc86e7326?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/204ba693-ef34-42ab-b6f6-ca2bc86e7326?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/882319cf-34bf-444c-93da-faa013c65e3d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/5ee866cd-7c11-4d8e-8460-0b46035078a9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/63793a32-cf37-4f55-a7da-4545a90a1bdc?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/21b37d69-b371-4a34-81aa-06d01fa362f3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f57ebb0e-ce2c-4435-98f0-a46956d62e63?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/88cf6b83-a170-420b-98b1-f4358d21bce4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4bbfa78e-36da-49cc-8660-b3a5e8498d49?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6a9e300f-79d1-468d-9386-3ee5301438c0?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4c73c6ad-3aa4-4f06-8770-5bb16abb701d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3c09e6aa-e76f-485d-b67f-25ab96fa8c60?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/238886df-b26d-419d-8f80-c1038f1de626?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/b673d94d-3047-4dec-a38b-55e216c9ea5d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/cd34bc9f-0936-4cf8-9366-8ac650ccef5f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a603e049-dc56-4484-920f-1d1877d1d1d9?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/594a3796-2218-4d2d-b9ac-bf8693a1023d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/42bc9804-c354-403b-9dea-9ce8bb329a10?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a71b20d3-0965-405c-8d89-3ca88341d37d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3a7d6dc6-217c-49ad-8f30-2a55ec7a51e4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/4f376702-0de6-4144-b4fa-36427bbba3e5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ee6686d3-05fb-4764-bd94-116333529f72?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/90c69616-dfdd-41d9-94e9-82c5005a09e2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6a1b1b7d-5ca4-4c0f-88c2-fb071ff9e1a1?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6ac13a08-15c9-40fc-acc2-9a0d5fd86c16?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/26a049d9-cc88-4767-b36a-71dec1090c85?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a85d9cf8-00ed-4d6c-b9ea-43e811ec5e51?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/faea6362-314b-48e7-a83d-88582832ab28?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0023f915-2832-4fe4-8a76-7d81736c58a2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d9da3ea1-b488-4a7c-ae66-6075655590f8?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/174e683b-5b4c-4826-9413-210f136b1cee?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6f058f34-e1aa-4412-bf4c-104dd958d506?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3cc11e4f-aa2e-4473-9d53-9f177ff710c7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/42e59ebe-3212-428e-9ffd-b6bad0dec4f1?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9858940b-0ba2-4118-b4c1-cdd6b4b5eae4?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c7405d14-68dd-4754-bf2d-8ba4be7eda76?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7fbc3dbc-a9ed-44dc-a05b-5380c5570fb5?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/bcb99264-91ce-445f-95e0-69c13072f567?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    }
+  ]
+}
