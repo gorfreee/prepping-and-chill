@@ -24,6 +24,34 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_photo_fit(page):
+    """The fitted media and controls must stay within the visible dialog."""
+    expect(page.locator("#photoZoom")).to_be_enabled()
+    assert page.locator("#photoStage img").evaluate("""img => {
+        const stage = img.parentElement, main = stage.parentElement;
+        const bounds = node => node.getBoundingClientRect();
+        const inside = (a,b) => a.top >= b.top-1 && a.left >= b.left-1 &&
+            a.bottom <= b.bottom+1 && a.right <= b.right+1;
+        const i = bounds(img), s = bounds(stage), m = bounds(main);
+        const footer = bounds(document.querySelector(".photo-viewer-foot"));
+        const heading = bounds(document.querySelector(".photo-viewer-top"));
+        return img.naturalWidth > 0 && img.naturalHeight > 0 &&
+            i.width > 0 && i.height > 0 && inside(i,s) && inside(s,m) &&
+            getComputedStyle(img).objectFit === "contain" &&
+            Math.abs(i.width-s.width) <= 1 && Math.abs(i.height-s.height) <= 1 &&
+            stage.scrollWidth <= stage.clientWidth+1 && stage.scrollHeight <= stage.clientHeight+1 &&
+            m.top >= heading.bottom-1 && m.bottom <= footer.top+1 &&
+            footer.bottom <= innerHeight+1 && heading.top >= -1;
+    }"""), "Full-resolution photo must fit without clipping in the remaining viewport"
+    if page.viewport_size["width"] > 700:
+        assert page.locator("#photoStage").evaluate("""stage => {
+            const s=stage.getBoundingClientRect(), left=document.querySelector("#photoPrev"),
+                  right=document.querySelector("#photoNext");
+            return left.hidden || (left.getBoundingClientRect().right <= s.left &&
+                right.getBoundingClientRect().left >= s.right);
+        }"""), "Desktop arrows must stay outside the image viewport"
+
+
 def check(page, catalog, url, width):
     properties = catalog["properties"]
     assert len(properties) >= 2, "Smoke test needs at least two records"
@@ -32,14 +60,18 @@ def check(page, catalog, url, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("request", lambda req: external.append(req.url) if req.url.startswith("https://") else None)
     # Deterministic fixtures; no dependence on live CDNs during CI.
-    photos = {i[k] for p in properties for g in p.get("photo_galleries", [])
-              for i in g["images"] for k in ("url", "thumbnail") if k in i}
+    # Landscape photos, long portraits and panoramic floor plans must all fit.
+    dimensions = [(1920,1080), (900,1800), (3200,900)]
+    photos = {i[k]: dimensions[index % len(dimensions)]
+              for p in properties for g in p.get("photo_galleries", [])
+              for index,i in enumerate(g["images"]) for k in ("url", "thumbnail") if k in i}
     covers = {g["images"][0].get("thumbnail", g["images"][0]["url"])
               for p in properties for g in p.get("photo_galleries", []) if g["images"]}
     def remote(route):
         if route.request.url in photos:
+            w,h=photos[route.request.url]
             route.fulfill(status=200, content_type="image/svg+xml",
-                          body='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#758f76"/></svg>')
+                          body=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="#758f76"/><rect x="4" y="4" width="{w-8}" height="{h-8}" fill="none" stroke="#fff" stroke-width="8"/></svg>')
         else:
             route.abort()
     page.route("https://**/*", remote)
@@ -74,21 +106,51 @@ def check(page, catalog, url, width):
         expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^1 / \d+$"))
         visual.locator(".gallery-card .gallery-next").click()
         expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^2 / \d+$"))
-        visual.locator(".gallery-expand").click()
+        # Clicking the image itself (not just the expand control) opens the viewer.
+        visual.locator(".gallery-card img").click()
         expect(page.locator("#photoViewer")).to_be_visible()
         expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^2 / \d+$"))
+        check_photo_fit(page)
         # Advancing within the same window retains its thumbnail DOM (and requests).
         thumb = page.locator("#photoThumbs button").first.element_handle()
         page.keyboard.press("ArrowRight")
         expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^3 / \d+$"))
         assert thumb.evaluate("(node) => node.isConnected"), "Thumbnail strip recreated on slide change"
         assert page.locator("#photoThumbs button").count() <= 7
+        check_photo_fit(page)
+        if width > 700:
+            original_viewport=page.viewport_size
+            page.set_viewport_size({"width":width,"height":600})
+            check_photo_fit(page)
+            page.set_viewport_size(original_viewport)
+            check_photo_fit(page)
         page.click("#photoZoom")
         expect(page.locator("#photoStage")).to_have_class(re.compile("zoomed"))
+        assert page.locator("#photoStage img").evaluate("""img => {
+            const s=img.parentElement, b=img.getBoundingClientRect();
+            const scale=Math.min(s.offsetWidth/img.naturalWidth,s.offsetHeight/img.naturalHeight);
+            return Math.abs(b.width-2*scale*img.naturalWidth)<=1 &&
+                Math.abs(b.height-2*scale*img.naturalHeight)<=1 &&
+                (s.scrollWidth>s.clientWidth || s.scrollHeight>s.clientHeight);
+        }"""), "Zoom should double the fitted image without distorting its aspect ratio"
         page.click("#photoZoom")
+        check_photo_fit(page)
         assert page.evaluate("document.querySelector('#photoViewer').scrollWidth <= innerWidth")
         page.screenshot(path=OUTPUT / f"gallery-{width}.png")
         page.keyboard.press("Escape")
+        expect(page.locator("#photoViewer")).to_be_hidden()
+        expect(visual.locator(".gallery-expand")).to_be_focused()
+        expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^3 / \d+$"))
+        visual.locator(".gallery-expand").click()
+        check_photo_fit(page)
+        expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^3 / \d+$"))
+        if page.locator("#photoPropertyNext").is_enabled():
+            page.click("#photoPropertyNext")
+            check_photo_fit(page)
+            page.click("#photoPropertyPrev")
+            check_photo_fit(page)
+            expect(page.locator("#photoPosition")).to_have_text(re.compile(r"^3 / \d+$"))
+        page.click("#closePhotos")
         expect(page.locator("#photoViewer")).to_be_hidden()
         page.click("#galleryMode")
         expect(page.locator(".gallery-card")).to_have_count(0)
@@ -154,6 +216,12 @@ def check(page, catalog, url, width):
     expect(page.locator("#compare thead th")).to_have_count(3)
     expect(page.locator("#compare thead .property-ref")).to_have_count(2)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflow at {width}px"
+    compare_photo=page.locator("#compare .gallery-cover-button").first
+    if compare_photo.count():
+        compare_photo.click()
+        check_photo_fit(page)
+        page.click("#closePhotos")
+        expect(page.locator("#photoViewer")).to_be_hidden()
     if width == 390:
         assert page.locator(".compare-scroll").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Two properties should fit at 390px"
         page.screenshot(path=OUTPUT / "compare-dark-390.png")
@@ -173,6 +241,13 @@ def check(page, catalog, url, width):
     assert close_box["x"] > page.locator("#detailReference").bounding_box()["x"]
     expect(page.locator("#detailActions .primary")).to_be_in_viewport()
     expect(page.locator(".detail-fact")).to_have_count(len(catalog["fields"]))
+    detail_photo=page.locator("#detail .gallery-detail .gallery-expand").first
+    if detail_photo.count():
+        detail_photo.click()
+        check_photo_fit(page)
+        page.click("#closePhotos")
+        expect(page.locator("#detail")).to_be_visible()
+        expect(page.locator("#photoViewer")).to_be_hidden()
     if width == 390:
         page.screenshot(path=OUTPUT / "detail-dark-390.png")
     page.locator("#detailBody").evaluate("(el) => { el.scrollTop = el.scrollHeight }")
@@ -300,6 +375,12 @@ def check(page, catalog, url, width):
     expect(page.locator("#wideMap")).to_be_hidden()
     expect(page.locator("#catalogTools")).to_be_visible()
     page.locator(".custom-icon").first.click()
+    map_photo=page.locator(".map-popup button.gallery-compact").first
+    if map_photo.count():
+        map_photo.click()
+        check_photo_fit(page)
+        page.click("#closePhotos")
+        expect(page.locator("#photoViewer")).to_be_hidden()
     page.locator(".map-popup button").filter(has_text="PC-").first.click()
     page.click("#detail .surroundings summary")
     expect(page.locator("#detail .surroundings .geo-note").first).to_be_visible()
