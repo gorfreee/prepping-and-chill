@@ -40,7 +40,7 @@ Cada inmueble tiene una referencia pública permanente (p. ej. `PC-001`), visibl
 
 La web abre el listado por defecto, con vistas de mapa y comparación. El mapa se carga solo cuando se solicita; el tema y las propiedades seleccionadas se conservan localmente en el navegador (sin modificar los datos del repositorio).
 
-Las guías de Proyecto, Compra y normativa, y Autosuficiencia se leen directamente en la web. El build transforma los Markdown canónicos en páginas HTML internas; los tipos fiscales, ayudas y costes se mantienen en `data/knowledge/`. No se duplican documentos ni se editan los HTML generados.
+El menú superior derecho reúne Inmuebles, Proyecto, Compra y normativa, Autosuficiencia y el enlace al repositorio. Cada sección de guías tiene su propio índice y se lee directamente en la web. El build transforma los Markdown canónicos en páginas HTML internas; los tipos fiscales, ayudas y costes se mantienen en `data/knowledge/`. No se duplican documentos ni se editan los HTML generados.
 
 Las tarjetas muestran las galerías autorizadas enlazadas directamente a los portales. Puedes alternar la vista visual y compacta, abrir el visor a pantalla completa y navegar entre fotos e inmuebles. Consulta [fotografías y mantenimiento](docs/photos.md).
 

@@ -486,6 +486,31 @@ def check_knowledge(page, url, width):
     page.on("pageerror",lambda exc:errors.append(str(exc)))
     page.route("https://**/*",lambda route:route.abort())
     page.goto(url)
+    menu=page.locator(".project-menu")
+    toggle=menu.locator("summary")
+    links=menu.locator(".menu-sections a")
+    assert page.locator(".site-nav").count()==0, "Main navigation belongs only in the dropdown"
+    expect(page.locator("header [data-section]")).to_have_count(4)
+    expect(links).to_have_count(4)
+    expect(menu.locator("nav")).to_be_hidden()
+    assert page.locator("header [data-section]:visible").count()==0
+    toggle.focus()
+    page.keyboard.press("Enter")
+    expect(menu.locator("nav")).to_be_visible()
+    expect(links).to_have_text(["Inmuebles","Proyecto","Compra y normativa","Autosuficiencia"])
+    expect(menu.locator("a[aria-current]")).to_have_attribute("data-section","catalog")
+    assert menu.locator("nav").evaluate("""nav => {
+        const rect=nav.getBoundingClientRect();
+        return rect.left>=0 && rect.right<=innerWidth && rect.bottom<=innerHeight;
+    }"""), f"Menu overflow at {width}px"
+    page.screenshot(path=OUTPUT/f"menu-{width}.png")
+    page.keyboard.press("Escape")
+    expect(menu.locator("nav")).to_be_hidden()
+    expect(toggle).to_be_focused()
+    toggle.click()
+    page.locator(".brand").focus()
+    expect(menu.locator("nav")).to_be_hidden()
+    toggle.click()
     page.locator('[data-section="project"]').click()
     expect(page.locator("article h1")).to_be_visible()
     expect(page).to_have_url(re.compile(r"guia-vision.html$"))
@@ -495,6 +520,8 @@ def check_knowledge(page, url, width):
     expect(page).to_have_url(re.compile(r"guia-requirements.html$"))
     page.click("#theme")
     expect(page.locator("html")).to_have_attribute("data-theme","dark")
+    toggle.click()
+    expect(menu.locator("a[aria-current]")).to_have_attribute("data-section","project")
     page.locator('[data-section="purchase"]').click()
     expect(page.locator("html")).to_have_attribute("data-theme","dark")
     expect(page.locator('[data-section="purchase"]')).to_have_attribute("aria-current","page")
@@ -518,6 +545,8 @@ def check_knowledge(page, url, width):
     expect(page.locator("#itp")).to_have_text(re.compile(r"6[. ]?000"))
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=OUTPUT/f"purchase-{width}.png")
+    toggle.click()
+    expect(menu.locator("a[aria-current]")).to_have_attribute("data-section","purchase")
     page.locator('[data-section="autonomy"]').click()
     expect(page).to_have_url(re.compile(r"guia-autosuficiencia.html$"))
     page.goto(url+"guia-calculadoras.html")
@@ -533,6 +562,10 @@ def check_knowledge(page, url, width):
     page.locator(".project-menu summary").click()
     expect(page.locator(".repo-link svg")).to_be_visible()
     expect(page.locator(".repo-link")).to_have_attribute("href","https://github.com/gorfreee/prepping-and-chill")
+    expect(menu.locator("a[aria-current]")).to_have_attribute("data-section","autonomy")
+    page.locator('[data-section="catalog"]').click()
+    expect(page).to_have_url(url)
+    expect(menu.locator("nav")).to_be_hidden()
     assert not errors,errors
     print(f"UI OK · knowledge {width}px",flush=True)
 
