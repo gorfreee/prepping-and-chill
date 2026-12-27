@@ -159,7 +159,7 @@ h1,h2,h3,p { margin:0 }
 }
 .compare-toggle { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:8px 9px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:13px; font-weight:650; white-space:nowrap }
 .compare-toggle[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); border-color:var(--accent) }
-a[target="_blank"]:not(.card-source)::after,.doclinks a::after,.project-menu a:last-of-type::after,.compare-toggle::before {
+a[target="_blank"]:not(.card-source)::after,.compare-toggle::before {
   content:""; display:inline-block; width:15px; height:15px; background:currentColor; vertical-align:middle; flex:none;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
@@ -313,3 +313,16 @@ body:has(dialog[open]) { overflow:hidden }
 
 .panel-top button { white-space:nowrap; flex-shrink:0 }
 @media(max-width:360px) { .compare-note.pair { display:block } }
+
+
+/* Shared destinations, separate from the catalogue view controls. */
+.site-nav { display:flex; align-items:center; gap:4px; padding:0 clamp(16px,3vw,40px); max-width:1420px; margin:auto; }
+.site-nav a { display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--muted); text-decoration:none; padding:10px 14px; min-height:44px; font-size:14px; font-weight:650; border-bottom:2px solid transparent; white-space:nowrap; }
+.site-nav a:hover,.site-nav a[aria-current] { color:var(--accent); background:var(--accent-soft); border-radius:8px 8px 0 0; }
+.site-nav a[aria-current] { border-bottom-color:var(--accent); }
+.project-menu nav .repo-link { display:flex; align-items:center; gap:8px; border-top:1px solid var(--line); }
+@media(max-width:700px) {
+  .site-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; padding:0 6px; }
+  .site-nav a { white-space:normal; text-align:center; font-size:11px; line-height:1.15; padding:6px 2px; min-height:54px; flex-direction:column; gap:3px; }
+  .site-nav .icon { width:18px; height:18px; }
+}

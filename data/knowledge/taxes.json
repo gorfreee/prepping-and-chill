@@ -1,0 +1,13 @@
+{
+  "reviewed": "2026-12-27",
+  "year": 2026,
+  "scope": "Compra ordinaria de inmueble usado entre particulares, pleno dominio, segunda residencia. Tipos generales; no incluye beneficios especiales.",
+  "regions": [
+    {"id":"madrid","name":"Madrid","areas":"Madrid","bands":[[null,6]],"source":"https://www.comunidad.madrid/atencion-contribuyente/transmisiones-patrimoniales-onerosas"},
+    {"id":"clm","name":"Castilla-La Mancha","areas":"Guadalajara, norte de Cuenca","bands":[[null,9]],"source":"https://portaltributario.jccm.es/sites/portaltributario.castillalamancha.es/files/documentos/pdf/20260511/c-63-2026-itpajd-tpo.pdf"},
+    {"id":"cyl","name":"Castilla y León","areas":"Soria","bands":[[250000,8],[null,10]],"source":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf"},
+    {"id":"aragon","name":"Aragón","areas":"Zaragoza, Teruel, Huesca","bands":[[400000,8],[450000,8.5],[500000,9],[750000,9.5],[null,10]],"source":"https://www.aragon.es/-/transmisiones-patrimoniales-onerosas"},
+    {"id":"rioja","name":"La Rioja","areas":"La Rioja","bands":[[null,7]],"source":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf"},
+    {"id":"navarra","name":"Navarra","areas":"Sur de Navarra","bands":[[null,6]],"source":"https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-?print=true","note":"Reforma fiscal 2027 anunciada: verificar ley publicada y vigencia."}
+  ]
+}

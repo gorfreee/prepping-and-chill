@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - 'docs/**'
+      - 'AGENTS.md'
+      - 'data/knowledge/**'
+      - 'scripts/knowledge.py'
+      - 'requirements.txt'
       - 'data/properties/**'
       - 'schema/property.schema.json'
       - 'scripts/build.py'
@@ -12,6 +17,11 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'docs/**'
+      - 'AGENTS.md'
+      - 'data/knowledge/**'
+      - 'scripts/knowledge.py'
+      - 'requirements.txt'
       - 'data/properties/**'
       - 'schema/property.schema.json'
       - 'scripts/build.py'

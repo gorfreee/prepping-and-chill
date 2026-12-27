@@ -1,0 +1,171 @@
+{
+  "reviewed": "2026-12-27",
+  "entries": [
+    {
+      "title": "Kit emergencia básico",
+      "category": "Resiliencia",
+      "min": 150,
+      "max": 500,
+      "annual": "Reposición y rotación",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis"
+    },
+    {
+      "title": "Sensores, control y comunicaciones",
+      "category": "Infraestructura",
+      "min": 150,
+      "max": 800,
+      "annual": "Pilas y tarifa si aplica",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis"
+    },
+    {
+      "title": "Herramientas y repuestos básicos",
+      "category": "Infraestructura",
+      "min": 200,
+      "max": 800,
+      "annual": "Reparaciones / consumibles",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis"
+    },
+    {
+      "title": "Reserva/captación de agua básica",
+      "category": "Agua",
+      "min": 500,
+      "max": 2500,
+      "annual": "Limpieza, filtros y analítica",
+      "priority": "2",
+      "weekend": "Alta",
+      "basis": "Hipótesis, sin perforación ni obra mayor"
+    },
+    {
+      "title": "Huerto pequeño con riego automático",
+      "category": "Alimentación",
+      "min": 300,
+      "max": 1500,
+      "annual": "Semillas, agua, abonos",
+      "priority": "2",
+      "weekend": "Media",
+      "basis": "Hipótesis total; referencia de kit ~216 € para 100 m², sin huerto ni instalación",
+      "source": "https://www.bricodepot.es/kit-autom-atico-riego-por-goteo-para-jardin-hasta-100-m2-incluye-tuberia-y-7b336be5"
+    },
+    {
+      "title": "Frutales y protección inicial",
+      "category": "Alimentación",
+      "min": 300,
+      "max": 2000,
+      "annual": "Riego, poda y tratamientos",
+      "priority": "2",
+      "weekend": "Media",
+      "basis": "Hipótesis"
+    },
+    {
+      "title": "Solar ~5 kWp sin batería",
+      "category": "Energía",
+      "min": 5000,
+      "max": 8000,
+      "annual": "Revisión, limpieza; inversor a futuro",
+      "priority": "2",
+      "weekend": "Alta",
+      "basis": "Referencias comerciales 2026",
+      "source": "https://eniplenitude.es/blog/autoconsumo/precio-instalacion-placas-solares-cuanto-cuesta/"
+    },
+    {
+      "title": "Solar híbrida con batería",
+      "category": "Energía",
+      "min": 8000,
+      "max": 15000,
+      "annual": "Revisión y reposición futura de batería",
+      "priority": "2",
+      "weekend": "Alta",
+      "basis": "Referencias comerciales; alternativa a solar sin batería",
+      "source": "https://eniplenitude.es/blog/autoconsumo/precio-instalacion-placas-solares-cuanto-cuesta/"
+    },
+    {
+      "title": "Gallinero con equipamiento",
+      "category": "Alimentación",
+      "min": 300,
+      "max": 1500,
+      "annual": "Pienso, cama, veterinario, cuidador",
+      "priority": "3",
+      "weekend": "Baja sin cuidador",
+      "basis": "Hipótesis, permisos no incluidos"
+    },
+    {
+      "title": "Captación pluvial instalada (sistema mayor)",
+      "category": "Agua",
+      "min": 2500,
+      "max": 5000,
+      "annual": "Limpieza, bomba y filtros; 100–300 €/año como provisión",
+      "priority": "2",
+      "weekend": "Alta",
+      "basis": "Referencia comercial sept. 2026; alternativa al sistema básico",
+      "source": "https://www.habitissimo.es/presupuestos/instalar-deposito-agua-de-lluvia"
+    },
+    {
+      "title": "Saneamiento individual instalado",
+      "category": "Agua",
+      "min": 1000,
+      "max": 6000,
+      "annual": "Vaciado/revisión por gestor; según capacidad",
+      "priority": "0 si necesario",
+      "weekend": "Alta",
+      "basis": "Referencia comercial sept. 2026; permiso y solución técnica no incluidos necesariamente",
+      "source": "https://www.habitissimo.es/presupuestos/instalar-fosa-septica"
+    },
+    {
+      "title": "Estufa de leña y salida de humos",
+      "category": "Energía",
+      "min": 1550,
+      "max": 3200,
+      "annual": "Combustible y revisión profesional; consumo variable",
+      "priority": "1–2",
+      "weekend": "Alta con supervisión",
+      "basis": "Referencia comercial 2026; depende de recorrido, obra y permisos",
+      "source": "https://www.paratureforma.com/blog/calefaccion-iluminacion/como-instalar-una-estufa-de-lena/"
+    },
+    {
+      "title": "Reserva de agua potable y botiquín doméstico",
+      "category": "Resiliencia",
+      "min": 60,
+      "max": 200,
+      "annual": "Rotación y reposición; 20–80 € de provisión",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis; no añadir si ya incluidos en kit"
+    },
+    {
+      "title": "UPS / estación portátil para cargas críticas",
+      "category": "Energía",
+      "min": 150,
+      "max": 1000,
+      "annual": "Reposición al fin de vida",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis; no sustituye un respaldo de casa dimensionado"
+    },
+    {
+      "title": "Protección contra fugas e invierno",
+      "category": "Infraestructura",
+      "min": 150,
+      "max": 1000,
+      "annual": "Pruebas, pilas y mantenimiento; 30–100 € provisión",
+      "priority": "1",
+      "weekend": "Alta",
+      "basis": "Hipótesis; posible solape con sensores"
+    },
+    {
+      "title": "Vallado, almacén, pozo, cubierta o gran aislamiento",
+      "category": "Infraestructura",
+      "min": null,
+      "max": null,
+      "annual": "Según finca e inspección",
+      "priority": "Según necesidad",
+      "weekend": "Alta",
+      "basis": "Presupuesto técnico requerido; no estimado"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator, FormatChecker
+from knowledge import build_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
@@ -204,6 +205,7 @@ def build(out, today):
     out.mkdir(parents=True,exist_ok=True)
     shutil.copytree(ROOT/"site",out,dirs_exist_ok=True)
     build_atlas(out)
+    build_knowledge(out)
     (out/"catalog.json").write_text(json.dumps({"schema_version":1,"generated_at":today.isoformat(),"policy":policy,"properties":properties,"fields":FIELDS},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {len(properties)} properties and built {out}")
     missing = [p["reference"] for p in properties if not any(g["status"] == "embedded" for g in p.get("photo_galleries", []))]

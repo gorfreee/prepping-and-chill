@@ -480,6 +480,63 @@ def check_statuses(page, catalog, url):
     print("UI OK · exception badges and comparison",flush=True)
 
 
+
+def check_knowledge(page, url, width):
+    errors=[]
+    page.on("pageerror",lambda exc:errors.append(str(exc)))
+    page.route("https://**/*",lambda route:route.abort())
+    page.goto(url)
+    page.locator('[data-section="project"]').click()
+    expect(page.locator("article h1")).to_be_visible()
+    expect(page).to_have_url(re.compile(r"guia-vision.html$"))
+    if width<=760:
+        page.locator(".guide-index summary").click()
+    page.locator('.guide-index a[href="guia-requirements.html"]').click()
+    expect(page).to_have_url(re.compile(r"guia-requirements.html$"))
+    page.click("#theme")
+    expect(page.locator("html")).to_have_attribute("data-theme","dark")
+    page.locator('[data-section="purchase"]').click()
+    expect(page.locator("html")).to_have_attribute("data-theme","dark")
+    expect(page.locator('[data-section="purchase"]')).to_have_attribute("aria-current","page")
+    page.goto(url+"guia-ayudas.html")
+    page.select_option("#aid-filter","potential")
+    assert page.locator('.aid-card:visible').count()>0
+    assert all(f=="potential" for f in page.locator('.aid-card:visible').evaluate_all("els => els.map(e=>e.dataset.fit)"))
+    page.select_option("#aid-filter","")
+    assert page.locator('.aid-card:visible').count()==page.locator('.aid-card').count()
+    page.goto(url+"guia-calculadora.html")
+    expect(page.locator("#itp")).to_have_text(re.compile(r"6[. ]?000"))
+    page.select_option("#region","aragon")
+    page.fill("#reference","120000")
+    expect(page.locator("#itp")).to_have_text(re.compile(r"9[. ]?600"))
+    page.fill("#reference","0")
+    page.fill("#price","440000")
+    expect(page.locator("#itp")).to_have_text(re.compile(r"35[. ]?400"))
+    page.fill("#price","")
+    expect(page.locator("#itp")).to_have_text("—")
+    page.locator('#purchase-calc button[type="reset"]').click()
+    expect(page.locator("#itp")).to_have_text(re.compile(r"6[. ]?000"))
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=OUTPUT/f"purchase-{width}.png")
+    page.locator('[data-section="autonomy"]').click()
+    expect(page).to_have_url(re.compile(r"guia-autosuficiencia.html$"))
+    page.goto(url+"guia-calculadoras.html")
+    expect(page.locator("#battery")).to_have_text("5,56 kWh")
+    expect(page.locator("#tank")).to_have_text("24 L")
+    expect(page.locator("#harvest")).to_have_text(re.compile(r"2[. ]?560 L"))
+    page.fill("#days","7")
+    expect(page.locator("#tank")).to_have_text("56 L")
+    page.fill("#dod","0")
+    expect(page.locator("#battery")).to_have_text("—")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=OUTPUT/f"autonomy-{width}.png")
+    page.locator(".project-menu summary").click()
+    expect(page.locator(".repo-link svg")).to_be_visible()
+    expect(page.locator(".repo-link")).to_have_attribute("href","https://github.com/gorfreee/prepping-and-chill")
+    assert not errors,errors
+    print(f"UI OK · knowledge {width}px",flush=True)
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
@@ -503,6 +560,16 @@ def main():
                 check_statuses(page,catalog,f"http://127.0.0.1:{server.server_port}/")
             finally:
                 page.close()
+            for width in (320,390,1280):
+                page=browser.new_page(viewport={"width":width,"height":844},color_scheme="light",
+                                      is_mobile=width<=700,has_touch=width<=700)
+                try:
+                    check_knowledge(page,f"http://127.0.0.1:{server.server_port}/",width)
+                except Exception:
+                    page.screenshot(path=OUTPUT/f"knowledge-failure-{width}.png",full_page=True)
+                    raise
+                finally:
+                    page.close()
             browser.close()
     finally:
         server.shutdown()

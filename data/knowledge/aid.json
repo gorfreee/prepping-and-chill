@@ -1,0 +1,203 @@
+{
+  "reviewed": "2026-12-27",
+  "entries": [
+    {
+      "id": "pev-joven",
+      "title": "Plan Estatal 2026–2030 · compra rural joven",
+      "region": "Estatal / autonómica",
+      "fit": "no",
+      "status": "Marco normativo; convocatorias autonómicas",
+      "amount": "Hasta 15.000 € y 20% del coste",
+      "deadline": "Según convocatoria",
+      "requirements": "Hasta 35 años inclusive, límite de renta y precio, núcleo pequeño, vivienda habitual cinco años y no ser titular de otra vivienda salvo excepciones. Segunda residencia excluida.",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872"
+    },
+    {
+      "id": "first",
+      "title": "ITP reducido y deducciones por primera vivienda habitual",
+      "region": "Autonómica",
+      "fit": "no",
+      "status": "Beneficio sujeto a norma autonómica",
+      "amount": "Variable",
+      "deadline": "Fecha de operación / ejercicio",
+      "requirements": "Los beneficios definidos para primera vivienda habitual no se trasladan a una segunda residencia. Examinar por separado cualquier beneficio no condicionado al uso habitual.",
+      "source": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf"
+    },
+    {
+      "id": "irpf-60",
+      "title": "IRPF · rehabilitación energética del edificio",
+      "region": "AEAT (régimen común)",
+      "fit": "potential",
+      "status": "Deducción fiscal, no subvención",
+      "amount": "60%; base 5.000 €/año, acumulada 15.000 €",
+      "deadline": "Pagos/obras hasta 31/12/2027; certificado antes de 01/01/2028 según AEAT",
+      "requirements": "Vivienda en propiedad en edificio predominantemente residencial; reducción de energía primaria no renovable ≥30% o clase A/B; certificados, pago trazable; confirmar unifamiliar y vigencia.",
+      "source": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html"
+    },
+    {
+      "id": "irpf-solar",
+      "title": "IRPF · instalación de autoconsumo renovable 2026",
+      "region": "AEAT (régimen común)",
+      "fit": "potential",
+      "status": "Deducción fiscal con plazo 2026",
+      "amount": "10% o 20%; base hasta 5.000 €",
+      "deadline": "Instalación finalizada y pagada hasta 31/12/2026",
+      "requirements": "Inmueble propio, renovables, permisos y certificado, sin doble deducción por instalación ni ayudas en base. No contar para 2027 sin prórroga.",
+      "source": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html"
+    },
+    {
+      "id": "pev-rehab",
+      "title": "Plan Estatal 2026–2030 · rehabilitación integral",
+      "region": "Estatal / autonómica",
+      "fit": "check",
+      "status": "Marco normativo; convocatoria sin verificar",
+      "amount": "Según actuación y convocatoria",
+      "deadline": "Según convocatoria",
+      "requirements": "Arts. 95–103: unifamiliares incluidas, antigüedad, proyecto/memoria, libro del edificio y criterios técnicos. Vivienda habitual limita reparto en edificios colectivos; consultar condiciones autonómicas para unifamiliar.",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872"
+    },
+    {
+      "id": "ibi",
+      "title": "Bonificación IBI por energía solar o ambiente",
+      "region": "Municipal",
+      "fit": "potential",
+      "status": "Potestativa; ordenanza sin verificar",
+      "amount": "Hasta 50% de cuota íntegra",
+      "deadline": "Ordenanza y fecha de instalación",
+      "requirements": "Instalación homologada y condiciones locales; duración, límites y solicitud varían.",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214"
+    },
+    {
+      "id": "icio",
+      "title": "Bonificación ICIO por energía solar o ambiente",
+      "region": "Municipal",
+      "fit": "potential",
+      "status": "Potestativa; ordenanza sin verificar",
+      "amount": "Hasta 95% de cuota",
+      "deadline": "Consultar antes de licencia/obra",
+      "requirements": "Instalación homologada, ordenanza y presupuesto aplicable; no equivale a porcentaje del coste de obra.",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214"
+    },
+    {
+      "id": "ibi-rural",
+      "title": "IBI · asentamientos rurales con servicios inferiores",
+      "region": "Municipal",
+      "fit": "check",
+      "status": "Potestativa; ordenanza sin verificar",
+      "amount": "Hasta 90% en supuestos del art. 74.1",
+      "deadline": "Ordenanza local",
+      "requirements": "Núcleos singularizados por actividad primaria y servicios inferiores; no automático por tamaño de pueblo.",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214"
+    },
+    {
+      "id": "pree",
+      "title": "PREE 5000 / líneas sucesoras",
+      "region": "Autonómica",
+      "fit": "check",
+      "status": "Programa histórico; apertura actual no acreditada",
+      "amount": "Variable según programa",
+      "deadline": "Verificar nueva convocatoria",
+      "requirements": "Rehabilitación energética de edificios existentes en reto demográfico. No asumir vigencia por portada antigua.",
+      "source": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2021/08/el_gobierno_apruebaelprogramaderehabilitacionenergeticadeedifici.html"
+    },
+    {
+      "id": "leader",
+      "title": "LEADER / grupos de acción local",
+      "region": "Comarcal",
+      "fit": "check",
+      "status": "Convocatorias territoriales por verificar",
+      "amount": "Según estrategia y convocatoria",
+      "deadline": "Según grupo de acción local",
+      "requirements": "Proyecto rural elegible, a menudo actividad económica o finalidad comunitaria. Finca recreativa sin actividad no basta.",
+      "source": "https://redpac.es/"
+    },
+    {
+      "id": "madrid-prtr",
+      "title": "Madrid · mejora energética PRTR (programa 4)",
+      "region": "Madrid",
+      "fit": "no",
+      "status": "Finalizado en julio de 2026",
+      "amount": "No disponible para nuevas solicitudes",
+      "deadline": "Orden de 14/07/2026",
+      "requirements": "Madrid declaró terminado el programa 4; en octubre quedaron trámites de justificación. No es una nueva convocatoria.",
+      "source": "https://www.comunidad.madrid/vivienda/ayudas-actuaciones-rehabilitacion-energetica-edificios-residenciales-viviendas-prtr"
+    },
+    {
+      "id": "clm-feder",
+      "title": "Castilla-La Mancha · rehabilitación FEDER 2025",
+      "region": "Castilla-La Mancha",
+      "fit": "no",
+      "status": "Crédito agotado",
+      "amount": "No disponible para nuevas solicitudes",
+      "deadline": "Resolución de 09/09/2026",
+      "requirements": "Convocatoria de 29/07/2025: desestimaciones por falta de crédito. Vigilar sucesora y criterios de uso de la vivienda.",
+      "source": "https://www.jccm.es/servicios/tablon-de-anuncios/34619"
+    },
+    {
+      "id": "clm-rural",
+      "title": "Castilla-La Mancha · rehabilitación energética en reto demográfico",
+      "region": "Castilla-La Mancha",
+      "fit": "check",
+      "status": "Trámite fuera de plazo",
+      "amount": "No presupuestar",
+      "deadline": "Nueva convocatoria por verificar",
+      "requirements": "Edificios existentes en municipios de reto demográfico. La sede indica solicitudes fuera de plazo; comprobar futura convocatoria.",
+      "source": "https://www.jccm.es/tramites/1011216"
+    },
+    {
+      "id": "aragon-prtr",
+      "title": "Aragón · rehabilitación energética PRTR",
+      "region": "Aragón",
+      "fit": "check",
+      "status": "Convocatoria de 2022 terminada",
+      "amount": "No presupuestar",
+      "deadline": "Nueva convocatoria por verificar",
+      "requirements": "Incluía edificios residenciales y unifamiliares. La convocatoria de 2022 finalizó; seguimiento de líneas sucesoras.",
+      "source": "https://www.aragon.es/-/mejora-eficiencia-energetica"
+    },
+    {
+      "id": "aragon-irpf",
+      "title": "Aragón · IRPF adquisición o rehabilitación rural",
+      "region": "Aragón",
+      "fit": "no",
+      "status": "Beneficio fiscal sujeto a requisitos",
+      "amount": "5% de cantidades elegibles",
+      "deadline": "Según ejercicio",
+      "requirements": "Destinado a vivienda habitual en núcleos rurales, con requisitos adicionales y residencia fiscal. No segunda residencia.",
+      "source": "https://www.aragon.es/contenido-final/-/asset_publisher/OOeQ6OXshBbw/content/impuesto-sobre-la-renta-de-las-personas-fisicas-en-aragon-irpf-"
+    },
+    {
+      "id": "navarra-rehab",
+      "title": "Navarra · rehabilitación protegida",
+      "region": "Navarra",
+      "fit": "no",
+      "status": "Sede indica en plazo",
+      "amount": "Variable según condiciones",
+      "deadline": "Consultar trámite",
+      "requirements": "El propietario particular debe destinar la vivienda a residencia habitual y permanente. No aplicable a la segunda vivienda de uso propio.",
+      "source": "https://www.navarra.es/es/tramites/on/-/line/Ayudas-a-la-rehabilitacion-de-edificios-y-viviendas-previa-calificacion-de-la-rehabilitacion-como-protegida"
+    },
+    {
+      "id": "cyl-rehab",
+      "title": "Castilla y León · rehabilitación energética",
+      "region": "Castilla y León",
+      "fit": "check",
+      "status": "Convocatoria nueva no acreditada",
+      "amount": "No presupuestar",
+      "deadline": "Consulta en sede y BOCyL",
+      "requirements": "La documentación de 2026 consultada corresponde a tramitación de ayudas convocadas en 2022. No confundir gestión de expedientes con plazo abierto.",
+      "source": "https://transparencia.jcyl.es/encargos/MAV/2024/Modrehabilitacion2.pdf"
+    },
+    {
+      "id": "rioja-rehab",
+      "title": "La Rioja · rehabilitación de edificios",
+      "region": "La Rioja",
+      "fit": "check",
+      "status": "Convocatoria nueva no acreditada",
+      "amount": "No presupuestar",
+      "deadline": "Consultar sede y BOR",
+      "requirements": "Programas anteriores incluían requisitos de destino habitual y mejora energética. La ficha histórica no acredita apertura en 2026.",
+      "source": "https://web.larioja.org/oficina-electronica/tramite?n=22607"
+    }
+  ]
+}
