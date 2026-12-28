@@ -3,7 +3,7 @@
   "reference": "PC-025",
   "title": "Casa amueblada con patio en Fuendejalón",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Fuendejalón",
@@ -73,10 +73,10 @@
       "provider": "Campo Borja Asesores Inmobiliarios",
       "external_id": "380",
       "url": "https://campoborja.net/inmueble/casa-a-la-venta-en-fuendejalon",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Campo Borja; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa amueblada de 40.000 € en Fuendejalón, con patio y calefacción eléctrica. Precio dentro del rango preferido y terreno muy pequeño.",
@@ -133,7 +139,7 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "status": "embedded",
       "count": 11,
       "count_kind": "photos",

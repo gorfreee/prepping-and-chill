@@ -3,7 +3,7 @@
   "reference": "PC-019",
   "title": "Casa de pueblo en uso en Alcolea del Pinar",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Alcolea del Pinar",
@@ -77,10 +77,10 @@
       "provider": "Fotocasa",
       "external_id": "191571265",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/alcolea-del-pinar/trastero-patio-amueblado/191571265/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -116,6 +116,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada en uso en Alcolea del Pinar, con agua y luz de red según el anuncio, y mejoras de confort pendientes. Parcela de 62 m², muy por debajo del rango orientativo.",

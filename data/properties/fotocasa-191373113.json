@@ -3,7 +3,7 @@
   "reference": "PC-008",
   "title": "Finca rústica con casa de 75 m²",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Tarazona",
@@ -65,10 +65,10 @@
       "provider": "Fotocasa",
       "external_id": "191373113",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/tarazona/jardin/191373113/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "habitaclia",
@@ -78,7 +78,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma finca razonablemente identificada por precio, superficies y descripción coincidentes."
+      "note": "Misma finca razonablemente identificada por precio, superficies y descripción coincidentes. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "municipio",
@@ -99,6 +99,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid al municipio, sin tramo final a finca ni tráfico real."
+    },
+    {
+      "id": "pisos",
+      "provider": "Pisos.com",
+      "external_id": "69191961458_106400",
+      "url": "https://www.pisos.com/comprar/casa_rustica-tarazona_centro_urbano-69191961458_106400/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual de la misma agencia, referencia 191373113-0093, 150.000 €, 75 m² y 3 dormitorios. No indica superficie de parcela."
     }
   ],
   "price_history": [
@@ -120,6 +130,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Finca de 3.932 m² con casa anunciada de 75 m², cocina, baño y chimenea. No se describe como caseta; legalidad y agua siguen pendientes.",
@@ -226,6 +242,14 @@
       "status": "unverified",
       "count": null,
       "count_kind": "photos",
+      "images": []
+    },
+    {
+      "source": "pisos",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 21,
+      "count_kind": "items",
       "images": []
     }
   ]

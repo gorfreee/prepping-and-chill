@@ -3,7 +3,7 @@
   "reference": "PC-033",
   "title": "Casa de pueblo con solar de 734 m² en Candilichera",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Candilichera",
@@ -69,10 +69,10 @@
       "provider": "Fotocasa",
       "external_id": "183914080",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/candilichera/parking-amueblado/183914080/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -93,6 +93,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid al municipio: 2 h 42 min."
+    },
+    {
+      "id": "habitaclia",
+      "provider": "Habitaclia",
+      "external_id": "3055a780-28ba-49d0-a8fa-530ade7f2896",
+      "url": "https://www.habitaclia.com/comprar/casa-rustica/candilichera/3055a780-28ba-49d0-a8fa-530ade7f2896/d",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual coincidente en referencia de agencia, precio, superficie, 7 dormitorios y descripción del solar de 734 m² y patio de 432 m²."
     }
   ],
   "price_history": [
@@ -108,6 +118,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada en Candilichera, en buen estado y amueblada, con solar de 734 m² y patio-jardín. Precio preferido. Calefacción de vivienda no detallada y un solo baño.",
@@ -132,7 +148,7 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "status": "embedded",
       "count": 15,
       "count_kind": "photos",
@@ -185,6 +201,14 @@
         }
       ],
       "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "habitaclia",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 15,
+      "count_kind": "items",
+      "images": []
     }
   ]
 }

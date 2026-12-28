@@ -3,7 +3,7 @@
   "reference": "PC-024",
   "title": "Casa con terraza y parcela en Villalba de Perejil",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Villalba de Perejil",
@@ -73,10 +73,10 @@
       "provider": "CNI Calatayud",
       "external_id": "1046",
       "url": "https://www.cnicalatayud.com/es/villalba_de_perejiles/casas/ref-1046",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. El municipio figura como Villalba de Perejiles en la URL y Villalba de Perejil en el nomenclátor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. El municipio figura como Villalba de Perejiles en la URL y Villalba de Perejil en el nomenclátor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en CNI Calatayud; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa anunciada en excelente estado en Villalba de Perejil, con calefacción, agua y luz. Parcela pequeña y precio por encima del rango preferido.",

@@ -3,7 +3,7 @@
   "reference": "PC-020",
   "title": "Casa de piedra con jardín en Villaverde del Ducado",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Alcolea del Pinar",
@@ -69,20 +69,20 @@
       "provider": "Fotocasa",
       "external_id": "191407250",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/alcolea-del-pinar/calefaccion-jardin-trastero-no-amueblado/191407250/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "habitaclia",
       "provider": "Habitaclia",
       "external_id": "9e1ee42b-d638-4388-bb5e-9fea8ea7c8d0",
       "url": "https://www.habitaclia.com/comprar/vivienda/alcolea-del-pinar/9e1ee42b-d638-4388-bb5e-9fea8ea7c8d0/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma descripción, precio, 336 m², 6 habitaciones y jardín."
+      "note": "Misma descripción, precio, 336 m², 6 habitaciones y jardín. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -118,6 +118,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de piedra anunciada en Villaverde del Ducado, con jardín, estufa y calefacción eléctrica, y zonas que piden actualización. Precio prácticamente en el techo; la superficie del jardín no consta.",

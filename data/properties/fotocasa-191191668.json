@@ -3,7 +3,7 @@
   "reference": "PC-007",
   "title": "Finca rústica con casa en Tarazona",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Tarazona",
@@ -72,17 +72,17 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "habitaclia",
       "provider": "Habitaclia",
       "external_id": "3d8c2561-bc9c-43d1-8164-8da945170ee6",
       "url": "https://www.habitaclia.com/comprar/casa-rustica/tarazona/3d8c2561-bc9c-43d1-8164-8da945170ee6/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma finca razonablemente identificada por precio, superficies, referencia de agencia y descripción coincidentes."
+      "note": "Misma finca razonablemente identificada por precio, superficies, referencia de agencia y descripción coincidentes. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -124,6 +124,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "habitaclia",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Finca de 5.000 m² con casa de 3 dormitorios y anexos; el anuncio deja obra pendiente y no acredita uso inmediato.",

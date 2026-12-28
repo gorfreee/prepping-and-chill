@@ -3,7 +3,7 @@
   "reference": "PC-022",
   "title": "Casa con parcela, huerto y jardín en Peroniel del Campo",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Almenar de Soria",
@@ -69,10 +69,10 @@
       "provider": "Pisos y Casas",
       "external_id": "casa-con-parcela",
       "url": "https://pisosycasas.biz/en-venta/casa-con-parcela/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "nucleo",
@@ -108,6 +108,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Pisos y Casas; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa amueblada de 2012 en Peroniel del Campo, con parcela anunciada de 530 m², huerto y jardín. Precio por encima del rango preferido y parcela por debajo del rango orientativo.",

@@ -3,7 +3,7 @@
   "reference": "PC-014",
   "title": "Finca con casa, siembra y piscina en Mandayona",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Mandayona",
@@ -69,10 +69,10 @@
       "provider": "Idealista",
       "external_id": "108569184",
       "url": "https://www.idealista.com/inmueble/108569184/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "route",
@@ -108,6 +108,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Idealista; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Finca de 7.656 m² con casa de 161 m², zona de siembra y piscina en Mandayona. Precio cercano al techo; sin calefacción anunciada y sin coordenadas municipales de PARES en esta tanda.",

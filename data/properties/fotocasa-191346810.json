@@ -3,7 +3,7 @@
   "reference": "PC-034",
   "title": "Casa independiente en Blocona, Medinaceli",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Medinaceli",
@@ -65,10 +65,10 @@
       "provider": "Fotocasa",
       "external_id": "191346810",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/medinaceli/amueblado/191346810/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -104,6 +104,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa independiente anunciada en Blocona, pedanía de Medinaceli, en buen estado, amueblada, 140 m² y precio preferido. El terreno es contradictorio: 149 m² en la ficha y 993 m² en el texto, así que queda desconocido.",

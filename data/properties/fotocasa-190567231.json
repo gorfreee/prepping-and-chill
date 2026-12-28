@@ -3,7 +3,7 @@
   "reference": "PC-038",
   "title": "Casa independiente con calefacción en Fuendejalón",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Fuendejalón",
@@ -76,7 +76,7 @@
       "checked_at": "2026-12-25",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: URL redirige al listado con propertyNotFound; este anuncio individual no está visible. No acredita retirada de la propiedad."
     },
     {
       "id": "idealista",
@@ -86,7 +86,7 @@
       "checked_at": "2026-12-25",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma casa identificada por municipio, precio, 243 m², 4 habitaciones, 2 baños y calefacción de gasóleo."
+      "note": "Misma casa identificada por municipio, precio, 243 m², 4 habitaciones, 2 baños y calefacción de gasóleo. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "municipio",
@@ -107,6 +107,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid a Fuendejalón, reutilizado del catálogo: 187 min."
+    },
+    {
+      "id": "yaencontre",
+      "provider": "Yaencontre",
+      "external_id": "62055-113252778",
+      "url": "https://www.yaencontre.com/venta/casa/inmueble-62055-113252778",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual con referencia cruzada del ID Idealista y mismos precio, superficies, distribución, buhardilla y calefacción. Anuncia honorarios aparte; no acredita venta disponible."
     }
   ],
   "price_history": [
@@ -122,6 +132,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Fichas individuales abiertas en Fotocasa e Idealista; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "yaencontre",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa independiente anunciada en Fuendejalón, distinta de PC-025, con 243 m², calefacción de gasóleo y precio preferido. Idealista indica buen estado y parcela de 124 m². La buhardilla está sin arreglar. Alerta de terreno visible.",
@@ -136,7 +152,8 @@
     "Buhardilla sin arreglar; Idealista dice 60 m² y Fotocasa unos 90 m²",
     "Fotocasa no declara estado estructurado",
     "Viaje estimado de 187 min",
-    "Casa de pueblo, no finca"
+    "Casa de pueblo, no finca",
+    "Fotocasa redirige a propertyNotFound el 28-12; Idealista no se pudo abrir. Otra ficha individual coincide; confirmar disponibilidad, intermediación y honorarios."
   ],
   "next_checks": [
     "Confirmar que las plantas habitables sirven ahora",
@@ -170,6 +187,14 @@
         }
       ],
       "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "yaencontre",
+      "checked_at": "2026-12-28",
+      "status": "external",
+      "count": 38,
+      "count_kind": "items",
+      "images": []
     }
   ]
 }

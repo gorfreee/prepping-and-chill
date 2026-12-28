@@ -3,7 +3,7 @@
   "reference": "PC-031",
   "title": "Molino con más de 3.500 m² en Luzón",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Luzón",
@@ -73,10 +73,10 @@
       "provider": "Fotocasa",
       "external_id": "191572212",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/luzon/jardin-trastero-piscina-amueblado/191572212/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "habitaclia",
@@ -86,7 +86,7 @@
       "checked_at": "2026-12-25",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma finca identificada por municipio, precio, superficies y descripción coincidentes."
+      "note": "Misma finca identificada por municipio, precio, superficies y descripción coincidentes. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "municipio",
@@ -122,6 +122,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Fichas individuales abiertas en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Molino anunciado en Luzón con más de 3.500 m², estado Muy bien y solar con baterías. El precio está casi en el techo. El saneamiento actual no está acreditado: el texto habla de instalar fosa séptica. La habitabilidad de estancia larga queda en alerta fuerte.",

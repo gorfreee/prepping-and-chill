@@ -3,7 +3,7 @@
   "reference": "PC-005",
   "title": "Casa con parcela y pozos",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Ateca",
@@ -73,10 +73,10 @@
       "provider": "Idealista",
       "external_id": "32686907",
       "url": "https://www.idealista.com/inmueble/32686907/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual reabierta el 2026-12-24; sigue 150.000 €, 179 m² y parcela de 6.000 m²."
+      "note": "Ficha individual reabierta el 2026-12-24; sigue 150.000 €, 179 m² y parcela de 6.000 m². Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -124,6 +124,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa independiente anunciada con parcela amplia, dos pozos y placas solares.",

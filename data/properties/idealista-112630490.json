@@ -3,7 +3,7 @@
   "reference": "PC-010",
   "title": "Casa con terreno vallado junto al núcleo de Tarazona",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Tarazona",
@@ -80,7 +80,7 @@
       "checked_at": "2026-12-24",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "municipio",
@@ -101,6 +101,16 @@
       "kind": "routing",
       "method": "route",
       "note": "Tiempo publicado en coche de Madrid al municipio, reutilizado del catálogo: 194 min. Sin tramo final a finca ni tráfico real."
+    },
+    {
+      "id": "yaencontre",
+      "provider": "Yaencontre",
+      "external_id": "89659-112630490",
+      "url": "https://www.yaencontre.com/venta/casa/inmueble-89659-112630490",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual de agencia con referencia cruzada al ID Idealista, 185.000 €, 160 m², 4 habitaciones y 550 m² de parcela. El texto distingue unos 400 m² exteriores. Sin verificación documental."
     }
   ],
   "price_history": [
@@ -116,6 +126,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Idealista; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "yaencontre",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de dos plantas junto al núcleo de Tarazona, anunciada en buen estado, con terreno vallado. Precio cercano al techo y parcela por debajo del rango orientativo.",
@@ -225,6 +241,14 @@
         }
       ],
       "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "yaencontre",
+      "checked_at": "2026-12-28",
+      "status": "external",
+      "count": 26,
+      "count_kind": "items",
+      "images": []
     }
   ]
 }

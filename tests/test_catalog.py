@@ -10,8 +10,9 @@ import build
 class CatalogueTests(unittest.TestCase):
     def setUp(self):
         self.policy=build.load(build.ROOT/"data/policy.json")
-        self.before=dt.date(2026,12,24)
         self.p=build.load(build.ROOT/"data/properties/idealista-32686907.json")
+        # The live catalogue fixture is refreshed during discovery.
+        self.before=dt.date.fromisoformat(self.p["last_reviewed"])
     def test_build(self):
         with TemporaryDirectory() as d:
             build.build(Path(d),max(dt.date(2026,12,25),dt.date.today()))
@@ -57,7 +58,7 @@ class CatalogueTests(unittest.TestCase):
         p=copy.deepcopy(self.p);p["facts"]["dwelling"]="major_renovation";p["status"]="withdrawn"
         self.assertEqual(build.score(p,self.policy,self.before)["phase"],"archived")
     def test_stale(self):
-        self.assertEqual(build.score(self.p,self.policy,dt.date(2027,2,1))["availability"],"stale")
+        self.assertEqual(build.score(self.p,self.policy,self.before+dt.timedelta(days=self.policy["stale_after_days"]+1))["availability"],"stale")
     def test_duplicate_listing(self):
         ids=set();urls=set();external=set();path=Path(self.p["id"]+".json")
         refs=set()
@@ -98,7 +99,7 @@ class CatalogueTests(unittest.TestCase):
 
     def test_gallery_validation(self):
         p=copy.deepcopy(self.p)
-        gallery={"source":"listing","checked_at":"2026-12-24","status":"embedded",
+        gallery={"source":"listing","checked_at":self.before.isoformat(),"status":"embedded",
                  "count":1,"count_kind":"photos","images":[{"url":"https://cdn.example.com/photo.jpg"}],
                  "authorization":"Permission recorded"}
         p["photo_galleries"]=[gallery]

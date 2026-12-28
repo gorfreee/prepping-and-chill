@@ -3,7 +3,7 @@
   "reference": "PC-026",
   "title": "Casa rústica con jardín en Borobia",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Borobia",
@@ -65,10 +65,10 @@
       "provider": "Habitaclia",
       "external_id": "f6b30dc3-7d76-4165-907e-8a8adb6ad89f",
       "url": "https://www.habitaclia.com/comprar/casa-rustica/borobia/f6b30dc3-7d76-4165-907e-8a8adb6ad89f/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -95,10 +95,10 @@
       "provider": "Fotocasa",
       "external_id": "186560628",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/borobia/jardin-amueblado/186560628/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Anuncio del mismo inmueble: coincide referencia de agencia OL-03307-AM, municipio, precio, superficie, habitaciones y descripción con Habitaclia. Ficha individual abierta para incorporar las fotos; disponibilidad sin confirmar."
+      "note": "Anuncio del mismo inmueble: coincide referencia de agencia OL-03307-AM, municipio, precio, superficie, habitaciones y descripción con Habitaclia. Ficha individual abierta para incorporar las fotos; disponibilidad sin confirmar. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     }
   ],
   "price_history": [
@@ -114,6 +114,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Habitaclia; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada casi nueva en Borobia, amueblada y con jardín. Precio dentro del rango preferido; la superficie de terreno no está indicada.",

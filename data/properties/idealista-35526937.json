@@ -1,0 +1,141 @@
+{
+  "id": "idealista-35526937",
+  "reference": "PC-040",
+  "title": "Casa con parcela de 4.936 m² y antiguo taller en Alhama de Aragón",
+  "first_seen": "2026-12-28",
+  "last_reviewed": "2026-12-28",
+  "status": "listed",
+  "location": {
+    "municipality": "Alhama de Aragón",
+    "province": "Zaragoza",
+    "area": "Calatayud / Jalón y Piedra",
+    "lat": 41.29695,
+    "lon": -1.8938241,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 105000,
+    "land_m2": 4936,
+    "built_m2": 390,
+    "bedrooms": 5,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 125,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "edge",
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Precio anunciado de 105.000 €."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio, trayecto en coche Madrid–Alhama de Aragón: 125 min hasta el municipio, sin tramo final a finca."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha declara 5 dormitorios."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado bueno; no acredita habitabilidad legal."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Parcela anunciada de 4.936 m²; área cultivable pendiente de medir."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "390 m² construidos en ficha; el texto distingue 220 m² de antiguos locales y 170 m² en plantas superiores, más anexo citado por separado."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anunciante sitúa la finca a las afueras del municipio."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "35526937",
+      "url": "https://www.idealista.com/inmueble/35526937/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual visible el 28-12; precio y características declarados, no verificación independiente."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/68985",
+      "checked_at": "2026-12-28",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio publicadas por PARES, no ubicación de finca."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Alhama-de-Arag%C3%B3n",
+      "checked_at": "2026-12-28",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 125 min; no es puerta a puerta."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-28",
+      "price_eur": 105000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual visible en la consulta; disponibilidad real no confirmada."
+    }
+  ],
+  "summary": "Vivienda anunciada en buen estado, a las afueras, con amplio jardín y antiguos espacios de taller y comercio. Precio con margen y parcela en rango. No se ha comprobado el uso residencial de todo el conjunto.",
+  "strengths": [
+    "Parcela anunciada de 4.936 m²",
+    "Precio anunciado dentro del rango preferido",
+    "Cocina equipada y calefacción multicombustible descritas",
+    "Acceso al eje del Jalón próximo a la N-II según anuncio"
+  ],
+  "concerns": [
+    "Los 390 m² incluyen antiguos locales; no toda la construcción es vivienda",
+    "No se declara origen de agua ni suministro eléctrico",
+    "Costes de mantenimiento, calefacción y acondicionamiento de antiguos usos no evaluados",
+    "No consta verificación de legalidad, riesgos ni superficie cultivable"
+  ],
+  "next_checks": [
+    "Consultar registro y uso permitido de vivienda y locales",
+    "Comprobar estructura, instalación de calefacción, seguridad del antiguo taller, agua y saneamiento",
+    "Comprobar acceso real y tierra cultivable"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 18,
+      "count_kind": "items",
+      "images": []
+    }
+  ]
+}

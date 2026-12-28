@@ -1,0 +1,136 @@
+{
+  "id": "idealista-112555620",
+  "reference": "PC-042",
+  "title": "Casa rústica con parcela vallada en Aleas (Cogolludo)",
+  "first_seen": "2026-12-28",
+  "last_reviewed": "2026-12-28",
+  "status": "listed",
+  "location": {
+    "municipality": "Cogolludo",
+    "province": "Guadalajara",
+    "area": "Sierra Norte / Sigüenza",
+    "lat": 40.947002,
+    "lon": -3.0887446,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 129500,
+    "land_m2": 2500,
+    "built_m2": 160,
+    "bedrooms": 3,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 76,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": null,
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Precio anunciado de 129.500 €."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio, trayecto en coche Madrid–Cogolludo: 76 min hasta el municipio, sin tramo final a finca."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha declara 3 dormitorios."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado bueno; no acredita habitabilidad legal."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Parcela anunciada de 2.500 m²; área cultivable pendiente de medir."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha declara 160 m² construidos."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "112555620",
+      "url": "https://www.idealista.com/inmueble/112555620/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual visible el 28-12; precio y características declarados, no verificación independiente."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/83883",
+      "checked_at": "2026-12-28",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio publicadas por PARES, no ubicación de finca."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Cogolludo",
+      "checked_at": "2026-12-28",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 76 min; no es puerta a puerta."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-28",
+      "price_eur": 129500,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual visible en la consulta; disponibilidad real no confirmada."
+    }
+  ],
+  "summary": "Casa anunciada lista para uso con pequeños retoques, parcela vallada y vegetación. La falta de financiación hipotecaria según el anuncio es una alerta especialmente importante; no interpretar la escritura anunciada como legalidad residencial.",
+  "strengths": [
+    "Precio en el límite del rango preferido",
+    "Parcela de 2.500 m² anunciada y vallada",
+    "Cocina, baño, chimenea y porche descritos"
+  ],
+  "concerns": [
+    "El anuncio declara que no es hipotecable y exige medios propios: aclarar causa antes de avanzar",
+    "Casa escriturada según anunciante, sin documentación de uso residencial",
+    "Agua, electricidad contratada, saneamiento y acceso no acreditados",
+    "Viaje y coordenadas se refieren a Cogolludo, no a la pedanía ni finca"
+  ],
+  "next_checks": [
+    "Determinar por escrito la causa de no hipotecabilidad, inscripción y compatibilidad urbanística antes de considerar visita",
+    "Comprobar agua, saneamiento, electricidad y acceso legal",
+    "Medir terreno de cultivo y comprobar trayecto final a Aleas"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 16,
+      "count_kind": "items",
+      "images": []
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "reference": "PC-016",
   "title": "Casa de pueblo en el centro de Cetina",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Cetina",
@@ -65,20 +65,20 @@
       "provider": "Fotocasa",
       "external_id": "185287107",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/cetina/cetina/185287107/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "habitaclia",
       "provider": "Habitaclia",
       "external_id": "9c0c03d4-af1c-4a2f-99f0-31bd2b9d283c",
       "url": "https://www.habitaclia.com/comprar/vivienda/cetina/9c0c03d4-af1c-4a2f-99f0-31bd2b9d283c/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma descripción, precio y superficies que Fotocasa."
+      "note": "Misma descripción, precio y superficies que Fotocasa. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -114,6 +114,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa y Habitaclia; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada lista para entrar a vivir en el centro de Cetina, con patio de superficie no indicada. Precio preferido y viaje corto; faltan parcela, calefacción y legalidad.",

@@ -3,7 +3,7 @@
   "reference": "PC-037",
   "title": "Casa lista para entrar en Santa Cruz de Moncayo",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Santa Cruz de Moncayo",
@@ -73,10 +73,10 @@
       "provider": "Fotocasa",
       "external_id": "186044958",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/santa-cruz-de-moncayo/aire-acondicionado-calefaccion-terraza-trastero-patio-amueblado/186044958/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada lista para entrar en Santa Cruz de Moncayo, amueblada, con calefacción de gasóleo. Terreno de 177 m². Viaje entre 3 y 4 h. Alerta de terreno visible.",

@@ -1,0 +1,144 @@
+{
+  "id": "idealista-37156247",
+  "reference": "PC-044",
+  "title": "Casa con instalación solar y pozo anunciados en Sacedón",
+  "first_seen": "2026-12-28",
+  "last_reviewed": "2026-12-28",
+  "status": "listed",
+  "location": {
+    "municipality": "Sacedón",
+    "province": "Guadalajara",
+    "area": "Alcarria Baja",
+    "lat": 40.481026,
+    "lon": -2.7329633,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 120000,
+    "land_m2": null,
+    "built_m2": 100,
+    "bedrooms": 4,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 82,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": "isolated",
+    "water": "claimed_well",
+    "energy": "solar",
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Precio anunciado de 120.000 €."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio, trayecto en coche Madrid–Sacedón: 82 min hasta el municipio, sin tramo final a finca."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha declara 4 dormitorios."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado bueno; no acredita habitabilidad legal."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha declara 100 m² construidos."
+    },
+    "water": {
+      "source": "listing",
+      "note": "El anunciante describe abastecimiento desde el pozo; derecho y fiabilidad desconocidos."
+    },
+    "energy": {
+      "source": "listing",
+      "note": "El anunciante afirma autoabastecimiento mediante placas fotovoltaicas; no se acredita potencia, batería ni estado."
+    },
+    "setting": {
+      "source": "listing",
+      "note": "El anunciante sitúa la casa en plena naturaleza a unos cinco minutos del pueblo."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "37156247",
+      "url": "https://www.idealista.com/inmueble/37156247/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual visible el 28-12; precio y características declarados, no verificación independiente."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/82859",
+      "checked_at": "2026-12-28",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio publicadas por PARES, no ubicación de finca."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Saced%C3%B3n",
+      "checked_at": "2026-12-28",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 82 min; no es puerta a puerta."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-28",
+      "price_eur": 120000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual visible en la consulta; disponibilidad real no confirmada."
+    }
+  ],
+  "summary": "Casa anunciada en buen estado cerca de Sacedón con suministro solar y pozo propios según anunciante. La superficie de parcela no está indicada; atractivo por autonomía declarada, a comprobar antes de avanzar. Distinta del anuncio PC-041 por precio, dormitorios, construcción y sistema energético.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Fotovoltaica y pozo complementario anunciados",
+    "Cocina equipada y 4 dormitorios declarados"
+  ],
+  "concerns": [
+    "La superficie y titularidad del terreno no constan",
+    "Solo dos elementos de galería visibles; confirmar estado real",
+    "No se acredita uso residencial, caudal legal ni capacidad de baterías y potencia solar",
+    "También se anuncia alquiler; confirmar disponibilidad de compra"
+  ],
+  "next_checks": [
+    "Confirmar que la venta incluye tierra propia y cuantificar superficie cultivable",
+    "Comprobar inscripción residencial, legalidad, caudal y calidad del pozo",
+    "Revisar instalación solar, acumulación, saneamiento y acceso"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 2,
+      "count_kind": "items",
+      "images": []
+    }
+  ]
+}

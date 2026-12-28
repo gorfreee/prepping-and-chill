@@ -3,7 +3,7 @@
   "reference": "PC-039",
   "title": "Casa de pueblo reformada en Taroda",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Taroda",
@@ -69,10 +69,10 @@
       "provider": "Fotocasa",
       "external_id": "186726253",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/taroda/patio/186726253/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -108,6 +108,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada reformada en Taroda, con calefacción central, 390 m² y precio preferido. El terreno no está cuantificado. El anuncio admite también un proyecto de casa rural. Alerta de terreno visible.",

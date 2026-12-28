@@ -3,7 +3,7 @@
   "reference": "PC-032",
   "title": "Casa en una planta con parcela de 955 m² en Cariñena",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Cariñena",
@@ -73,10 +73,10 @@
       "provider": "Fotocasa",
       "external_id": "191673651",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/carinena/calefaccion-parking-jardin-trastero-amueblado/191673651/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa en una planta anunciada en Cariñena, en muy buen estado, con parcela de 955 m² y calefacción de gasóleo. Precio por encima del rango preferido. Superficie construida contradictoria y un solo baño.",

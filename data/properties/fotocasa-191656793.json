@@ -3,7 +3,7 @@
   "reference": "PC-030",
   "title": "Finca rústica con vivienda y jardín en Aguilar de Anguita",
   "first_seen": "2026-12-25",
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Anguita",
@@ -73,10 +73,10 @@
       "provider": "Fotocasa",
       "external_id": "191656793",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/anguita/calefaccion-parking-jardin-amueblado/191656793/d",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "pisos",
@@ -86,7 +86,7 @@
       "checked_at": "2026-12-25",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma finca identificada por municipio, precio, parcela, habitaciones y descripción coincidentes."
+      "note": "Misma finca identificada por municipio, precio, parcela, habitaciones y descripción coincidentes. Revisión 28-12: ficha no accesible en la consulta; se conserva última observación positiva."
     },
     {
       "id": "municipio",
@@ -122,6 +122,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa y Pisos.com; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Finca rústica anunciada en Aguilar de Anguita, pedanía de Anguita, con 1.336 m², uso desde el primer día y calefacción de gasóleo. Precio preferido. Un solo baño; bajo cubierta y bodega no están acondicionados como vivienda.",

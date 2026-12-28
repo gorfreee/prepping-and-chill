@@ -3,7 +3,7 @@
   "reference": "PC-001",
   "title": "Casa para reformar con jardín",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Tarazona",
@@ -65,10 +65,10 @@
       "provider": "Idealista",
       "external_id": "109068117",
       "url": "https://www.idealista.com/inmueble/109068117/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 29.000 €, 150 m² y parcela de 1.470 m². Sin confirmación con vendedor."
+      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 29.000 €, 150 m² y parcela de 1.470 m². Sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -116,6 +116,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de 150 m² para reformar con acceso anunciado a terreno de 1.470 m².",

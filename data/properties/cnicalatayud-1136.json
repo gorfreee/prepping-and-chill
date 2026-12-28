@@ -3,7 +3,7 @@
   "reference": "PC-028",
   "title": "Casa amueblada con terraza en Ateca",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Ateca",
@@ -69,10 +69,10 @@
       "provider": "CNI Calatayud",
       "external_id": "1136",
       "url": "https://www.cnicalatayud.com/es/casa-venta-ateca-terraza-garaje-gimnasio/ateca/casas/ref-1136",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -108,6 +108,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en CNI Calatayud; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de pueblo anunciada lista para entrar a vivir en Ateca, con terraza de 45 m². Precio por encima del rango preferido y sin parcela de cultivo anunciada.",

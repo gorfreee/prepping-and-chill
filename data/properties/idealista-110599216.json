@@ -3,7 +3,7 @@
   "reference": "PC-002",
   "title": "Finca con casa y corral",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Calatayud",
@@ -77,10 +77,10 @@
       "provider": "Idealista",
       "external_id": "110599216",
       "url": "https://www.idealista.com/inmueble/110599216/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 65.000 €, 126 m² y parcela de 1.151 m². Sin confirmación con vendedor."
+      "note": "Ficha individual reabierta el 2026-12-24 en esta tanda; sigue 65.000 €, 126 m² y parcela de 1.151 m². Sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -97,10 +97,10 @@
       "provider": "Fotocasa",
       "external_id": "188813724",
       "url": "https://www.fotocasa.es/ca/comprar/vivenda/calatayud/jardi/188813724/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha Fotocasa reabierta el 2026-12-24; mismo precio y superficies. No contabilizar dos veces."
+      "note": "Ficha Fotocasa reabierta el 2026-12-24; mismo precio y superficies. No contabilizar dos veces. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "route",
@@ -138,6 +138,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Finca vallada con casa, corral y anexos; cerca de Calatayud y de la autovía según anuncios.",

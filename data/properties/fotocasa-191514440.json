@@ -1,0 +1,259 @@
+{
+  "id": "fotocasa-191514440",
+  "reference": "PC-045",
+  "title": "Casa con parcela de 587 m² y calefacción de gasóleo en Huete",
+  "first_seen": "2026-12-28",
+  "last_reviewed": "2026-12-28",
+  "status": "listed",
+  "location": {
+    "municipality": "Huete",
+    "province": "Cuenca",
+    "area": "Alcarria conquense",
+    "lat": 40.14526,
+    "lon": -2.69026,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 98000,
+    "land_m2": 587,
+    "built_m2": 119,
+    "bedrooms": 2,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 82,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": null,
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Precio anunciado de 98.000 €."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio, trayecto en coche Madrid–Huete: 82 min hasta el municipio, sin tramo final a finca."
+    },
+    "bedrooms": {
+      "source": "listing",
+      "note": "Ficha declara 2 dormitorios."
+    },
+    "dwelling": {
+      "source": "idealista",
+      "note": "Idealista indica buen estado y Fotocasa describe vivienda existente con baño, dos dormitorios y calefacción de gasóleo; no certificado de habitabilidad."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Parcela anunciada de 587 m²; área cultivable pendiente de medir."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha declara 119 m² construidos."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Fotocasa",
+      "external_id": "191514440",
+      "url": "https://www.fotocasa.es/es/comprar/vivienda/huete/calefaccion-parking-jardin-trastero-patio-no-amueblado/191514440/d",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual visible el 28-12; precio y características declarados, no verificación independiente."
+    },
+    {
+      "id": "idealista",
+      "provider": "Idealista",
+      "external_id": "113185369",
+      "url": "https://www.idealista.com/inmueble/113185369/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual coincidente en agencia, precio, 119 m², dos dormitorios, 587 m² de parcela, descripción y calefacción. Buen estado anunciado."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/82377",
+      "checked_at": "2026-12-28",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio publicadas por PARES, no ubicación de finca."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Huete",
+      "checked_at": "2026-12-28",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 82 min; no es puerta a puerta."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-28",
+      "price_eur": 98000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual visible en la consulta; disponibilidad real no confirmada."
+    }
+  ],
+  "summary": "Casa con jardín, garaje, dos habitaciones y calefacción de gasóleo anunciada. Opción de margen en la Alcarria conquense, con terreno menor al objetivo pero potencial para un huerto pequeño. Ficha independiente coincidente en Fotocasa e Idealista.",
+  "strengths": [
+    "Precio anunciado dentro del rango preferido",
+    "Parcela anunciada de 587 m² con jardín privado",
+    "Calefacción de gasóleo anunciada",
+    "Dos portales coinciden en los datos principales"
+  ],
+  "concerns": [
+    "La parcela es inferior al rango orientativo 1.500–5.000 m²; descontar construcción y espacios no cultivables",
+    "Sin amueblar; revisar estado real y coste de acondicionamiento",
+    "No constan tipo de abastecimiento, saneamiento ni uso residencial acreditado"
+  ],
+  "next_checks": [
+    "Medir jardín útil y posibilidades para gallinero",
+    "Comprobar calefacción, suministro, legalidad, acceso y costes"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-28",
+      "status": "embedded",
+      "count": 33,
+      "count_kind": "photos",
+      "images": [
+        {
+          "url": "https://static.fotocasa.es/images/ads/fb40f6c4-3daf-4fd6-8ca6-6bb38188a246?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/fb40f6c4-3daf-4fd6-8ca6-6bb38188a246?rule=web_948x542_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/69f836af-245b-4dee-9df1-f7be1927f389?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/69f836af-245b-4dee-9df1-f7be1927f389?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/39fc4f8e-a354-4892-97b3-6927b87915dc?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/39fc4f8e-a354-4892-97b3-6927b87915dc?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7cb8f4c0-b9ac-4645-b437-6d5c1c9ec8c0?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/7cb8f4c0-b9ac-4645-b437-6d5c1c9ec8c0?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/33a905d5-d6df-4d26-b792-fb12178d7023?rule=original",
+          "thumbnail": "https://static.fotocasa.es/images/ads/33a905d5-d6df-4d26-b792-fb12178d7023?rule=web_482x269_ar"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/be404fa5-cd9b-45ca-b828-f1a145e7eccd?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a38e4760-a6d5-4646-af07-4a4c2de2cd99?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6ad0b3d4-bd31-4e47-8098-074e04ec3069?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a25ce0fa-e8f8-416a-a834-48218c72632a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/00adbe78-b173-400d-8808-04d6ae1a0a42?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/f6a9c59c-5d66-4f60-b662-13370132f26f?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ec6a3eb8-de9b-4a45-bbad-28d85efc8a4a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3f2f46f6-7d3c-4e78-a467-9bdccec806ec?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/71643d00-d3c2-4718-8b48-a6174b5b7a82?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/a423e73a-4c5a-4a3a-8166-6171de0b37bc?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ccc4b588-fc3f-4363-8502-58d4f9308448?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/585ef4da-e95c-4ff4-bda9-25e5e724ce36?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/008c4e62-8ef4-4183-b55f-359599ca191a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/19c8b33d-0ce9-42cf-8212-b4f3a8084a71?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/d2e09039-009b-4c2e-98ff-b7076a231ed7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/03b7a5cf-ebe2-42e7-8af4-2119ae04f14d?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/579701be-b60b-40c4-9bcd-a51ebafdbd7e?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/0dad33df-5e55-49e8-9f8c-fd2ddb950c77?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/68f8c466-c7ee-4840-9468-f47e454a57d6?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/ee77d245-446c-4e1b-a203-8661784c99d2?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/c6e8f141-bbab-4b85-a39b-982207afc1e7?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/3ef2a1db-b4db-4ceb-9ddd-4f00d66e1e4a?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/328750b9-dcd9-482a-b08c-83033bff2a42?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/9633a3f7-73b0-4726-9d81-bcd813b1b9f3?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/e8836a67-9e28-400e-89dd-fbde0cf4ef54?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/6cf10c96-11dd-49e2-bc15-d9b87a03192c?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/78159978-5ad8-4a9c-8f2c-82b47749aa66?rule=original"
+        },
+        {
+          "url": "https://static.fotocasa.es/images/ads/7bdc7b8f-a1e5-495c-adf6-02ad5dc84fd0?rule=original"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Fotocasa comunicado por el propietario del proyecto el 2026-12-25."
+    },
+    {
+      "source": "idealista",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": null,
+      "count_kind": "items",
+      "images": []
+    }
+  ]
+}

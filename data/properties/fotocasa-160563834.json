@@ -3,7 +3,7 @@
   "reference": "PC-006",
   "title": "Casa independiente con huerto en Terrer",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Terrer",
@@ -73,20 +73,20 @@
       "provider": "Fotocasa",
       "external_id": "160563834",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/terrer/terraza-amueblado/160563834/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "habitaclia",
       "provider": "Habitaclia",
       "external_id": "97f4cf6b-3ef5-437c-8903-dbaa7032e1e8",
       "url": "https://www.habitaclia.com/comprar/vivienda/terrer/97f4cf6b-3ef5-437c-8903-dbaa7032e1e8/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Misma finca razonablemente identificada por precio, superficies, plantas y descripción coincidentes."
+      "note": "Misma finca razonablemente identificada por precio, superficies, plantas y descripción coincidentes. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -128,6 +128,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Revalidación de la tanda de búsqueda amplia: ficha individual visible, mismo precio anunciado."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa de tres plantas en Terrer; solo la segunda se anuncia reformada. Precio cercano al techo y reforma restante amplia.",

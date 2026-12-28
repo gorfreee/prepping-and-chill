@@ -3,7 +3,7 @@
   "reference": "PC-021",
   "title": "Casa con parcela, piscina y pozos en las afueras de Molina de Aragón",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Molina de Aragón",
@@ -73,10 +73,10 @@
       "provider": "RuralHogar",
       "external_id": "molina-1663",
       "url": "https://ruralhogar.es/propiedades/molina-de-aragon-casa-con-parcela-de-1-663-m%c2%b2-y-piscina-privada-en-las-afueras/",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Actualizada en marzo de 2026 según la propia ficha."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Actualizada en marzo de 2026 según la propia ficha. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -112,6 +112,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en RuralHogar; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Casa anunciada en las afueras de Molina de Aragón, con parcela de 1.663 m², piscina y pozos. Precio cercano al techo y sin calefacción central anunciada.",

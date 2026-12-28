@@ -3,7 +3,7 @@
   "reference": "PC-015",
   "title": "Chalet adosado en complejo residencial de Añón de Moncayo",
   "first_seen": "2026-12-24",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-28",
   "status": "listed",
   "location": {
     "municipality": "Añón de Moncayo",
@@ -69,10 +69,10 @@
       "provider": "Fotocasa",
       "external_id": "189258847",
       "url": "https://www.fotocasa.es/es/comprar/vivienda/anon-de-moncayo/jardin-terraza-piscina/189258847/d",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "kind": "listing",
       "method": "individual_page",
-      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor."
+      "note": "Ficha individual abierta; datos del anunciante, sin confirmación con vendedor. Revisión 28-12: ficha individual visible y precio anunciado sin cambios; disponibilidad real no confirmada."
     },
     {
       "id": "municipio",
@@ -108,6 +108,12 @@
       "status": "listed",
       "source": "listing",
       "note": "Ficha individual abierta en Fotocasa; disponibilidad real sin confirmar."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual consultada el 28-12; precio anunciado sin variación. No se confirma disponibilidad con vendedor."
     }
   ],
   "summary": "Chalet adosado anunciado en muy buen estado en un complejo residencial de Añón de Moncayo. Precio cercano al techo, parcela pequeña y viaje por encima de 3 h.",

@@ -1,0 +1,133 @@
+{
+  "id": "idealista-112847647",
+  "reference": "PC-043",
+  "title": "Chalet con terreno dividido de 2.630 m² en Hontoba",
+  "first_seen": "2026-12-28",
+  "last_reviewed": "2026-12-28",
+  "status": "listed",
+  "location": {
+    "municipality": "Hontoba",
+    "province": "Guadalajara",
+    "area": "Alcarria / Campiña",
+    "lat": 40.455704,
+    "lon": -3.0416093,
+    "precision": "municipality",
+    "source": "municipio"
+  },
+  "facts": {
+    "price_eur": 138000,
+    "land_m2": 2630,
+    "built_m2": 120,
+    "bedrooms": null,
+    "cultivable_m2": null,
+    "travel_minutes_madrid": 68,
+    "services_minutes": null,
+    "dwelling": "habitable",
+    "setting": null,
+    "water": null,
+    "energy": null,
+    "climate": null,
+    "legal_status": null,
+    "risk": null,
+    "access": null,
+    "cost_total_eur": null,
+    "water_verified": null
+  },
+  "evidence": {
+    "price_eur": {
+      "source": "listing",
+      "note": "Precio anunciado de 138.000 €."
+    },
+    "travel_minutes_madrid": {
+      "source": "route",
+      "note": "Rome2Rio, trayecto en coche Madrid–Hontoba: 68 min hasta el municipio, sin tramo final a finca."
+    },
+    "dwelling": {
+      "source": "listing",
+      "note": "Estado anunciado bueno; no acredita habitabilidad legal."
+    },
+    "land_m2": {
+      "source": "listing",
+      "note": "Parcela anunciada de 2.630 m²; área cultivable pendiente de medir."
+    },
+    "built_m2": {
+      "source": "listing",
+      "note": "La ficha declara 120 m² construidos."
+    }
+  },
+  "sources": [
+    {
+      "id": "listing",
+      "provider": "Idealista",
+      "external_id": "112847647",
+      "url": "https://www.idealista.com/inmueble/112847647/",
+      "checked_at": "2026-12-28",
+      "kind": "listing",
+      "method": "individual_page",
+      "note": "Ficha individual visible el 28-12; precio y características declarados, no verificación independiente."
+    },
+    {
+      "id": "municipio",
+      "provider": "PARES / Ministerio de Cultura",
+      "external_id": null,
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/86017",
+      "checked_at": "2026-12-28",
+      "kind": "official",
+      "method": "official_record",
+      "note": "Coordenadas del municipio publicadas por PARES, no ubicación de finca."
+    },
+    {
+      "id": "route",
+      "provider": "Rome2Rio",
+      "external_id": null,
+      "url": "https://www.rome2rio.com/es/s/Madrid/Hontoba",
+      "checked_at": "2026-12-28",
+      "kind": "routing",
+      "method": "route",
+      "note": "Tiempo publicado en coche de Madrid al municipio: 68 min; no es puerta a puerta."
+    }
+  ],
+  "price_history": [
+    {
+      "date": "2026-12-28",
+      "price_eur": 138000,
+      "source": "listing"
+    }
+  ],
+  "status_history": [
+    {
+      "date": "2026-12-28",
+      "status": "listed",
+      "source": "listing",
+      "note": "Ficha individual visible en la consulta; disponibilidad real no confirmada."
+    }
+  ],
+  "summary": "Casa independiente en urbanización, anunciada en buen estado, con terreno dividido en dos zonas y apartamento anexo. Existe otro anuncio de la misma dirección pública con cifras diferentes: identidad no confirmada, no se crea una segunda ficha.",
+  "strengths": [
+    "Parcela anunciada de 2.630 m²",
+    "Precio por debajo del techo de compra",
+    "Espacio previamente utilizado para animales según anunciante",
+    "Viaje estimado al municipio algo superior a una hora"
+  ],
+  "concerns": [
+    "La planta alta tiene entrada exterior; comprobar distribución y número de dormitorios (ficha 3, texto describe más estancias)",
+    "No se acredita suministro de agua ni régimen del anexo",
+    "Posible duplicado Idealista 113290057, 130.000 €, 70 m² y terreno de 2.600 m²: confirmar si es el mismo inmueble y qué incluye cada precio",
+    "Comprobar normas de urbanización para gallinas, huertos y servidumbres"
+  ],
+  "next_checks": [
+    "Aclarar identidad de anuncios y superficies inscritas, situación de los anexos y titularidad de las dos zonas",
+    "Verificar abastecimiento, saneamiento y condiciones comunitarias",
+    "Medir superficie cultivable y trayecto a la finca"
+  ],
+  "photo_galleries": [
+    {
+      "source": "listing",
+      "checked_at": "2026-12-28",
+      "status": "unverified",
+      "count": 33,
+      "count_kind": "items",
+      "images": []
+    }
+  ]
+}
