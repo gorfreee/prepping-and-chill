@@ -123,11 +123,18 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-28",
-      "status": "unverified",
+      "checked_at": "2026-12-29",
+      "status": "embedded",
       "count": 33,
       "count_kind": "items",
-      "images": []
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/96/5f/59/1484193479.jpg",
+          "thumbnail": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/96/5f/59/1484193479.jpg",
+          "label": "Portada del anuncio (marcada como editada con IA por Idealista)"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
     }
   ]
 }

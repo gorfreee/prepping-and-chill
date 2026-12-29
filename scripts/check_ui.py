@@ -100,7 +100,9 @@ def check(page, catalog, url, width):
 
     if covers:
         assert len(set(external)) < len(covers), "Initial list loaded every cover"
-        visual = cards.filter(has=page.locator(".gallery-card")).first
+        # A partial gallery can be a single cover; use a multi-image gallery for navigation tests.
+        multi = next(prop_id for prop_id, counter in expected.items() if int(counter.split(" / ")[1]) >= 3)
+        visual = page.locator(f'.property[data-id="{multi}"]')
         visual.locator(".gallery-card img").scroll_into_view_if_needed()
         expect(visual.locator(".gallery-card img")).to_have_attribute("src", re.compile("^https://"))
         expect(visual.locator(".gallery-counter")).to_have_text(re.compile(r"^1 / \d+$"))
@@ -570,6 +572,62 @@ def check_knowledge(page, url, width):
     print(f"UI OK · knowledge {width}px",flush=True)
 
 
+
+def check_gallery_recovery(page, catalog, url):
+    """Cover-only galleries are honest and alternate observed sizes recover errors."""
+    fixture = deepcopy(catalog)
+    prop = fixture["properties"][0]
+    gallery = next(g for g in prop["photo_galleries"] if g["status"] == "embedded")
+    fixture["properties"] = [prop]
+    gallery.update(count=4, images=[{
+        "url": "https://photos.example.com/original.jpg",
+        "thumbnail": "https://photos.example.com/thumb.jpg",
+    }])
+    # Make the selected source deterministic without another listing taking priority.
+    prop["photo_galleries"] = [gallery]
+    modes = {"original": True, "thumb": False}
+    requests = []
+    def remote(route):
+        name = route.request.url.rsplit("/", 1)[-1].split(".")[0]
+        requests.append(name)
+        if modes.get(name, False):
+            route.fulfill(status=200, content_type="image/svg+xml",
+                          body='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#758f76"/></svg>')
+        else:
+            route.abort()
+    page.route("https://**/*", remote)
+    page.route("**/catalog.json", lambda route: route.fulfill(json=fixture))
+    page.goto(url)
+    card = page.locator(".gallery-card")
+    expect(card.locator(".gallery-counter")).to_have_text("1 / 1")
+    expect(card.locator(".gallery-caption")).to_contain_text("1 de 4 enlazadas")
+    expect(card.locator(".gallery-next")).to_be_hidden()
+    page.wait_for_function("document.querySelector('.gallery-card img')?.naturalWidth > 0")
+    assert requests[:2] == ["thumb", "original"], requests
+    # New URLs avoid Chromium's in-document decoded image cache masking the failure.
+    gallery["images"] = [{"url": "https://photos.example.com/viewer-original.jpg",
+                          "thumbnail": "https://photos.example.com/viewer-thumb.jpg"}]
+    modes.update({"viewer-original": False, "viewer-thumb": True})
+    page.reload()
+    page.wait_for_function("document.querySelector('.gallery-card img')?.naturalWidth > 0")
+    card.locator(".gallery-expand").click()
+    expect(page.locator("#photoOriginal")).to_contain_text("1 de 4 enlazadas")
+    check_photo_fit(page)
+    expect(page.locator("#photoStage img")).to_have_attribute("src", gallery["images"][0]["thumbnail"])
+    page.click("#closePhotos")
+    gallery["images"] = [{"url": "https://photos.example.com/broken-original.jpg",
+                          "thumbnail": "https://photos.example.com/broken-thumb.jpg"}]
+    page.reload()
+    expect(card.locator(".gallery-failed")).to_be_visible()
+    card.locator(".gallery-expand").click()
+    expect(page.locator("#photoStage .gallery-failed")).to_be_visible()
+    expect(page.locator("#photoStage .gallery-failure-link")).to_have_attribute(
+        "href", next(s["url"] for s in prop["sources"] if s["id"] == gallery["source"]))
+    expect(page.locator("#photoZoom")).to_be_disabled()
+    page.click("#closePhotos")
+    print("UI OK · partial gallery and bidirectional fallback", flush=True)
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
@@ -591,6 +649,11 @@ def main():
             page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             try:
                 check_statuses(page,catalog,f"http://127.0.0.1:{server.server_port}/")
+            finally:
+                page.close()
+            page=browser.new_page(viewport={"width":1280,"height":844})
+            try:
+                check_gallery_recovery(page,catalog,f"http://127.0.0.1:{server.server_port}/")
             finally:
                 page.close()
             for width in (320,390,1280):

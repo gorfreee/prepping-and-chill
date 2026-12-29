@@ -136,11 +136,17 @@
   "photo_galleries": [
     {
       "source": "listing",
-      "checked_at": "2026-12-28",
-      "status": "unverified",
+      "checked_at": "2026-12-29",
+      "status": "embedded",
       "count": 34,
       "count_kind": "items",
-      "images": []
+      "images": [
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/c2/af/cd/1411905476.jpg",
+          "label": "Portada del anuncio (marcada como editada con IA por Idealista)"
+        }
+      ],
+      "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
     },
     {
       "source": "redpiso",

@@ -213,6 +213,11 @@ def build(out, today):
     print(f"Photo coverage: {len(properties)-len(missing)}/{len(properties)} properties, {total_photos} direct image URLs")
     if missing:
         print("Photo galleries pending: " + ", ".join(missing))
+    partial = [f"{p['reference']} ({len(g['images'])}/{g['count']})" for p in properties
+               for g in p.get("photo_galleries", []) if g["status"] == "embedded"
+               and g["count"] is not None and len(g["images"]) < g["count"]]
+    if partial:
+        print("Partial linked galleries: " + ", ".join(partial))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

@@ -25,6 +25,8 @@ window.gallery=(()=>{
     return out.sort((a,b)=>Number(!!b.images.length)-Number(!!a.images.length)||Number(b.count!=null)-Number(a.count!=null));
   }
   const sourceLabel=g=>g.count==null?"Ver fotos · "+g.listing.provider:(g.count+" "+(g.count_kind==="items"?"imágenes":"fotos")+" · "+g.listing.provider);
+  const partial=g=>g.count!=null&&g.count>g.images.length;
+  const coverageLabel=g=>partial(g)?g.images.length+" de "+g.count+" enlazadas":g.images.length+" imágenes";
   const lastPositions=new Map();
   const key=(p,g)=>p.id+":"+g.listing.id;
   const position=(p,g)=>Math.min(lastPositions.get(key(p,g))||0,Math.max(0,g.images.length-1));
@@ -45,6 +47,16 @@ window.gallery=(()=>{
     if(immediate||!observer){img.src=url}else{img.loading="lazy";img.dataset.src=url;observer.observe(img)}
     return img;
   }
+  // Try the other already-observed size once, never fabricate a CDN URL.
+  function onImageFailure(img,photo,thumb,fail){
+    const preferred=(thumb&&photo.thumbnail)||photo.url;
+    const alternative=thumb?photo.url:photo.thumbnail;
+    let retried=false;
+    img.addEventListener("error",()=>{
+      if(!retried&&alternative&&alternative!==preferred){retried=true;img.src=alternative;return}
+      img.hidden=true;fail();
+    });
+  }
   function attachSwipe(node,move){
     let start=null;
     node.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")start=[e.clientX,e.clientY]},{passive:true});
@@ -59,10 +71,7 @@ window.gallery=(()=>{
   function renderImage(stage,p,g,i,{immediate=false,thumb=false,onError}={}){
     dispose(stage);const photo=g.images[i],img=image(photo,{thumb,immediate,alt:photo.label||p.title+" · imagen "+(i+1)});
     const failure=el("div","gallery-failed");failure.hidden=true;failure.append(icon("photos"),el("span",null,"Imagen no disponible"),external(g,"gallery-failure-link","Ver original"));
-    img.addEventListener("error",()=>{
-      if(thumb&&photo.thumbnail&&img.src!==photo.url){img.src=photo.url;return}
-      img.hidden=true;failure.hidden=false;onError?.();
-    });
+    onImageFailure(img,photo,thumb,()=>{failure.hidden=false;onError?.()});
     stage.replaceChildren(img,failure);return img;
   }
   let getProperties=()=>[];
@@ -82,7 +91,7 @@ window.gallery=(()=>{
     function paint(){
       remember(p,g,i);renderImage(stage,p,g,i,{thumb:variant==="card"});
       count.textContent=(i+1)+" / "+g.images.length;prev.hidden=next.hidden=g.images.length<2;
-      if(variant==="detail")caption.replaceChildren(external(g,"gallery-caption-link",g.listing.provider),el("span",null,g.count!=null&&g.count>g.images.length?g.images.length+" de "+g.count+" enlazadas":g.images.length+" imágenes"));
+      if(variant==="detail"||partial(g))caption.replaceChildren(external(g,"gallery-caption-link",g.listing.provider),el("span",null,coverageLabel(g)));
     }
     function move(delta){i=(i+delta+g.images.length)%g.images.length;paint()}
     function showViewer(){
@@ -91,7 +100,7 @@ window.gallery=(()=>{
         if(root.isConnected&&i!==last){i=last;paint()}
       });
     }
-    frame.append(stage,prev,next,expand,count);root.append(frame);if(variant==="detail")root.append(caption);paint();
+    frame.append(stage,prev,next,expand,count);root.append(frame);if(variant==="detail"||partial(g))root.append(caption);paint();
     stage.addEventListener("click",e=>{if(!e.target.closest("a"))showViewer()});
     attachSwipe(stage,move);
     return root;
@@ -110,7 +119,7 @@ window.gallery=(()=>{
     if(variant==="card"&&visual&&g.images.length)return carousel(p,g);
     if(variant==="compare"&&g.images.length){
       const cover=el("div","gallery-compare-cover"),b=button("Ver "+g.images.length+" fotos",()=>open(p,g,position(p,g)),"gallery-cover-button","photos",true);
-      const photo=g.images[position(p,g)],img=image(photo,{thumb:true,alt:p.title});img.addEventListener("error",()=>{if(photo.thumbnail&&img.src!==photo.url){img.src=photo.url;return}img.hidden=true;cover.classList.add("gallery-compare-unavailable")});cover.append(img,b);return cover;
+      const photo=g.images[position(p,g)],img=image(photo,{thumb:true,alt:p.title});onImageFailure(img,photo,true,()=>cover.classList.add("gallery-compare-unavailable"));cover.append(img,b);return cover;
     }
     return compact(p,{variant});
   }
@@ -157,7 +166,7 @@ window.gallery=(()=>{
     byId("photoTitle").textContent=active.reference+" · "+active.title;
     byId("photoPosition").textContent=n?(slide+1)+" / "+n:sourceLabel(g);
     byId("photoOriginal").href=g.listing.url;
-    byId("photoOriginal").textContent="Anuncio · "+g.listing.provider;
+    byId("photoOriginal").textContent="Anuncio · "+g.listing.provider+(n&&partial(g)?" · "+coverageLabel(g):"");
     opts.replaceChildren(...gs.map((x,i)=>{const o=el("option",null,x.listing.provider+(x.images.length?" · "+x.images.length+" enlazadas":" · abrir anuncio"));o.value=i;return o}));opts.value=galleryIndex;opts.hidden=gs.length===1;
     byId("photoPrev").hidden=byId("photoNext").hidden=n<2;
     const zoomControl=byId("photoZoom");
