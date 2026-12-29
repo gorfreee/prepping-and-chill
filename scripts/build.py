@@ -30,6 +30,12 @@ SCHEMA = ROOT / "schema/property.schema.json"
 
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
 
+def complete_gallery(gallery):
+    """True only when all observed gallery items have authorised direct links."""
+    return (gallery["status"] == "embedded" and bool(gallery.get("authorization"))
+            and gallery["count"] is not None
+            and gallery["count"] == len(gallery["images"]) > 0)
+
 def validate(p, path, today, seen_ids, seen_urls, seen_external, seen_refs):
     errors = sorted(Draft202012Validator(load(SCHEMA), format_checker=FormatChecker()).iter_errors(p), key=lambda x: str(list(x.path)))
     if errors:
@@ -82,6 +88,13 @@ def validate(p, path, today, seen_ids, seen_urls, seen_external, seen_refs):
                 require(valid, "photo URL must be a public HTTPS image link")
     individual_listings = {s["id"] for s in sources.values() if s["kind"] == "listing" and s["method"] != "index"}
     require(gallery_sources == individual_listings, "every individual listing requires an explicit photo gallery status")
+    if p["status"] not in {"withdrawn", "rejected"}:
+        require(any(complete_gallery(g) for g in p["photo_galleries"]),
+                f"{p['reference']}: active property requires at least one complete authorised photo gallery "
+                "(observed count must equal linked image count)")
+        require(all(complete_gallery(g) for g in p["photo_galleries"] if g["status"] == "embedded"),
+                f"{p['reference']}: every embedded gallery must be complete; "
+                "use an external or unverified status for an incomplete secondary source")
     f = p["facts"]; evidence = p["evidence"]
     require(set(evidence) == {k for k,v in f.items() if v is not None}, "evidence keys must exactly match known facts")
     for field, e in evidence.items():
@@ -208,11 +221,11 @@ def build(out, today):
     build_knowledge(out)
     (out/"catalog.json").write_text(json.dumps({"schema_version":1,"generated_at":today.isoformat(),"policy":policy,"properties":properties,"fields":FIELDS},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {len(properties)} properties and built {out}")
-    missing = [p["reference"] for p in properties if not any(g["status"] == "embedded" for g in p.get("photo_galleries", []))]
+    missing = [p["reference"] for p in properties if not any(complete_gallery(g) for g in p["photo_galleries"])]
     total_photos = sum(len(g["images"]) for p in properties for g in p.get("photo_galleries", []))
-    print(f"Photo coverage: {len(properties)-len(missing)}/{len(properties)} properties, {total_photos} direct image URLs")
+    print(f"Complete photo coverage: {len(properties)-len(missing)}/{len(properties)} properties, {total_photos} direct image URLs")
     if missing:
-        print("Photo galleries pending: " + ", ".join(missing))
+        print("Historical properties without complete galleries: " + ", ".join(missing))
     partial = [f"{p['reference']} ({len(g['images'])}/{g['count']})" for p in properties
                for g in p.get("photo_galleries", []) if g["status"] == "embedded"
                and g["count"] is not None and len(g["images"]) < g["count"]]

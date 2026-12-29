@@ -134,11 +134,63 @@
       "checked_at": "2026-12-29",
       "status": "embedded",
       "count": 18,
-      "count_kind": "items",
+      "count_kind": "photos",
       "images": [
         {
-          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-P/0/id.pro.es.image.master/1d/d9/a1/182517820.jpg",
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/1d/d9/a1/182517820.webp",
+          "thumbnail": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-P/0/id.pro.es.image.master/1d/d9/a1/182517820.jpg",
           "label": "Portada del anuncio (marcada como editada con IA por Idealista)"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a8/4a/62/182517842.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/49/5a/ec/182517839.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/3c/df/39/182517840.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/08/b7/69/182517841.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/18/76/87/182517835.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/9f/65/27/182517836.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/ca/90/c4/182517824.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/c1/ba/8b/182517823.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/0f/76/25/182517826.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/5e/af/0a/182517821.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/3b/12/f2/182517827.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/f9/a6/b4/182517828.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/bb/a3/e0/182517829.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/35/e4/1d/182517830.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/e8/68/b3/182517831.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-P/0/id.pro.es.image.master/0a/2c/0f/182517832.webp"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/56/ce/27/182517833.webp"
         }
       ],
       "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."

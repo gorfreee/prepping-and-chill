@@ -88,8 +88,10 @@ def check(page, catalog, url, width):
         embedded = [galleries[s["id"]] for s in prop["sources"]
                     if s["id"] in galleries and galleries[s["id"]]["status"] == "embedded"]
         if embedded:
-            # The first embedded listing is the card source, in canonical source order.
-            expected[prop["id"]] = f'1 / {len(embedded[0]["images"])}'
+            # Prefer the largest complete gallery; canonical source order breaks ties.
+            best = max(embedded, key=lambda g: (g["count"] == len(g["images"]) > 0,
+                                                len(g["images"]), g["count"] is not None))
+            expected[prop["id"]] = f'1 / {len(best["images"])}'
     actual = page.locator(".property:has(.gallery-card)").evaluate_all(
         'cards => Object.fromEntries(cards.map(card => [card.dataset.id, card.querySelector(".gallery-counter").textContent]))')
     assert actual == expected, "Every property with authorised images needs a card carousel"
@@ -100,6 +102,19 @@ def check(page, catalog, url, width):
 
     if covers:
         assert len(set(external)) < len(covers), "Initial list loaded every cover"
+        restored = {"PC-038", "PC-040", "PC-041", "PC-042", "PC-043", "PC-044"}
+        for prop in properties:
+            if prop["reference"] not in restored or prop["id"] not in expected:
+                continue
+            card = page.locator(f'.property[data-id="{prop["id"]}"] .gallery-card')
+            total = int(expected[prop["id"]].split(" / ")[1])
+            if total < 2:
+                continue  # Legitimate future changes to the listing are allowed.
+            card.locator(".gallery-prev").click()
+            expect(card.locator(".gallery-counter")).to_have_text(f"{total} / {total}")
+            expect(card.locator("img")).to_have_attribute("src", re.compile("^https://"))
+            card.locator(".gallery-next").click()
+            expect(card.locator(".gallery-counter")).to_have_text(f"1 / {total}")
         # A partial gallery can be a single cover; use a multi-image gallery for navigation tests.
         multi = next(prop_id for prop_id, counter in expected.items() if int(counter.split(" / ")[1]) >= 3)
         visual = page.locator(f'.property[data-id="{multi}"]')

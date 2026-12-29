@@ -22,7 +22,11 @@ window.gallery=(()=>{
       const g=stored.get(listing.id)||{};
       return {...g,listing,images:g.status==="embedded"&&g.authorization?g.images||[]:[]};
     });
-    return out.sort((a,b)=>Number(!!b.images.length)-Number(!!a.images.length)||Number(b.count!=null)-Number(a.count!=null));
+    // Prefer a complete gallery, then the one with the most photos, retaining
+    // canonical source order for ties. Never default to a partial cover.
+    const complete=g=>g.images.length>0&&g.count===g.images.length;
+    return out.sort((a,b)=>Number(complete(b))-Number(complete(a))||
+      b.images.length-a.images.length||Number(b.count!=null)-Number(a.count!=null));
   }
   const sourceLabel=g=>g.count==null?"Ver fotos · "+g.listing.provider:(g.count+" "+(g.count_kind==="items"?"imágenes":"fotos")+" · "+g.listing.provider);
   const partial=g=>g.count!=null&&g.count>g.images.length;

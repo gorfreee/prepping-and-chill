@@ -18,6 +18,9 @@ class CatalogueTests(unittest.TestCase):
             build.build(Path(d),max(dt.date(2026,12,25),dt.date.today()))
             catalog=build.load(Path(d)/"catalog.json")
             self.assertTrue(catalog["properties"])
+            for p in catalog["properties"]:
+                if p["status"] not in {"withdrawn", "rejected"}:
+                    self.assertTrue(any(build.complete_gallery(g) for g in p["photo_galleries"]), p["reference"])
             refs=[p["reference"] for p in catalog["properties"]]
             self.assertEqual(len(set(refs)),len(refs))
             self.assertEqual(next(p["reference"] for p in catalog["properties"] if p["id"]=="idealista-109068117"),"PC-001")
@@ -95,7 +98,42 @@ class CatalogueTests(unittest.TestCase):
             validate()
         p["photo_galleries"]=[{"source":"listing","checked_at":"2026-12-24",
             "status":"unverified","count":None,"count_kind":"photos","images":[]}]
+        with self.assertRaisesRegex(ValueError,"complete authorised photo gallery"):
+            validate()
+        # Historical withdrawn records may retain their history without images.
+        p["status"]="withdrawn"
+        p["status_history"][-1]["status"]="withdrawn"
         validate()
+
+    def test_gallery_completeness(self):
+        p=copy.deepcopy(self.p)
+        gallery={"source":"listing","checked_at":self.before.isoformat(),"status":"embedded",
+                 "count":2,"count_kind":"photos","images":[{"url":"https://cdn.example.com/photo.jpg"}],
+                 "authorization":"Permission recorded"}
+        p["photo_galleries"]=[gallery]
+        def validate():
+            build.validate(p,Path(p["id"]+".json"),self.before,set(),set(),set(),set())
+        for count in (None,2):
+            gallery["count"]=count
+            with self.assertRaisesRegex(ValueError,"complete authorised photo gallery"):
+                validate()
+        gallery["count"]=1
+        validate()  # A genuinely single-photo listing is valid.
+        gallery["count"]=2
+        alternate=copy.deepcopy(next(s for s in p["sources"] if s["id"]=="listing"))
+        alternate.update(id="other",url="https://example.com/listing/123",external_id="123",provider="Other")
+        p["sources"].append(alternate)
+        p["photo_galleries"].append({**copy.deepcopy(gallery),"source":"other","count":1})
+        with self.assertRaisesRegex(ValueError,"every embedded gallery must be complete"):
+            validate()
+        # A complete primary gallery is sufficient when a different listing
+        # cannot be verified; don't expose the secondary as a partial carousel.
+        gallery.update(status="unverified",images=[])
+        del gallery["authorization"]
+        validate()
+        p["photo_galleries"][-1]["count"]=3
+        with self.assertRaisesRegex(ValueError,"complete authorised photo gallery"):
+            validate()
 
     def test_gallery_validation(self):
         p=copy.deepcopy(self.p)

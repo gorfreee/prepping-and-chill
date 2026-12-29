@@ -137,12 +137,15 @@
       "checked_at": "2026-12-29",
       "status": "embedded",
       "count": 2,
-      "count_kind": "items",
+      "count_kind": "photos",
       "images": [
         {
-          "url": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/92/12/d2/1169853256.jpg",
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/92/12/d2/1169853256.webp",
           "thumbnail": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/92/12/d2/1169853256.jpg",
           "label": "Portada del anuncio (marcada como editada con IA por Idealista)"
+        },
+        {
+          "url": "https://img4.idealista.com/blur/WEB_DETAIL-XL-L/0/id.pro.es.image.master/a3/5b/74/1169853248.webp"
         }
       ],
       "authorization": "Permiso de enlace directo de Idealista comunicado por el propietario del proyecto el 2026-12-25."
