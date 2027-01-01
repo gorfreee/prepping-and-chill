@@ -10,7 +10,8 @@
       "amount": "Hasta 15.000 € y 20% del coste",
       "deadline": "Según convocatoria",
       "requirements": "Hasta 35 años inclusive, límite de renta y precio, núcleo pequeño, vivienda habitual cinco años y no ser titular de otra vivienda salvo excepciones. Segunda residencia excluida.",
-      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872"
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "first",
@@ -20,8 +21,9 @@
       "status": "Beneficio sujeto a norma autonómica",
       "amount": "Variable",
       "deadline": "Fecha de operación / ejercicio",
-      "requirements": "Los beneficios definidos para primera vivienda habitual no se trasladan a una segunda residencia. Examinar por separado cualquier beneficio no condicionado al uso habitual.",
-      "source": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf"
+      "requirements": "Los tipos reducidos que exigen vivienda habitual no sirven para segunda residencia; entre otros, nuevos tipos de Madrid, Castilla y León y Navarra en 2027. Ver comparativa autonómica.",
+      "source": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/29/BOCM-20261229-1.PDF#page=60",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "irpf-60",
@@ -31,19 +33,21 @@
       "status": "Deducción fiscal, no subvención",
       "amount": "60%; base 5.000 €/año, acumulada 15.000 €",
       "deadline": "Pagos/obras hasta 31/12/2027; certificado antes de 01/01/2028 según AEAT",
-      "requirements": "Vivienda en propiedad en edificio predominantemente residencial; reducción de energía primaria no renovable ≥30% o clase A/B; certificados, pago trazable; confirmar unifamiliar y vigencia.",
-      "source": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html"
+      "requirements": "Vivienda propia en edificio predominantemente residencial, sin uso afecto a actividad económica; reducción de energía primaria no renovable ≥30% o clase A/B. CEE previo (máximo dos años antes del inicio), posterior y pago trazable; restar subvenciones. No exige uso habitual; confirmar unifamiliar y régimen fiscal.",
+      "source": "https://sede.agenciatributaria.gob.es/Sede/vivienda-otros-inmuebles/deducciones-obras-mejora-eficiencia-energetica-viviendas/deduccion-obras-rehabilitacion-energetica.html",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "irpf-solar",
       "title": "IRPF · instalación de autoconsumo renovable 2026",
       "region": "AEAT (régimen común)",
-      "fit": "potential",
-      "status": "Deducción fiscal con plazo 2026",
+      "fit": "no",
+      "status": "Plazo 2026 cerrado; prórroga 2027 no acreditada",
       "amount": "10% o 20%; base hasta 5.000 €",
       "deadline": "Instalación finalizada y pagada hasta 31/12/2026",
-      "requirements": "Inmueble propio, renovables, permisos y certificado, sin doble deducción por instalación ni ayudas en base. No contar para 2027 sin prórroga.",
-      "source": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html"
+      "requirements": "Solo para instalaciones finalizadas y pagadas en 2026 si se cumplen los requisitos: propiedad, renovables, permisos y certificado, sin doble deducción por instalación ni ayudas en base. No presupuestar para futuras compras.",
+      "source": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "pev-rehab",
@@ -54,7 +58,8 @@
       "amount": "Según actuación y convocatoria",
       "deadline": "Según convocatoria",
       "requirements": "Arts. 95–103: unifamiliares incluidas, antigüedad, proyecto/memoria, libro del edificio y criterios técnicos. Vivienda habitual limita reparto en edificios colectivos; consultar condiciones autonómicas para unifamiliar.",
-      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872"
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-8872",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "ibi",
@@ -94,11 +99,12 @@
       "title": "PREE 5000 / líneas sucesoras",
       "region": "Autonómica",
       "fit": "check",
-      "status": "Programa histórico; apertura actual no acreditada",
+      "status": "Programa original cerrado; sucesora no confirmada",
       "amount": "Variable según programa",
-      "deadline": "Verificar nueva convocatoria",
+      "deadline": "Programa PREE 5000: hasta 31/07/2024; verificar sucesora",
       "requirements": "Rehabilitación energética de edificios existentes en reto demográfico. No asumir vigencia por portada antigua.",
-      "source": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2021/08/el_gobierno_apruebaelprogramaderehabilitacionenergeticadeedifici.html"
+      "source": "https://www.idae.es/ayudas-y-financiacion/para-la-rehabilitacion-de-edificios/programa-pree-5000-rehabilitacion",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "leader",
@@ -130,8 +136,9 @@
       "status": "Crédito agotado",
       "amount": "No disponible para nuevas solicitudes",
       "deadline": "Resolución de 09/09/2026",
-      "requirements": "Convocatoria de 29/07/2025: desestimaciones por falta de crédito. Vigilar sucesora y criterios de uso de la vivienda.",
-      "source": "https://www.jccm.es/servicios/tablon-de-anuncios/34619"
+      "requirements": "Convocatoria de 29/07/2025: desestimaciones por falta de crédito. Existió una sucesora en 2026, también fuera de plazo; ver registro separado.",
+      "source": "https://www.jccm.es/servicios/tablon-de-anuncios/34619",
+      "reviewed": "2027-01-01"
     },
     {
       "id": "clm-rural",
@@ -198,6 +205,102 @@
       "deadline": "Consultar sede y BOR",
       "requirements": "Programas anteriores incluían requisitos de destino habitual y mejora energética. La ficha histórica no acredita apertura en 2026.",
       "source": "https://web.larioja.org/oficina-electronica/tramite?n=22607"
+    },
+    {
+      "id": "clm-feder-2026",
+      "title": "Castilla-La Mancha · rehabilitación FEDER 2026",
+      "region": "Castilla-La Mancha",
+      "fit": "no",
+      "status": "Convocatoria cerrada (BDNS 933977)",
+      "amount": "No disponible para nuevas solicitudes",
+      "deadline": "30/11/2026",
+      "requirements": "Resolución de 06/10/2026 (DOCM 13/10); edificios existentes, generalmente anteriores a 2006, incluidas unifamiliares. Encaje de segunda residencia y condiciones de ejecución, pago y compatibilidad no confirmados; no extrapolar a sucesoras.",
+      "source": "https://www.jccm.es/tramites/1022397",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "madrid-incendios",
+      "title": "Madrid · rehabilitación por incendios Sierra Oeste",
+      "region": "Madrid",
+      "fit": "no",
+      "status": "Convocatoria abierta (BDNS 940275)",
+      "amount": "80% del coste subvencionable; hasta 100.000 €",
+      "deadline": "11/01/2027",
+      "requirements": "Propietario de vivienda habitual del propietario o inquilino al incendio de julio de 2026, legal, no declarada en ruina, daños acreditados y licencia. Anticipo 6.000 € y resto previa justificación; compatibilidad y plazo de obra específicos no confirmados. No segunda residencia nueva.",
+      "source": "https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-rehabilitacion-vivienda-incendios",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "madrid-incendios-itp",
+      "title": "Madrid · bonificación fiscal por sustitución de inmuebles incendiados",
+      "region": "Madrid",
+      "fit": "no",
+      "status": "Norma fiscal temporal, no convocatoria",
+      "amount": "100% de la cuota TPO o AJD que corresponda",
+      "deadline": "Adquisiciones 23/07/2026–23/07/2029",
+      "requirements": "Solo propietario o usufructuario que sustituye inmueble inutilizable por incendios de 2026; ambos inmuebles en ámbito afectado, sustituto ≤300.000 €, escritura y acreditación de daños. Una adquisición por inmueble siniestrado; incompatible con otros incentivos de adquisición habitual en la misma modalidad. No es un descuento para cualquier comprador.",
+      "source": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/29/BOCM-20261229-1.PDF#page=72",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "rioja-revive",
+      "title": "La Rioja · REVIVE (compra y rehabilitación)",
+      "region": "La Rioja",
+      "fit": "no",
+      "status": "Convocatoria abierta (BDNS 770776)",
+      "amount": "20–40%, máximo 20.000–40.000 € según población",
+      "deadline": "01/06/2027",
+      "requirements": "Hasta 45 años, renta ≤6 IPREM, municipio ≤5.000 habitantes, coste elegible con límite de 220.000 € sin tributos; vivienda habitual cinco años, ocupación en tres meses, no otra vivienda salvo excepciones. Solicitar antes de obra o dentro del mes de compra. Pago tras justificar. No segunda residencia. Comunicar otras ayudas; no asumir compatibilidad con el nuevo plan estatal.",
+      "source": "https://web.larioja.org/oficina-electronica/tramite?n=25527",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "cae-ordinario",
+      "title": "Certificados de Ahorro Energético (CAE) ordinarios",
+      "region": "Estatal",
+      "fit": "check",
+      "status": "Marco regulado; operación privada, no convocatoria",
+      "amount": "Contraprestación negociada, sin precio fijo",
+      "deadline": "Según actuación y ficha CAE vigente",
+      "requirements": "Comprobar ficha técnica, ahorro acreditable, documentación y cesión a sujeto obligado/delegado. No compatible con FNEE; otras ayudas pueden ser compatibles si sus bases lo permiten y no se supera el coste de inversión con ayudas e ingresos CAE. No garantizar aceptación de segunda vivienda.",
+      "source": "https://www.miteco.gob.es/es/energia/eficiencia/cae/preguntas-frecuentes.html",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "cae-multiplicador",
+      "title": "CAE · multiplicador extraordinario de bomba de calor",
+      "region": "Estatal",
+      "fit": "no",
+      "status": "Marco temporal; solicitudes de emisión desde 15/01/2027",
+      "amount": "Factor 2 para ahorro elegible en unifamiliar, no subvención fija",
+      "deadline": "Actuaciones iniciadas 22/03/2026–30/11/2027; emisión 15/01–31/12/2027",
+      "requirements": "Sustituir caldera fósil por bomba de calor según ficha vigente. Para el factor extraordinario exige vivienda habitual y acreditar ocupación efectiva el invierno anterior; segunda vivienda excluida. No implica exclusión del CAE ordinario.",
+      "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23367",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "navarra-renovables",
+      "title": "Navarra · IRPF foral por energías renovables",
+      "region": "Navarra (residencia fiscal foral)",
+      "fit": "check",
+      "status": "Deducción fiscal; trámite de informe en plazo",
+      "amount": "15% de inversión elegible; incrementos según tecnología y modalidad",
+      "deadline": "Ejercicio de inversión; verificar informe y declaración",
+      "requirements": "Solo quien tributa en Navarra por IRPF. Autoconsumo conectado o aislado, límites por instalaciones obligatorias; informe energético a nombre de la persona facturada. Desde 01/01/2026 el art. 62.12 incluye financiación de instalaciones de comunidades energéticas sin actividad económica (+5 puntos); comprobar base elegible, compatibilidad y caso concreto. Comprar en Navarra no basta.",
+      "source": "https://www.navarra.es/es/tramites/on/-/line/Informe-de-inversiones-en-instalaciones-de-energias-renovables-y-en-sistemas-de-recarga",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "madrid-rehabilitar-2027",
+      "title": "Madrid · Plan Rehabilitar Madrid 2027",
+      "region": "Madrid",
+      "fit": "check",
+      "status": "Previsión presupuestaria; convocatoria no confirmada",
+      "amount": "No hay cuantía individual acreditada",
+      "deadline": "Pendiente de bases y convocatoria",
+      "requirements": "Presupuesto 2027 anuncia 112 millones de euros para rehabilitación y accesibilidad, incluidos 30 millones para ascensores. No acredita apertura, encaje de unifamiliar de segunda residencia, requisitos, ejecución, compatibilidad ni pago.",
+      "source": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/29/BOCM-20261229-1.PDF",
+      "reviewed": "2027-01-01"
     }
   ]
 }

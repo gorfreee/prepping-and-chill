@@ -29,4 +29,8 @@ Depósito apto al uso, opaco y protegido de heladas, tapa y ventilación adecuad
 
 Aguas residuales: comprobar conexión municipal, mantenimiento de fosa y autorización aplicable. Evitar vertido de agua sin tratamiento y separar agua de lluvia cuando proceda.
 
+## Costes regulados: Navarra desde 01/01/2027
+
+La reforma fiscal publicada en BON el 31/12/2026 ([texto aprobado, disposición final primera](https://parlamentodenavarra.es/sites/default/files/boletines/B2026121.pdf#page=150)) fija el canon doméstico para usuarios de redes públicas de saneamiento en 0,844 €/m³. El importe de tratamiento de fangos de instalaciones privadas, únicamente cuando se admitan en las depuradoras adscritas al Plan Director, es de 56,16 € hasta 5 m³, 112,34 € hasta 10 m³ y 11,24 €/m³ para más de 10 m³. No son la tarifa total del agua, ni un presupuesto de vaciado, transporte o mantenimiento de fosa. Consultar disponibilidad, condiciones de admisión, ordenanzas y tarifas completas de la localidad ([Administración: conexión y tasas de agua](https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/conexion-servicios/agua)). No se ha confirmado una ayuda abierta para captación doméstica de lluvia, pozo o depósito de segunda residencia en las zonas revisadas; comprobar ayudas y ordenanzas del municipio concreto.
+
 Fuentes: [MITECO agua](https://www.miteco.gob.es/es/cartografia-y-sig/ide/directorio_datos_servicios/agua.html), [RDPH](https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638), [Ready.gov](https://www.ready.gov/water), [Confederación del Ebro](https://www.chebro.es/), [Confederación del Tajo](https://www.chtajo.es/).

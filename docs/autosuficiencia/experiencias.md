@@ -17,6 +17,8 @@ También útiles como comunidades para investigación futura: [Permies](https://
 
 La tabla de mejoras separa infraestructura y equipamiento, rangos iniciales, gastos recurrentes de referencia, prioridad y compatibilidad. Son escenarios de planificación salvo los rangos y componentes respaldados por referencias comerciales señaladas. No son ofertas, no incluyen grandes obras ni terreno, e importes de diferentes alternativas (p. ej. solar con y sin batería) no deben sumarse automáticamente. Pedir presupuestos locales una vez exista finca.
 
+Revisión puntual 01/01/2027: se han documentado los nuevos [peajes y cargos eléctricos](energia.md) y el [canon de saneamiento de Navarra](agua.md). Los rangos de inversión inicial de 2026 se mantienen: no se ha verificado una fuente oficial comparable que justifique cambiarlos, ni representan precios de compra vigentes.
+
 ## Errores a evitar
 
 - Comprar equipos sin analizar necesidades, estación desfavorable, caída de red y mantenimiento.

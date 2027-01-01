@@ -110,11 +110,13 @@
       "category": "Agua",
       "min": 1000,
       "max": 6000,
-      "annual": "Vaciado/revisión por gestor; según capacidad",
+      "annual": "Vaciado/revisión por gestor; según capacidad. Navarra: tarifa regulada de tratamiento si se admite el fango, no coste total de vaciado.",
       "priority": "0 si necesario",
       "weekend": "Alta",
       "basis": "Referencia comercial sept. 2026; permiso y solución técnica no incluidos necesariamente",
-      "source": "https://www.habitissimo.es/presupuestos/instalar-fosa-septica"
+      "source": "https://www.habitissimo.es/presupuestos/instalar-fosa-septica",
+      "annual_source": "https://parlamentodenavarra.es/sites/default/files/boletines/B2026121.pdf#page=150",
+      "annual_reviewed": "2027-01-01"
     },
     {
       "title": "Estufa de leña y salida de humos",
